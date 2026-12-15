@@ -142,6 +142,15 @@ jobs:
           echo "Using simulator $PICK"
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
 
+      - name: Boot the simulator and wait for it
+        # A first boot on a fresh runner takes minutes. Left to `xcodebuild test`, that
+        # time counts against the test runner's own start-up limit: one run began its
+        # first test eight minutes in, and another never began, failing with "the test
+        # runner crashed while preparing to run tests" after nine and a half. Booting
+        # here, and waiting until the boot has finished, keeps that wait off the
+        # test runner's clock.
+        run: xcrun simctl bootstatus "${{ steps.sim.outputs.udid }}" -b
+
       - name: Run UI tests
         # Ad-hoc "sign to run locally", not CODE_SIGNING_ALLOWED=NO: an unsigned build
         # carries no simulator entitlements, so the Keychain refuses it and every

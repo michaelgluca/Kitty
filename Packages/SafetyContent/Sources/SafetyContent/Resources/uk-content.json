@@ -844,6 +844,10 @@
         }
       ],
       "whatYouCanDo": "Contact your council's homelessness team. In Northern Ireland, contact the Housing Executive on 03448 920 900, or 03448 920 908 out of hours.",
+      "contacts": [
+        {"name": "Housing Executive (Northern Ireland)", "phone": "03448 920 900"},
+        {"name": "Housing Executive, out of hours", "phone": "03448 920 908"}
+      ],
       "nationDifferences": "England and Wales give people made homeless by domestic abuse \"priority need\". Scotland counts you as homeless if staying at home would probably lead to abuse. In Northern Ireland, the Housing Executive deals with homelessness.",
       "sources": [
         {
@@ -1184,6 +1188,9 @@
         }
       ],
       "whatYouCanDo": "Raise it with your employer, in writing if you can, and keep notes and evidence. Get advice from Acas (England, Scotland, Wales) or the Labour Relations Agency (Northern Ireland: 03300 555 300).",
+      "contacts": [
+        {"name": "Labour Relations Agency (Northern Ireland)", "phone": "03300 555 300"}
+      ],
       "nationDifferences": "In Northern Ireland, claims go to an Industrial Tribunal, and sacking a woman because she is pregnant is sex discrimination.",
       "sources": [
         {
@@ -1336,6 +1343,11 @@
         }
       ],
       "whatYouCanDo": "If you are in danger, call 999. The Forced Marriage Unit: 020 7008 0151 (Monday to Friday, 9am to 5pm), 020 7008 5000 out of hours, or fmu@fcdo.gov.uk. NSPCC FGM helpline: 0800 028 3550.",
+      "contacts": [
+        {"name": "Forced Marriage Unit", "phone": "020 7008 0151", "note": "Monday to Friday, 9am to 5pm"},
+        {"name": "Forced Marriage Unit, out of hours", "phone": "020 7008 5000"},
+        {"name": "NSPCC FGM helpline", "phone": "0800 028 3550"}
+      ],
       "nationDifferences": "In Scotland, people under 16 cannot consent to marriage, and courts can also make forced marriage protection orders. In Northern Ireland, you apply for an FGM protection order to the High Court or a county court.",
       "sources": [
         {

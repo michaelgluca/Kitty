@@ -18,9 +18,6 @@ public struct HelpScreen: View {
 
     @Environment(\.services) private var services
     @Environment(\.regionStance) private var region
-    // Optional: returns nil rather than crashing when no session is supplied, such as
-    // in a preview. No session in the environment means Test Mode is off.
-    @Environment(TestModeSession.self) private var testMode: TestModeSession?
     @Environment(NationPreference.self) private var nationPreference
     @Environment(NearbyModel.self) private var nearby
 
@@ -44,9 +41,7 @@ public struct HelpScreen: View {
         NavigationStack {
             ServiceContactHost { contact in
                 List {
-                    if let testMode, testMode.isOn {
-                        Section { TestModeBanner(session: testMode) }
-                    }
+                    contact.testModeBanner
 
                     if !region.isUnitedKingdom {
                         Section { NonUKNotice() }
@@ -56,7 +51,7 @@ public struct HelpScreen: View {
                         HelpSections(
                             content: content, nationPreference: nationPreference,
                             detected: nearby.detectedNation, filter: filter,
-                            now: services.time.now, contact: contact
+                            time: services.time, contact: contact
                         )
                     } else {
                         ContentUnavailableNotice(titleKey: "help.unavailable.title", bodyKey: "help.unavailable.body")
@@ -79,7 +74,7 @@ private struct HelpSections: View {
     let nationPreference: NationPreference
     let detected: Nation?
     let filter: ScreenFilter
-    let now: Date
+    let time: any TimeSource
     let contact: ServiceContact
 
     var body: some View {
@@ -100,7 +95,7 @@ private struct HelpSections: View {
         if !content.services.isEmpty {
             Section {
                 ForEach(content.services) { service in
-                    ServiceRow(service: service, now: now, contact: contact)
+                    ServiceRow(service: service, time: time, contact: contact)
                 }
             } header: {
                 Text("help.section.services", bundle: .module)
@@ -112,7 +107,7 @@ private struct HelpSections: View {
         if !content.reporting.isEmpty {
             Section {
                 ForEach(content.reporting) { route in
-                    ServiceRow(service: route, now: now, contact: contact)
+                    ServiceRow(service: route, time: time, contact: contact)
                 }
             } header: {
                 Text("help.section.reporting", bundle: .module)
@@ -151,14 +146,17 @@ struct EmergencyRouteRow: View {
                 // Rendered prominently rather than as a footnote. Someone who
                 // believes they can text 999 without registering will find out at
                 // the worst possible moment.
+                // Only the icon is coloured. Orange text on a light background is
+                // too faint to read, and this is the line that must be read.
                 Label {
                     Text(String(format: Strings.localized("help.prerequisite"), prerequisite))
-                        .font(.footnote)
+                        .font(.footnote.weight(.medium))
+                        .foregroundStyle(.primary)
                         .fixedSize(horizontal: false, vertical: true)
                 } icon: {
                     Image(systemName: "exclamationmark.circle.fill")
+                        .foregroundStyle(.orange)
                 }
-                .foregroundStyle(.orange)
                 .padding(.top, Design.Space.tight)
             }
 
@@ -178,7 +176,9 @@ struct EmergencyRouteRow: View {
 
 struct ServiceRow: View {
     let service: SupportService
-    let now: Date
+    /// The clock, not a time: the status is worked out again each minute for as long
+    /// as the row is on screen, so "Open now" cannot outlive closing time.
+    let time: any TimeSource
     let contact: ServiceContact
     /// Whether "This service has no phone line." may render when there is no number.
     /// `true` on Get help, where it exists so nobody goes looking for a number
@@ -190,7 +190,12 @@ struct ServiceRow: View {
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    private var status: OpeningStatus { service.availability.status(at: now) }
+    /// Whether the hours are a fixed weekly schedule. Only then can a bank holiday
+    /// make the status wrong, so only then is the caveat shown.
+    static func keepsScheduledHours(_ availability: Availability) -> Bool {
+        if case .schedule = availability { return true }
+        return false
+    }
 
     /// Whether the no-phone line should render for this kind, given whether this list
     /// allows it at all. Extracted from `body` so the rule is testable without
@@ -227,7 +232,19 @@ struct ServiceRow: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            OpeningStatusLabel(status: status)
+            // Redrawn on the minute. The closure reads the clock itself, so an
+            // injected time source is honoured in tests and previews.
+            TimelineView(.everyMinute) { _ in
+                OpeningStatusLabel(status: service.availability.status(at: time.now))
+            }
+
+            if Self.keepsScheduledHours(service.availability) {
+                // The schedule knows weekdays and hours, not bank holidays.
+                Text("help.status.bankHolidays", bundle: .module)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
 
             if let textNote = service.textNote, service.textNumber != nil {
                 Label {
@@ -242,8 +259,17 @@ struct ServiceRow: View {
                 TextButton(number: number) { contact.text(number) }
             }
 
-            if let phone = service.phone, let number = PhoneNumber(phone) {
-                CallButton(number: number, serviceName: service.name) { contact.call(number, service.name) }
+            if let phone = service.phone {
+                if let number = PhoneNumber(phone) {
+                    CallButton(number: number, serviceName: service.name) { contact.call(number, service.name) }
+                } else {
+                    // A number exists but could not be read. Saying "no phone line"
+                    // here would be false, so say what is true and point elsewhere.
+                    Text("help.phoneUnavailable", bundle: .module)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             } else if Self.shouldShowNoPhoneLine(kind: service.kind, showsNoPhoneLine: showsNoPhoneLine) {
                 // Only where someone might look for a number that does not exist
                 // (see `showsNoPhoneLine`); a web-only reporting route needs no telling.
@@ -283,10 +309,14 @@ struct OpeningStatusLabel: View {
     var body: some View {
         switch status {
         case .openNow:
-            // Never colour alone: the icon and the words carry the meaning too.
-            Label { Text("help.status.open", bundle: .module) } icon: { Image(systemName: "checkmark.circle.fill") }
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.green)
+            // Never colour alone: the icon and the words carry the meaning too. Only
+            // the icon is green; green text on a light background is too faint.
+            Label {
+                Text("help.status.open", bundle: .module).foregroundStyle(.primary)
+            } icon: {
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+            }
+            .font(.subheadline.weight(.medium))
         case .closedNow:
             Label { Text("help.status.closed", bundle: .module) } icon: { Image(systemName: "moon.fill") }
                 .font(.subheadline.weight(.medium))

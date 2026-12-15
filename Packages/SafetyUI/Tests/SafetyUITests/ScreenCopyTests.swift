@@ -98,12 +98,35 @@ struct ScreenCopyTests {
             .rejected(.duplicate(existingName: "Alice"), number: "07700 900001"),
             .saveFailed,
             .pickerUnavailable,
+            .listFull,
         ]
         for problem in problems {
             #expect(isResolved(problem.message), "Unresolved copy for \(problem)")
         }
         #expect(ContactsModel.Problem.rejected(.serviceNumber, number: "999").message.contains("999"))
         #expect(ContactsModel.Problem.rejected(.duplicate(existingName: "Alice"), number: "x").message.contains("Alice"))
+        #expect(ContactsModel.Problem.listFull.message.contains(String(ContactsModel.maximumContacts)))
+    }
+
+    @Test("Each reason the contacts cannot be read has its own words, and only damage mentions a new list")
+    func unreadableReasons() {
+        let damaged = ContactsModel.UnreadableReason.damaged.explanation
+        let newer = ContactsModel.UnreadableReason.newerVersion.explanation
+        let temporary = ContactsModel.UnreadableReason.temporary.explanation
+        for text in [damaged, newer, temporary] { #expect(isResolved(text)) }
+        #expect(Set([damaged, newer, temporary]).count == 3)
+        #expect(damaged.lowercased().contains("new list"))
+        #expect(!newer.lowercased().contains("new list"))
+        #expect(!temporary.lowercased().contains("new list"))
+        #expect(newer.lowercased().contains("update"))
+        #expect(temporary.contains("Nothing has been deleted"))
+    }
+
+    @Test("The VoiceOver label of a Call button names the service as well as the number")
+    func namedCallLabel() {
+        let label = String(format: Strings.localized("help.call.named"), "Samaritans", "116 123")
+        #expect(label.contains("Samaritans"))
+        #expect(label.contains("116 123"))
     }
 
     @Test("The combined sent message format has exactly the two positional placeholders")
@@ -125,7 +148,14 @@ struct ScreenCopyTests {
         "contacts.remove.row",
         "contacts.unreadable.title", "contacts.unreadable.body", "contacts.unreadable.startNew",
         "contacts.unreadable.confirmTitle", "contacts.unreadable.confirmMessage",
+        "contacts.unreadable.body.newerVersion", "contacts.unreadable.body.temporary", "contacts.unreadable.retry",
+        "contacts.problem.listFull",
         "settings.testMode.toggle", "settings.testMode.footer",
+        "settings.region.label", "settings.region.automatic", "settings.region.unitedKingdom",
+        "settings.region.elsewhere", "settings.region.footer",
+        "region.notice.title", "region.notice.body", "region.notice.setUK", "region.notice.setUK.hint",
+        "privacyCover.title", "nearby.asOf",
+        "help.call.named", "help.phoneUnavailable", "help.status.bankHolidays",
     ])
     func keysResolve(key: String) {
         expectCatalogueEntry(key)

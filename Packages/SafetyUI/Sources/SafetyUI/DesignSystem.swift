@@ -106,6 +106,7 @@ public extension EnvironmentValues {
             reduceTransparency: accessibilityReduceTransparency,
             increaseContrast: colorSchemeContrast == .increased,
             boldText: legibilityWeight == .bold,
+            buttonShapes: accessibilityShowButtonShapes,
             differentiateWithoutColor: accessibilityDifferentiateWithoutColor
         )
     }

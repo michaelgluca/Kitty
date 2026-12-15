@@ -47,6 +47,17 @@ struct ServiceContact {
     /// The number, and the service's name for the confirmation.
     let call: (PhoneNumber, String) -> Void
     let text: (PhoneNumber) -> Void
+    /// The session the host read Test Mode from. `nil` when none was supplied.
+    var testMode: TestModeSession?
+
+    /// The Test Mode banner, as a list section, shown only while Test Mode is on.
+    /// Every screen inside a `ServiceContactHost` puts this first in its list, so a
+    /// screen that can call or text always says when those go to a stand-in number.
+    @MainActor @ViewBuilder var testModeBanner: some View {
+        if let testMode, testMode.isOn {
+            Section { TestModeBanner(session: testMode) }
+        }
+    }
 }
 
 /// Hands its content the way to call and text a service, and presents the
@@ -71,7 +82,7 @@ struct ServiceContactHost<Content: View>: View {
     private var isTestMode: Bool { testMode?.isOn == true }
 
     var body: some View {
-        content(ServiceContact(call: call, text: text))
+        content(ServiceContact(call: call, text: text, testMode: testMode))
             .confirmationDialog(
                 Text(actions.pendingCall.map { String(format: Strings.localized("help.callConfirm.title"), $0.serviceName) } ?? ""),
                 isPresented: Binding(get: { actions.pendingCall != nil }, set: { if !$0 { actions.pendingCall = nil } }),

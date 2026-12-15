@@ -25,6 +25,8 @@ struct RefugesScreen: View {
         let shown = Self.nationShown(saved: nationPreference.nation, unsavedChoice: nationPreference.unsavedChoice, detected: detected)
         ServiceContactHost { contact in
             List {
+                contact.testModeBanner
+
                 if let pack {
                     Section {
                         VStack(alignment: .leading, spacing: Design.Space.tight) {
@@ -39,7 +41,7 @@ struct RefugesScreen: View {
                     }
 
                     RefugesNationSection(preference: nationPreference, detected: detected, shown: shown, pick: pick)
-                    RefugeListSection(pack: pack, nation: shown.nation, now: services.time.now, contact: contact)
+                    RefugeListSection(pack: pack, nation: shown.nation, time: services.time, contact: contact)
                 } else {
                     // The pack is bundled, so this should be unreachable in a real
                     // install — but reachable in DEBUG (-kitty.withoutContent), and a
@@ -147,14 +149,14 @@ private struct RefugeListSection: View {
 
     let pack: ContentPack
     let nation: Nation?
-    let now: Date
+    let time: any TimeSource
     let contact: ServiceContact
 
     var body: some View {
         if let nation {
             Section {
                 ForEach(pack.refuges(for: nation)) { service in
-                    ServiceRow(service: service, now: now, contact: contact, showsNoPhoneLine: false)
+                    ServiceRow(service: service, time: time, contact: contact, showsNoPhoneLine: false)
                 }
             } header: {
                 Text(String(format: Strings.localized("refuges.list.header"), NationCopy.name(nation)))

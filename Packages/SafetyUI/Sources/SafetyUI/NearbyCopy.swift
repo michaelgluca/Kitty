@@ -28,6 +28,12 @@ enum NearbyCopy {
     /// read as current.
     static var updating: String { Strings.localized("nearby.state.updating") }
 
+    /// When a result was found, as a time of day, with how to search again.
+    static func asOf(_ date: Date, timeZone: TimeZone, locale: Locale = .autoupdatingCurrent) -> String {
+        let time = date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: locale, timeZone: timeZone))
+        return String(format: Strings.localized("nearby.asOf"), time)
+    }
+
     /// Whether the "front counters keep limited hours / 999 in an emergency" note is
     /// shown. It belongs wherever a station was looked for — found or not — because
     /// the person with no station, no signal or no fix is the one who most needs the

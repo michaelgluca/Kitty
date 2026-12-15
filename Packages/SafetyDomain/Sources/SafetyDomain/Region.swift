@@ -64,10 +64,12 @@ public enum RegionResolver {
         let upper = code.uppercased()
         switch upper {
         case "GBR": return "GB"
-        // The UK's constituent-country and dependency codes are not GB, but a user
-        // there needs UK services. `UK` is not an ISO code at all, yet it appears in
-        // the wild often enough to be worth accepting.
+        // `UK` is not an ISO code at all, yet it appears in the wild often enough to
+        // be worth accepting.
         case "UK": return "GB"
+        // Jersey, Guernsey and the Isle of Man have their own ISO codes, but 999
+        // works there and a user there needs the UK services layer.
+        case "JE", "JEY", "GG", "GGY", "IM", "IMN": return "GB"
         default: return upper
         }
     }

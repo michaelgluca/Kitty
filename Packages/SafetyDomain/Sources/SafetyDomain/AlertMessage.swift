@@ -14,6 +14,8 @@ public struct AlertStrings: Sendable {
     public var locationLink: String
     /// One `%@`: plain decimal coordinates.
     public var coordinates: String
+    /// One `%@`: how accurate the location is, as a whole number of metres.
+    public var locationAccuracy: String
     public var locationUnavailable: String
     /// One `%@`: the battery level as a percentage.
     public var battery: String
@@ -27,6 +29,7 @@ public struct AlertStrings: Sendable {
         sentAt: String,
         locationLink: String,
         coordinates: String,
+        locationAccuracy: String,
         locationUnavailable: String,
         battery: String,
         disclaimer: String,
@@ -36,6 +39,7 @@ public struct AlertStrings: Sendable {
         self.sentAt = sentAt
         self.locationLink = locationLink
         self.coordinates = coordinates
+        self.locationAccuracy = locationAccuracy
         self.locationUnavailable = locationUnavailable
         self.battery = battery
         self.disclaimer = disclaimer
@@ -115,12 +119,19 @@ public enum AlertMessageRenderer {
             let pair = "\(format(fix.coordinate.latitude)), \(format(fix.coordinate.longitude))"
             lines.append(String(format: strings.locationLink, mapsLink(for: fix.coordinate)))
             lines.append(String(format: strings.coordinates, pair))
+            // Five decimal places read as "to the metre". The reading may be good to
+            // 10 m or to 900 m, and the person going to help needs to know which.
+            if let metres = fix.statedAccuracyMetres {
+                lines.append(String(format: strings.locationAccuracy, String(metres)))
+            }
         } else {
             lines.append(strings.locationUnavailable)
         }
 
-        if let fraction = context.batteryFraction {
-            let percent = Int((fraction * 100).rounded())
+        // A reading that is not a number is left out, like a missing one, and any
+        // other is clamped: this renderer must return a message whatever it is given.
+        if let fraction = context.batteryFraction, fraction.isFinite {
+            let percent = Int((min(max(fraction, 0), 1) * 100).rounded())
             lines.append(String(format: strings.battery, "\(percent)%"))
         }
 

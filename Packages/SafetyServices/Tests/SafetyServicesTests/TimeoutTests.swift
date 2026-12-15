@@ -85,4 +85,44 @@ struct TimeoutTests {
         }
         #expect(cancelled.isSet)
     }
+
+    @Test("Cancelling the caller cancels the operation, and the caller still gets its answer", .timeLimit(.minutes(1)))
+    func callerCancellationReachesTheOperation() async {
+        let cancelled = Flag()
+        let started = Gate()
+        let caller = Task { () -> Int? in
+            await firstResult(within: .seconds(30)) {
+                started.open()
+                do {
+                    try await Task.sleep(for: .seconds(30))
+                } catch {
+                    cancelled.set()
+                }
+                return 7
+            }
+        }
+        await started.wait()
+        caller.cancel()
+        // The operation heard the cancellation and answered at once, well inside
+        // the thirty seconds either sleep would otherwise take.
+        #expect(await caller.value == 7)
+        #expect(cancelled.isSet)
+    }
+
+    @Test("An operation that ignores a cancelled caller is still bounded by the timeout", .timeLimit(.minutes(1)))
+    func cancelledCallerStillTimesOut() async {
+        let gate = Gate()
+        let started = Gate()
+        let caller = Task { () -> Int? in
+            await firstResult(within: .milliseconds(100)) {
+                started.open()
+                await gate.wait()
+                return 1
+            }
+        }
+        await started.wait()
+        caller.cancel()
+        #expect(await caller.value == nil)
+        gate.open()
+    }
 }

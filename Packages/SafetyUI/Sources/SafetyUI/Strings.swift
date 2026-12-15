@@ -17,6 +17,7 @@ public enum Strings {
             sentAt: localized("alert.body.sentAt"),
             locationLink: localized("alert.body.locationLink"),
             coordinates: localized("alert.body.coordinates"),
+            locationAccuracy: localized("alert.body.locationAccuracy"),
             locationUnavailable: localized("alert.body.locationUnavailable"),
             battery: localized("alert.body.battery"),
             disclaimer: localized("alert.body.disclaimer"),

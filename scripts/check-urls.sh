@@ -21,8 +21,8 @@ ALLOWLIST="${1:-docs/url-allowlist.txt}"
 MANUAL_MAX_AGE_DAYS=90
 # How many times a URL that timed out or was told to wait is tried, and the pause
 # between tries.
-ATTEMPTS=${ATTEMPTS:-3}
-RETRY_PAUSE_SECONDS=${RETRY_PAUSE_SECONDS:-20}
+ATTEMPTS=${ATTEMPTS:-5}
+RETRY_PAUSE_SECONDS=${RETRY_PAUSE_SECONDS:-30}
 [ -f "$ALLOWLIST" ] || { echo "OK: no allowlist yet (no content shipped)."; exit 0; }
 
 # A real browser User-Agent. Some charity and police sites sit behind bot

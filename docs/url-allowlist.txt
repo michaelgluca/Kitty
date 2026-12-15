@@ -18,7 +18,7 @@
 # URLs must be canonical: the checker fails on any redirect to a different address.
 
 https://247sexualabusesupport.org.uk/ | Rape and Sexual Abuse Support Line
-https://999bsl.co.uk/ | 999 BSL
+https://999bsl.co.uk/ | 999 BSL | manual 2026-12-15
 https://dsahelpline.org/ | DSA Helpline
 https://mensadviceline.org.uk/ | Advice Line
 https://support.apple.com/en-gb/guide/iphone/iph3c99374c/ios | SOS
@@ -57,7 +57,7 @@ https://support.apple.com/en-gb/guide/personal-safety/ipsd0be4c185/web | Lock or
 https://www.acas.org.uk/employment-tribunal-time-limits | Employment tribunal time limits - Acas
 https://www.acas.org.uk/equal-pay | Equal pay
 https://www.acas.org.uk/sexual-harassment | What sexual harassment is - Sexual harassment - Acas
-https://www.cps.gov.uk/how-cps-charges-and-prosecutes-rape-cases | How the CPS charges and prosecutes rape cases
+https://www.cps.gov.uk/our-commitment-rape-victims | Our commitment to rape victims
 https://www.cps.gov.uk/prosecution-guidance/stalking-or-harassment | Stalking or Harassment
 https://www.cps.gov.uk/rasso-guide/what-you-need-know-first-0 | What you need to know first - Rape and Serious Sexual Assault
 https://www.gov.uk/female-genital-mutilation-help-advice | Female genital mutilation: help and advice - GOV.UK
@@ -130,7 +130,7 @@ https://www.scotland.police.uk/advice/stalking-and-harassment/ | Stalking and ha
 https://www.scotland.police.uk/what-s-happening/news/2025/october/more-than-19-500-disclosures-given-to-people-at-risk-of-domestic-abuse/ | abusive past in ten years - Police Scotland
 
 # ── Refuge routes ──────────────────────────────────────────────
-https://bawso.org.uk/en/ | Bawso
+https://bawso.org.uk/en/ | Bawso | manual 2026-12-15
 https://dsahelpline.org/get-help/what-to-expect-when-you-contact-us | What to Expect When You Contact The DSA Helpline
 https://southallblacksisters.org.uk/our-services/domestic-abuse-helpline/ | Domestic Abuse Helpline - Southall Black Sisters
 https://welshwomensaid.org.uk/information-support/find-your-local-service/ | Find your local service : Welsh Women's Aid

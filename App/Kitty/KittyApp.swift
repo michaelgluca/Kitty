@@ -32,11 +32,15 @@ struct KittyApp: App {
     private let pack: ContentPack?
     /// The person's say over whether UK services are shown. Built once, here.
     private let region: SystemRegionChoice
+    /// Finishes tips that complete after their purchase sheet has gone. Held for the
+    /// life of the app.
+    private let tipTransactions: Task<Void, Never>
 
     init() {
         services = Services.live()
         region = SystemRegionChoice.live()
         pack = Self.loadContent()
+        tipTransactions = TipTransactions.finishAsTheyArrive(productIDs: TipProducts.ids)
     }
 
     private static func loadContent() -> ContentPack? {
@@ -80,10 +84,12 @@ extension Services {
         services.maps = AppleMapsOpener()
         services.areas = MapKitAreaNamer()
         services.nations = UserDefaultsNationStore(defaults: .standard, key: nationStoreKey())
+        services.tips = StoreKitTipping(productIDs: TipProducts.ids)
         #if DEBUG
         UITestSupport.prepare(services.contacts)
         UITestSupport.prepare(nations: services.nations)
         if UITestSupport.stubsNearby { UITestSupport.stubNearby(&services) }
+        if UITestSupport.stubsTips { UITestSupport.stubTips(&services) }
         #endif
         return services
     }

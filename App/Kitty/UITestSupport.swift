@@ -18,6 +18,9 @@ import SafetyServices
 ///   `-kitty.uiTest`.
 /// - `-kitty.stubNearbySearchFails`: with `-kitty.stubNearby`, the station search
 ///   cannot run, as with no signal, so the failure state can be tested.
+/// - `-kitty.stubTips`: two fixed tips that always go through, so the support screen
+///   can be tested with no App Store, no account and no charge. Honoured only together
+///   with `-kitty.uiTest`.
 /// - `-kitty.resetNation`: start with no saved nation (all of the UK), so a nation one
 ///   test chose never narrows the next test's lists. Honoured only together with
 ///   `-kitty.uiTest`.
@@ -30,6 +33,8 @@ enum UITestSupport {
     static var withoutContent: Bool { isActive && arguments.contains("-kitty.withoutContent") }
 
     static var stubsNearby: Bool { isActive && arguments.contains("-kitty.stubNearby") }
+
+    static var stubsTips: Bool { isActive && arguments.contains("-kitty.stubTips") }
 
     private static var stubbedSearchFails: Bool { arguments.contains("-kitty.stubNearbySearchFails") }
 
@@ -80,6 +85,22 @@ enum UITestSupport {
         // stays testable too — see `FixedMaps`.
         services.maps = FixedMaps(result: true)
     }
+
+    /// Fixed tips for the support screen UI tests. Nothing reaches the App Store, so
+    /// nothing is ever charged. Debug builds only.
+    static func stubTips(_ services: inout Services) {
+        services.tips = FixedTips()
+    }
+}
+
+private struct FixedTips: Tipping {
+    func options() async -> TipOptionsOutcome {
+        .found([
+            TipOption(id: "test.tip.small", displayName: "Small coffee", displayPrice: "£0.99"),
+            TipOption(id: "test.tip.large", displayName: "Large coffee", displayPrice: "£2.99"),
+        ])
+    }
+    func tip(_ option: TipOption) async -> TipOutcome { .completed }
 }
 
 private struct FixedLocation: LocationProviding {

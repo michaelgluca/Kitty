@@ -54,6 +54,14 @@ technicality. There is no backend to collect anything into.
 - Contacts are stored in the iOS Keychain, on this device only, never synced.
 - There is no logging of any personal data.
 
+## Free, with optional tips
+
+Kitty G is free, with no ads, no subscriptions and nothing locked away. If it has helped you, you can
+leave an optional tip from **Settings > Support Kitty G** towards the yearly Apple developer fee that
+keeps it on the App Store. Tips go through Apple's in-app purchase, unlock nothing, and the app never
+learns who left one. Apple does email a receipt and list the tip in your purchase history, and the
+screen says so before you tap.
+
 **Be aware of what the app cannot hide.** A message you send stays in Messages. A call stays in
 Recents. The app appears by name in Spotlight, Settings, App Library, Screen Time and your App Store
 purchase history. Kitty G does not claim to be invisible, and you should not rely on it being so. If

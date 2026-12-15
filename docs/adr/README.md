@@ -21,3 +21,4 @@ says so.
 | [0012](0012-alert-flow-and-test-mode.md) | The alert flow and Test Mode | Accepted |
 | [0013](0013-learn-and-nearby.md) | Learn and Nearby: rights, iPhone features, police stations, refuges | Accepted |
 | [0014](0014-help-and-learn-filters.md) | Filtering Get help and Learn: nation, topics and search | Accepted |
+| [0015](0015-optional-tips.md) | Optional tips through in-app purchase, never gating anything | Accepted |

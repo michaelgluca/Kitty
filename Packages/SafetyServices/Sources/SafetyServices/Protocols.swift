@@ -212,3 +212,48 @@ public protocol NationStoring: Sendable {
     /// Saves an id, or clears it with `nil`. Throws when the value did not stick.
     func save(_ nationID: String?) throws
 }
+
+// MARK: - Support
+
+/// One tip the person can leave, as the store describes it. Nothing in the app is
+/// unlocked by a tip; it is a thank you and nothing more. See ADR-0015.
+public struct TipOption: Sendable, Equatable, Identifiable {
+    /// The store's product identifier.
+    public let id: String
+    /// The name set for the product in App Store Connect, such as "Small coffee".
+    public let displayName: String
+    /// The price, already formatted by the store for the person's own storefront.
+    public let displayPrice: String
+
+    public init(id: String, displayName: String, displayPrice: String) {
+        self.id = id
+        self.displayName = displayName
+        self.displayPrice = displayPrice
+    }
+}
+
+public enum TipOptionsOutcome: Sendable, Equatable {
+    case found([TipOption])
+    /// No tips can be offered: no connection, purchases are restricted on this device,
+    /// or the products are not set up. Reported, so the screen can say so.
+    case unavailable
+}
+
+public enum TipOutcome: Sendable, Equatable {
+    case completed
+    case cancelled
+    /// Waiting on someone else, such as a parent approving through Ask to Buy, or on
+    /// the bank. The person has not been charged yet.
+    case pending
+    case failed
+}
+
+public protocol Tipping: Sendable {
+    /// The tips on offer, cheapest first. Asked for only when the person opens the
+    /// support screen, never at launch.
+    @MainActor func options() async -> TipOptionsOutcome
+
+    /// Shows the system purchase sheet for one tip. Nothing is charged unless the
+    /// person confirms it there. Must always return.
+    @MainActor func tip(_ option: TipOption) async -> TipOutcome
+}

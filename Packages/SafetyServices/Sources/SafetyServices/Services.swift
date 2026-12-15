@@ -22,6 +22,7 @@ public struct Services: Sendable {
     public var maps: any MapsOpening
     public var areas: any AreaNaming
     public var nations: any NationStoring
+    public var tips: any Tipping
 
     public init(
         location: any LocationProviding,
@@ -37,7 +38,8 @@ public struct Services: Sendable {
         routes: any RouteFinding,
         maps: any MapsOpening,
         areas: any AreaNaming,
-        nations: any NationStoring
+        nations: any NationStoring,
+        tips: any Tipping
     ) {
         self.location = location
         self.messages = messages
@@ -53,6 +55,7 @@ public struct Services: Sendable {
         self.maps = maps
         self.areas = areas
         self.nations = nations
+        self.tips = tips
     }
 
     /// Everything reports its own unavailability.
@@ -76,7 +79,8 @@ public struct Services: Sendable {
             routes: UnavailableRouteFinder(),
             maps: UnavailableMapsOpener(),
             areas: UnavailableAreaNamer(),
-            nations: UnavailableNationStore()
+            nations: UnavailableNationStore(),
+            tips: UnavailableTipping()
         )
     }
 }
@@ -148,6 +152,14 @@ public struct UnavailableNationStore: NationStoring {
     public init() {}
     public func load() throws -> String? { throw NationStoreFailure.unavailable }
     public func save(_ nationID: String?) throws { throw NationStoreFailure.unavailable }
+}
+
+/// Offers no tips, so a screen given no real store says tips cannot be loaded rather
+/// than showing an empty list.
+public struct UnavailableTipping: Tipping {
+    public init() {}
+    @MainActor public func options() async -> TipOptionsOutcome { .unavailable }
+    @MainActor public func tip(_ option: TipOption) async -> TipOutcome { .failed }
 }
 
 /// Holds nothing across launches. Used only as a safe default.

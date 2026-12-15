@@ -22,11 +22,13 @@
 		AA00000000000000000069 /* SystemContactPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000059 /* SystemContactPicker.swift */; };
 		AA0000000000000000006A /* UITestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000005A /* UITestSupport.swift */; };
 		AA0000000000000000006B /* MapKitAdapters.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000005B /* MapKitAdapters.swift */; };
+		AA000000000000000000C1 /* StoreKitTipping.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000C0 /* StoreKitTipping.swift */; };
 		AA00000000000000000099 /* HelpCallTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00000000000000000098 /* HelpCallTests.swift */; };
 		AA0000000000000000009D /* AlertFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000009C /* AlertFlowTests.swift */; };
 		AA0000000000000000009F /* XCUIApplication+Kitty.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000009E /* XCUIApplication+Kitty.swift */; };
 		AA000000000000000000A1 /* LearnNearbyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000A0 /* LearnNearbyTests.swift */; };
 		AA000000000000000000A3 /* FilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000A2 /* FilterTests.swift */; };
+		AA000000000000000000C3 /* SupportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA000000000000000000C2 /* SupportTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -55,12 +57,14 @@
 		AA00000000000000000059 /* SystemContactPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemContactPicker.swift; sourceTree = "<group>"; };
 		AA0000000000000000005A /* UITestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITestSupport.swift; sourceTree = "<group>"; };
 		AA0000000000000000005B /* MapKitAdapters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapKitAdapters.swift; sourceTree = "<group>"; };
+		AA000000000000000000C0 /* StoreKitTipping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitTipping.swift; sourceTree = "<group>"; };
 		AA00000000000000000098 /* HelpCallTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpCallTests.swift; sourceTree = "<group>"; };
 		AA0000000000000000009C /* AlertFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertFlowTests.swift; sourceTree = "<group>"; };
 		AA0000000000000000009E /* XCUIApplication+Kitty.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XCUIApplication+Kitty.swift"; sourceTree = "<group>"; };
 		AA00000000000000000091 /* KittyUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KittyUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA000000000000000000A0 /* LearnNearbyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnNearbyTests.swift; sourceTree = "<group>"; };
 		AA000000000000000000A2 /* FilterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterTests.swift; sourceTree = "<group>"; };
+		AA000000000000000000C2 /* SupportTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -116,6 +120,7 @@
 				AA00000000000000000059 /* SystemContactPicker.swift */,
 				AA0000000000000000005A /* UITestSupport.swift */,
 				AA0000000000000000005B /* MapKitAdapters.swift */,
+				AA000000000000000000C0 /* StoreKitTipping.swift */,
 				AA00000000000000000053 /* Assets.xcassets */,
 				AA00000000000000000054 /* PrivacyInfo.xcprivacy */,
 				AA00000000000000000042 /* Info.plist */,
@@ -140,6 +145,7 @@
 				AA0000000000000000009E /* XCUIApplication+Kitty.swift */,
 				AA000000000000000000A0 /* LearnNearbyTests.swift */,
 				AA000000000000000000A2 /* FilterTests.swift */,
+				AA000000000000000000C2 /* SupportTests.swift */,
 			);
 			path = UITests;
 			sourceTree = "<group>";
@@ -246,6 +252,7 @@
 				AA00000000000000000069 /* SystemContactPicker.swift in Sources */,
 				AA0000000000000000006A /* UITestSupport.swift in Sources */,
 				AA0000000000000000006B /* MapKitAdapters.swift in Sources */,
+				AA000000000000000000C1 /* StoreKitTipping.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -258,6 +265,7 @@
 				AA0000000000000000009F /* XCUIApplication+Kitty.swift in Sources */,
 				AA000000000000000000A1 /* LearnNearbyTests.swift in Sources */,
 				AA000000000000000000A3 /* FilterTests.swift in Sources */,
+				AA000000000000000000C3 /* SupportTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

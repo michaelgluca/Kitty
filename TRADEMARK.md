@@ -11,7 +11,7 @@ distinction matters more than it does for most software.
 If someone publishes a modified build of this app under the same name and icon, a person in danger
 cannot tell the difference. A fork that quietly removes the offline path, breaks the 999
 confirmation, adds an analytics SDK, or transmits location to a server would look identical to this
-app on a store listing — and the people most likely to be harmed are the people least able to
+app on a store listing, and the people most likely to be harmed are the people least able to
 investigate. That is a physical safety problem, not an intellectual property grievance.
 
 So: **take the code, and change the name.**
@@ -57,8 +57,8 @@ Then make it clear in your own listing and README that your build is not this pr
 ## Reporting misuse
 
 Open a private report through GitHub's security advisory form on this repository, or a public issue
-if the misuse is already public. If a fork is endangering users — for example by presenting itself
-as this app while breaking a safety-critical path — say so explicitly; that is treated as urgent
+if the misuse is already public. If a fork is endangering users (for example by presenting itself
+as this app while breaking a safety-critical path), say so explicitly; that is treated as urgent
 rather than as a routine trade mark matter.
 
 ## A note on the name

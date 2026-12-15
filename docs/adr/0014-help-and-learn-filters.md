@@ -1,4 +1,4 @@
-# ADR-0014 — Filtering Get help and Learn: nation, topics and search
+# ADR-0014: Filtering Get help and Learn: nation, topics and search
 
 **Status:** Accepted
 
@@ -16,8 +16,8 @@ wrong filter hides the line someone needed. These are the rules that keep that f
   Test Mode banner is rendered from the session, not the pack. `ContentFilter` never takes either
   as input, so nothing in the filter code can hide them.
 - **The person chooses the nation; the app never does.** The default is "All of the UK" (`nation:
-  Nation? = nil`). A nation Nearby detects is offered — `NationPreference.offer(detected:)` returns
-  it only when it differs from the one chosen — and applied only by `choose(_:)`. When a saved
+  Nation? = nil`). A nation Nearby detects is offered (`NationPreference.offer(detected:)` returns
+  it only when it differs from the one chosen) and applied only by `choose(_:)`. When a saved
   nation differs from the detected one, perhaps because the person moved, `isStale(detected:)`
   flags it as a visible row on Get help, Learn and Refuges, not only inside the nation menu. It is
   never switched silently.
@@ -41,11 +41,11 @@ wrong filter hides the line someone needed. These are the rules that keep that f
 - **A failed pick is held for the session only, and a failed "All of the UK" is told apart from no
   failure.** `unsavedChoice` is typed `UnsavedChoice?`, not a plain `Nation?`: a failed choice can
   itself be "all of the UK" (`UnsavedChoice(nation: nil)`), which must not collapse to the same
-  `nil` as "nothing failed". It is never persisted, and any later choice — saved or not — replaces
+  `nil` as "nothing failed". It is never persisted, and any later choice, saved or not, replaces
   it, so a stale failure can never reattach to an unrelated one. Refuges shows the refuges-specific
   "could not be saved, so it is used on this screen only" wording only when the nation actually
   listed is that unsaved pick (`RefugesScreen.NationShown.isUnsavedPick`); every other save
-  failure — one made elsewhere, or a failed "all of the UK" that names no nation — shows the neutral
+  failure (one made elsewhere, or a failed "all of the UK" that names no nation) shows the neutral
   `refugesCouldNotSaveElsewhere` note instead, which claims nothing about what is on screen. On
   Refuges, choosing a `nil` pick is ignored (`RefugesScreen.pick`): the nation picker there has no
   "all of the UK" entry, only a "Choose" placeholder (`refuges.nation.choose`) until a nation is
@@ -55,11 +55,11 @@ wrong filter hides the line someone needed. These are the rules that keep that f
   showing everywhere ("when in doubt, show") and otherwise defers to `Coverage.includes(_:)`, where
   `london` counts as England. A rights topic shows when `ContentFilter.split` leaves at least one
   point for the chosen nation; the rest are returned as `elsewhere` and shown in `RightsTopicScreen`
-  collapsed under "Different elsewhere in the UK" (`rights.elsewhere`) — hidden until opened, never
+  collapsed under "Different elsewhere in the UK" (`rights.elsewhere`), hidden until opened, never
   removed.
-- **Topic tags are content claims.** `Topic` is a fixed, `Codable` set of eight chips — domestic
+- **Topic tags are content claims.** `Topic` is a fixed, `Codable` set of eight chips (domestic
   abuse, sexual violence, stalking & harassment, online abuse, forced marriage & FGM, housing &
-  money, work, and reporting & victims' rights — plus `general`, which is not a chip: it marks help
+  money, work, and reporting & victims' rights) plus `general`, which is not a chip: it marks help
   open to anyone in distress (Samaritans) and shows under every topic. Chips combine with OR
   (`ContentFilter.isAbout`). `ContentPack.validate()` rejects a service or reporting route with no
   topics, a reporting route or rights topic tagged `general`, a refuge route tagged at all, a
@@ -68,14 +68,14 @@ wrong filter hides the line someone needed. These are the rules that keep that f
   `TopicTagTests.expected`, with the evidence for each tag beside it, so a change to any tag is a
   reviewed diff. The rule for a doubtful tag is to tag: chips are OR, so an extra tag only adds a
   row, and a missing tag hides help.
-- **Search is offline and deterministic.** `SearchText` folds on a fixed `en_GB` locale — never the
-  phone's — with `.caseInsensitive`, `.diacriticInsensitive` and `.widthInsensitive`, and then
+- **Search is offline and deterministic.** `SearchText` folds on a fixed `en_GB` locale (never the
+  phone's) with `.caseInsensitive`, `.diacriticInsensitive` and `.widthInsensitive`, and then
   strips the straight apostrophe and every curly one the pack or iOS smart punctuation can produce
   (`\u{2018}`, `\u{2019}`, `\u{02BC}`), so a query typed with either finds "Women's Aid" however the
   pack itself spells it. `ContentFilter` requires every word to appear across an item's name or title,
   summary, audience, and its topics' search terms, and combines the result with the nation and topics
   by AND (`FilterCriteria`). A query of only spaces or punctuation folds to no words, so it is no
-  search at all — `FilterCopy.summary` and the no-matches state both check
+  search at all: `FilterCopy.summary` and the no-matches state both check
   `SearchText.isSearch(_:)`, not the raw string.
 - **Search finds help by the words people type, not only the words an entry uses.** Each topic's
   search terms (`TopicCopy.searchTerms`) are its chip name plus a catalogue string of the other words
@@ -94,7 +94,7 @@ wrong filter hides the line someone needed. These are the rules that keep that f
   Stalking & harassment" whenever the nation, a topic or a search narrows anything, in chip order
   rather than tap order so the same filter always reads the same; it is `nil`, and the line is
   absent, only when nothing is narrowed. `ScreenFilter.clear()` resets topics and search and leaves
-  the nation untouched — the nation is `NationPreference`'s, not `ScreenFilter`'s, to clear. When a
+  the nation untouched; the nation is `NationPreference`'s, not `ScreenFilter`'s, to clear. When a
   screen's filtered content is empty, it shows a no-matches state with Clear: on Get help that is
   true even though the 999 routes are still there (`HelpContent.hasNoMatches` does not count them);
   on Learn it is true inside the rights section even while iPhone features are still listed
@@ -103,7 +103,7 @@ wrong filter hides the line someone needed. These are the rules that keep that f
   matches, and Clear keeps it.
 - **Refuges still show the nation found from the location until the person chooses**, labelled with
   a footer and not saved, as in ADR-0013. `RefugesScreen.nationShown` gives the saved nation first,
-  then an unsaved pick that named a nation, then the detected one, and only then asks — a saved
+  then an unsaved pick that named a nation, then the detected one, and only then asks; a saved
   nation always wins.
 - **The filter controls are a List section**, not an overlay: the nation menu, the topic chips
   (`ChipFlowLayout`, wrapping at any text size, each a `Button` at least `Design.minimumTapTarget`

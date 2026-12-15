@@ -21,7 +21,7 @@ it anyway.
 
 This is a single-maintainer project, so those are honest targets rather than a contractual SLA. If
 you have not heard back within the acknowledgement window, please escalate by opening a public issue
-that says only that you are awaiting a response to a private report — no details.
+that says only that you are awaiting a response to a private report, with no details.
 
 Coordinated disclosure is preferred: please give us a chance to ship a fix before publishing. There
 is no bug bounty. Reporters are credited in the advisory and the changelog unless they ask not to be.
@@ -34,7 +34,7 @@ stating explicitly. It follows **OWASP MASVS v2.1.0**, targeting the **MAS-L2 + 
 The adversaries we design against:
 
 1. **A lost or stolen phone.** Offline attacker, possibly with forensic tooling.
-2. **Someone with physical access to the unlocked phone — typically an abusive partner.** This is the
+2. **Someone with physical access to the unlocked phone, typically an abusive partner.** This is the
    dominant threat and it shapes most of the design. MAS-L2's stated attacker model covers exactly
    this: "a third party with or without physical access".
 3. **A malicious fork, contributor or dependency.** A modified build that looks like this app but
@@ -55,7 +55,7 @@ to pin to, because there is no backend.
 Kitty G cannot hide itself. Its name remains visible in Spotlight, Settings, App Library, Screen
 Time, Storage and the App Store purchase history. Sent messages remain in Messages; calls remain in
 Recents. **A report that "an abuser could see the app is installed" is a known and documented
-limitation, not a vulnerability** — but a report that the app *claims* otherwise anywhere in its UI
+limitation, not a vulnerability**, but a report that the app *claims* otherwise anywhere in its UI
 or marketing very much is one, and we want to hear it.
 
 ## In scope
@@ -65,11 +65,11 @@ or marketing very much is one, and we want to hear it.
 - Personal data appearing in logs, crash reports, the app-switcher snapshot or a backup. The app
   covers its content whenever it is not the active app, so the snapshot iOS takes for the app
   switcher shows the cover and not trusted contacts.
-- A safety-critical path that fails silently, or that presents placeholder data as real — for example
+- A safety-critical path that fails silently, or that presents placeholder data as real, for example
   a location that is not the user's actual location.
 - Anything that would make the "Data Not Collected" privacy label untrue.
 - Incorrect emergency information: a wrong phone number, a dead or hijacked link, or guidance that
-  contradicts the issuing body. **Treat these as security issues — they carry the same real-world
+  contradicts the issuing body. **Treat these as security issues: they carry the same real-world
   consequences and we would rather over-triage them.**
 - Supply chain: a dependency appearing where there should be none, or a CI guard that can be bypassed.
 

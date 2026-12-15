@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for considering it. Please read this before opening a pull request — this project has
+Thank you for considering it. Please read this before opening a pull request. This project has
 constraints that are unusual, and several of them will fail your build automatically if you have not
 read them first.
 
@@ -12,17 +12,22 @@ will be declined regardless of how good it is otherwise.
 1. **Zero data collection.** No accounts, no backend, no analytics, no ads, no tracking, no
    third-party SDKs that transmit anything. The App Store privacy label must honestly read *Data Not
    Collected*.
-2. **The user controls every transmission.** Anything leaving the device goes through channels the
-   user operates — Messages, calls, the share sheet. The maintainer must never be able to read it.
+2. **Nothing ever goes to the maintainer.** Data leaves the device only through channels the user
+   operates (Messages, calls, the share sheet) or Apple services the user chooses to use (Apple Maps
+   on the Nearby tab, the App Store for an optional tip). The maintainer must never be able to read
+   any of it.
 3. **Safety-critical reliability.** Core flows work offline, take as few taps as possible, **never
    fail silently**, and degrade gracefully when a permission is denied. The app never contacts
    emergency services without an explicit user action, and every flow must be testable without
    contacting real emergency services.
 4. **Apple frameworks only.** There are currently **zero** third-party dependencies and we intend to
    keep it that way. SPM only if that ever changes.
+5. **Free, with no running costs.** The app is free to use, with nothing locked, no ads and no
+   subscriptions, and nothing is added that costs money to keep running. The only money involved is
+   a voluntary in-app tip towards the Apple developer fee, which unlocks nothing (ADR-0015).
 
 **CI enforces items 1 and 4 mechanically.** A pull request that adds a package dependency or a
-networking symbol fails the build. That is intentional — the guarantee should not depend on anyone
+networking symbol fails the build. That is intentional: the guarantee should not depend on anyone
 remembering it during review.
 
 ## Hard rules in code
@@ -48,7 +53,7 @@ remembering it during review.
 Phone numbers, helpline details, links and guidance are treated as **code, not copy**. A wrong number
 or a dead link in this app has real consequences.
 
-- Every change must cite the **issuing body's own page** — the police force, the charity, gov.uk. Not
+- Every change must cite the **issuing body's own page**: the police force, the charity, gov.uk. Not
   a news article, not a blog, not another app, not an LLM.
 - Every outbound URL goes on the allowlist and is checked by CI.
 - Be aware that well-known sources go bad: `emergencysms.org.uk`, still linked from several UK police
@@ -65,7 +70,7 @@ or a dead link in this app has real consequences.
 3. **Write tests alongside the code. Test-first for anything in the alert or 999 path.**
 4. [Conventional Commits](https://www.conventionalcommits.org/): `feat:`, `fix:`, `docs:`, `chore:`,
    `refactor:`, `test:`.
-5. **Sign off every commit** with `git commit -s` — this project uses the
+5. **Sign off every commit** with `git commit -s`. This project uses the
    [Developer Certificate of Origin](https://developercertificate.org/). CI checks it.
 6. Open the pull request and fill in the template.
 
@@ -74,8 +79,10 @@ or a dead link in this app has real consequences.
 - [ ] Tests written alongside; test-first for alert and 999 paths
 - [ ] No force unwraps; every error branch has a visible state and a test
 - [ ] Every user-facing string in the String Catalog
-- [ ] VoiceOver verified; layout checked at AX5 Dynamic Type with no clipping
-- [ ] Checked in light and dark, with Increase Contrast and Reduce Transparency on
+- [ ] VoiceOver verified; layout checked at AX5 Dynamic Type with no clipping, or the changed
+      screens added to the Accessibility section of `docs/release-checklist.md`
+- [ ] Checked in light and dark, with Increase Contrast and Reduce Transparency on, or added to the
+      same section
 - [ ] No new dependency, no new networking call
 - [ ] An ADR added under `docs/adr/` if a decision was made that a future reader would otherwise have
       to reverse-engineer
@@ -90,13 +97,13 @@ exercise it end to end without contacting anyone.
 
 ## Security
 
-Do not open a public issue for a vulnerability — see [SECURITY.md](SECURITY.md). Note that incorrect
+Do not open a public issue for a vulnerability; see [SECURITY.md](SECURITY.md). Note that incorrect
 emergency information is treated as a security issue.
 
 ## Forks
 
 The code is Apache-2.0; the name and icon are not. If you publish a fork, change the name, bundle
-identifier and icon first — see [TRADEMARK.md](TRADEMARK.md). A modified build that looks like this
+identifier and icon first; see [TRADEMARK.md](TRADEMARK.md). A modified build that looks like this
 one could mislead someone in danger, which is the entire reason that policy exists.
 
 ## Code of Conduct

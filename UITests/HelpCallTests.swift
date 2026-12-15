@@ -41,6 +41,13 @@ final class HelpCallTests: XCTestCase {
 
         // The title names the service that was tapped...
         let title = app.staticTexts["Call \(service)?"]
+        if !title.waitForExistence(timeout: 3) {
+            // A tap made while the previous dialog is still animating away is
+            // swallowed, and nothing opens. Tapping again is safe: the checks below
+            // still require this service's name and this number, so a dialog that
+            // belonged to another row would fail them all the same.
+            button.tap()
+        }
         XCTAssertTrue(title.waitForExistence(timeout: 3),
                       "Tapping Call \(number) did not confirm \(service)", file: file, line: line)
 
@@ -58,6 +65,9 @@ final class HelpCallTests: XCTestCase {
 
         app.dismissConfirmation()
         XCTAssertTrue(title.waitForNonExistence(timeout: 3), "Confirmation did not dismiss", file: file, line: line)
+        // The dialog's backdrop outlives its title by a moment and takes any tap
+        // made in that time, so wait for it to go before the next row is tapped.
+        _ = app.otherElements["PopoverDismissRegion"].waitForNonExistence(timeout: 3)
     }
 
     // MARK: - Guideline 1.7: crime reporting is UK-only

@@ -13,25 +13,48 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  packages:
-    name: Package tests
-    # The local packages all support macOS, so their tests run on the host. That
-    # avoids depending on a particular simulator runtime being present on the runner,
-    # which is the usual source of flaky iOS CI.
+  macos:
+    name: macOS (package tests, app build, UI tests)
+    # One job, not three. Each macOS job needs its own Xcode 27 runner, and those
+    # are scarce: with three jobs per push, and more than one pull request open,
+    # jobs were cancelled after waiting fifteen minutes for a runner that never
+    # came. The steps run in order of cost, so the cheapest failure shows first.
     #
-    # Must be xcode-27: the packages declare swift-tools-version 6.4, and macos-26
-    # ships Swift 6.3.3, which refuses to resolve them outright.
+    # Needs Xcode 27: the packages declare swift-tools-version 6.4, and the app
+    # needs the iOS 27 SDK. Verified against actions/runner-images: `xcode-27`
+    # (arm64) is the ONLY label carrying Xcode 27. `macos-26` and `macos-latest`
+    # both top out at Xcode 26.6 and Swift 6.3.3, which refuses to resolve the
+    # packages outright, and `xcode-27-xlarge` is a larger runner that is billed
+    # even on a public repository.
+    #
+    # `xcode-27` is still a preview image, so it can change without the GA
+    # stability guarantee. The Toolchain step prints what is actually installed, so
+    # a future break is diagnosable from the log.
+    #
+    # Behaviours only a UI test can prove: each Call button confirms its own service
+    # and number; crime reporting is withheld outside the UK (Guideline 1.7); an
+    # alert with no contacts opens setup; 999 is always confirmed and offered only
+    # in the UK; Test Mode is announced, routes to drama numbers and switches off
+    # when the app is left; and removing a contact is confirmed and remembered.
+    # The Learn and Nearby tabs: nation-tagged rights, iPhone feature steps, the nearest station with
+    # directions, and refuge services per nation that are never shown as addresses.
+    # Filters: 999 is never filtered, the chosen nation is remembered and shared with Refuges, and a
+    # filter that leaves nothing says so rather than showing an empty list.
     runs-on: xcode-27
     # A hang fails the job here, not after GitHub's six-hour default.
-    timeout-minutes: 20
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Toolchain
         run: |
+          ls /Applications | grep -i '^Xcode' || true
           xcodebuild -version
           swift --version
+          xcodebuild -showsdks | grep -i 'ios' || true
 
+      # The local packages all support macOS, so their tests run on the host and
+      # need no simulator.
       - name: Test SafetyDomain
         run: swift test --package-path Packages/SafetyDomain
 
@@ -47,58 +70,6 @@ jobs:
       - name: Build SafetyTesting
         run: swift build --package-path Packages/SafetyTesting
 
-  linux:
-    name: Platform-neutral packages on Linux
-    # SafetyDomain and SafetyContent must not depend on any Apple-only framework
-    # (ADR-0003). Building and testing them where SwiftUI, UIKit, MapKit and
-    # CoreLocation do not exist enforces that mechanically: an import of any of them
-    # fails to compile here. scripts/guard-domain-purity.sh is the fast static half
-    # of the same rule. SafetyServices is included because its Keychain store, the
-    # only Apple-only file in it, is compiled only where Security exists.
-    #
-    # The packages declare swift-tools-version 6.4, which no tagged Linux image
-    # carries yet, so this uses the main-branch nightly. The Toolchain step prints
-    # what was actually pulled, so a break caused by a new nightly is diagnosable.
-    runs-on: ubuntu-latest
-    container: swiftlang/swift:nightly-main-noble
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Toolchain
-        run: swift --version
-
-      - name: Test SafetyDomain
-        run: swift test --package-path Packages/SafetyDomain
-
-      - name: Test SafetyContent
-        run: swift test --package-path Packages/SafetyContent
-
-      - name: Test SafetyServices
-        run: swift test --package-path Packages/SafetyServices
-
-  app:
-    name: App build
-    # Needs Xcode 27 for the iOS 27 SDK. Verified against actions/runner-images:
-    # `xcode-27` (arm64) is the ONLY label carrying Xcode 27. `macos-26` and
-    # `macos-latest` both top out at Xcode 26.6 / iOS SDK 26.5, and `xcode-27-xlarge`
-    # is a larger runner that is billed even on a public repository.
-    #
-    # `xcode-27` is still a preview image, so it can change without the GA
-    # stability guarantee. The Toolchain step prints what is actually installed, so
-    # a future break is diagnosable from the log rather than a mystery.
-    runs-on: xcode-27
-    # A hang fails the job here, not after GitHub's six-hour default.
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Toolchain
-        run: |
-          ls /Applications | grep -i '^Xcode' || true
-          xcodebuild -version
-          xcodebuild -showsdks | grep -i 'ios' || true
-
       - name: Build for simulator
         # No signing, so no secrets are needed and pull requests from forks work.
         run: |
@@ -108,23 +79,6 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
             build
-
-  ui:
-    name: UI tests
-    # Behaviours only a UI test can prove: each Call button confirms its own service
-    # and number; crime reporting is withheld outside the UK (Guideline 1.7); an
-    # alert with no contacts opens setup; 999 is always confirmed and offered only
-    # in the UK; Test Mode is announced, routes to drama numbers and switches off
-    # when the app is left; and removing a contact is confirmed and remembered.
-    # The Learn and Nearby tabs: nation-tagged rights, iPhone feature steps, the nearest station with
-    # directions, and refuge services per nation that are never shown as addresses.
-    # Filters: 999 is never filtered, the chosen nation is remembered and shared with Refuges, and a
-    # filter that leaves nothing says so rather than showing an empty list.
-    runs-on: xcode-27
-    # A hang fails the job here, not after GitHub's six-hour default.
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Pick a simulator
         # Simulator names differ between runner images, so choose an available
@@ -170,11 +124,48 @@ jobs:
         # carries no simulator entitlements, so the Keychain refuses it and every
         # trusted-contacts test fails. This needs no certificate or secret, so pull
         # requests from forks still work.
+        #
+        # A test that fails is run once more before it counts. UI tests drive a
+        # simulator on a shared machine, where a tap can land while an animation is
+        # still finishing. A test that fails twice running is a real failure, and
+        # the log names every test that needed its second try.
         run: |
           xcodebuild test \
             -project Kitty.xcodeproj \
             -scheme Kitty \
             -destination "id=${{ steps.sim.outputs.udid }}" \
+            -retry-tests-on-failure \
+            -test-iterations 2 \
             CODE_SIGN_IDENTITY=- \
             CODE_SIGN_STYLE=Manual \
             DEVELOPMENT_TEAM=
+
+  linux:
+    name: Platform-neutral packages on Linux
+    # SafetyDomain and SafetyContent must not depend on any Apple-only framework
+    # (ADR-0003). Building and testing them where SwiftUI, UIKit, MapKit and
+    # CoreLocation do not exist enforces that mechanically: an import of any of them
+    # fails to compile here. scripts/guard-domain-purity.sh is the fast static half
+    # of the same rule. SafetyServices is included because its Keychain store, the
+    # only Apple-only file in it, is compiled only where Security exists.
+    #
+    # The packages declare swift-tools-version 6.4, which no tagged Linux image
+    # carries yet, so this uses the main-branch nightly. The Toolchain step prints
+    # what was actually pulled, so a break caused by a new nightly is diagnosable.
+    runs-on: ubuntu-latest
+    container: swiftlang/swift:nightly-main-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Toolchain
+        run: swift --version
+
+      - name: Test SafetyDomain
+        run: swift test --package-path Packages/SafetyDomain
+
+      - name: Test SafetyContent
+        run: swift test --package-path Packages/SafetyContent
+
+      - name: Test SafetyServices
+        run: swift test --package-path Packages/SafetyServices

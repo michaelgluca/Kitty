@@ -17,7 +17,7 @@ reverse-engineer, and one of them is a deliberate refusal.
   women in refuge — national helplines, official local-service directories, and the council or
   Housing Executive route — for the person's nation, with the reason addresses are withheld on
   screen.
-- **The police-station finder is MapKit only** (plan §3.5, option (b)): an `MKLocalSearch` for
+- **The police-station finder is MapKit only** (option 2 of ADR-0011: no crime map, so no second data source): an `MKLocalSearch` for
   "police station", limited to points of interest in the police category, within 2 km, then 8 km,
   then 25 km. Every step uses the same query and category, and every result must then pass the name
   rule below and fall inside that step's radius. Coordinates go only to Apple. There is no crime
@@ -81,7 +81,8 @@ reverse-engineer, and one of them is a deliberate refusal.
 - **UI tests stub location, places, route and region** through DEBUG-only launch switches, so no
   automated test depends on a live network call or a real device location. The live MapKit path —
   real points of interest, real routes, the police-station name filter — is checked by manual
-  simulator runs at UK-wide test points, recorded in the workspace's task reports.
+  simulator runs at UK-wide test points, and on a phone before each release by following
+  `docs/release-checklist.md`.
 - **All of this is content**, built from research checked against primary sources; every URL is on
   the CI-checked allowlist with its page title. A few official pages refuse CI's runners outright or
   serve no page title at all; those carry dated manual entries on the allowlist rather than being
@@ -96,7 +97,8 @@ reverse-engineer, and one of them is a deliberate refusal.
   - 30 Oct 2026: the employer "all reasonable steps" duty to prevent sexual harassment
     (`rights-at-work`; not in the pack until a commencement order is made).
   - 16 Nov 2026: Scottish victim statements in solemn cases (`victims-rights`).
-  - 24 Nov 2026: the domestic abuse protection order pilot ends (`protection-orders`).
+  - 24 Nov 2026: the domestic abuse protection order pilot ended and the orders became available
+    across England and Wales (`protection-orders`, updated in the pack).
 
 ## Consequences
 

@@ -1,5 +1,8 @@
 # Kitty G privacy policy
 
+<!-- The app shows a shorter form of this under Settings > About > Privacy (the privacy.* entries in
+     the String Catalog). Keep the two saying the same thing. -->
+
 *Last updated: [date of publication]*
 
 Kitty G is a free personal safety app for iPhone. This policy explains what happens to your
@@ -18,8 +21,10 @@ developer cannot see how you use the app.
   in the iPhone Keychain, on this device only. They are not synced to iCloud and are not included in
   backups that could be restored to another device.
 - **Your settings.** Your UK nation and whether you have told the app you are in the UK are stored on
-  this device, readable only by Kitty G.
-- Deleting the app deletes all of this.
+  this device, readable only by Kitty G. Deleting the app deletes them.
+- **After you delete the app.** Your iPhone may keep Keychain items after an app is deleted, so your
+  trusted contacts could reappear if Kitty G is installed again on the same iPhone. To be sure they
+  are gone, remove them in Trusted contacts before deleting the app.
 
 ## Location
 

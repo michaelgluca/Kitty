@@ -40,4 +40,23 @@ final class SupportTests: XCTestCase {
         app.reveal(note)
         XCTAssertTrue(note.exists, "The screen must say a tip shows in purchase history")
     }
+
+    /// Settings > About > Privacy. App Review asks for the privacy policy inside the
+    /// app, so the screen must be there and must say the one thing that does leave
+    /// the phone.
+    @MainActor
+    func testPrivacyStatementIsInTheAppAndSaysWhatGoesToApple() {
+        continueAfterFailure = false
+        let app = XCUIApplication.forTesting()
+        app.launch()
+        app.tab("Settings").tap()
+        let row = app.buttons["settings.privacy"]
+        app.reveal(row)
+        row.tap()
+        XCTAssertTrue(app.navigationBars["Privacy"].waitForExistence(timeout: 5), "The privacy statement did not open")
+        XCTAssertTrue(app.element(containing: "Nothing. Kitty G has no account").exists)
+        let location = app.element(containing: "goes to Apple while you use that tab")
+        app.reveal(location)
+        XCTAssertTrue(location.exists, "The statement must say Nearby sends location to Apple")
+    }
 }

@@ -2787,6 +2787,210 @@
           }
         }
       }
+    },
+    "about.header": {
+      "comment": "Header of the last section on the Settings tab.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        }
+      }
+    },
+    "about.privacy.row": {
+      "comment": "Settings row that opens the privacy statement.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        }
+      }
+    },
+    "about.version": {
+      "comment": "Shown under the About section. %1$@ is the version, such as 1.0.0; %2$@ is the build number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "privacy.title": {
+      "comment": "Title of the privacy statement screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        }
+      }
+    },
+    "privacy.collected.header": {
+      "comment": "Privacy statement: heading.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What the developer collects"
+          }
+        }
+      }
+    },
+    "privacy.collected.body": {
+      "comment": "Privacy statement. Must stay true: there is no server, account, analytics or third-party code.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing. Kitty G has no account, no sign-in, no server, no analytics, no ads and no tracking. There is nowhere for your information to be sent, so the developer cannot see who you are or how you use the app."
+          }
+        }
+      }
+    },
+    "privacy.contacts.header": {
+      "comment": "Privacy statement: heading.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trusted contacts"
+          }
+        }
+      }
+    },
+    "privacy.contacts.body": {
+      "comment": "Privacy statement. The last two sentences matter: iOS can keep Keychain items after an app is deleted, so the person is told to remove contacts first.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You choose them with the iPhone's own contact picker, so Kitty G never sees your address book. The names and numbers you pick are kept on this iPhone only: not in iCloud, and not sent anywhere. Your iPhone may keep them after Kitty G is deleted. To be sure they are gone, remove them in Trusted contacts first."
+          }
+        }
+      }
+    },
+    "privacy.location.header": {
+      "comment": "Privacy statement: heading.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location"
+          }
+        }
+      }
+    },
+    "privacy.location.body": {
+      "comment": "Privacy statement. Must say that Nearby sends location to Apple Maps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitty G reads your location only while you are using it, never in the background, and works without it. An alert puts where you are into a message that you send yourself. The Nearby tab uses Apple Maps to find police stations, so your location goes to Apple while you use that tab. It never goes to the developer."
+          }
+        }
+      }
+    },
+    "privacy.messages.header": {
+      "comment": "Privacy statement: heading.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages and calls"
+          }
+        }
+      }
+    },
+    "privacy.messages.body": {
+      "comment": "Privacy statement.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitty G never sends a message or makes a call by itself. You send alerts from your own Messages app, and your phone makes calls after you confirm them."
+          }
+        }
+      }
+    },
+    "privacy.tips.header": {
+      "comment": "Privacy statement: heading.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional tips"
+          }
+        }
+      }
+    },
+    "privacy.tips.body": {
+      "comment": "Privacy statement.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tips are handled by Apple. Kitty G never learns who left one. Apple emails a receipt and lists the tip in your purchase history."
+          }
+        }
+      }
+    },
+    "privacy.visible.header": {
+      "comment": "Privacy statement: heading for what the app cannot hide.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What others could see"
+          }
+        }
+      }
+    },
+    "privacy.visible.body": {
+      "comment": "Privacy statement. The app must never claim to be hidden.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitty G cannot hide itself. A message you send stays in Messages, a call stays in Recents, and the app appears by name in places like Settings, Screen Time and your App Store purchase history. If someone else has access to your iPhone, the Safety Check guide on the Learn tab explains what you can do."
+          }
+        }
+      }
+    },
+    "privacy.footer": {
+      "comment": "Last line of the privacy statement.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is the whole of Kitty G's privacy policy. The same text is published with its App Store listing."
+          }
+        }
+      }
     }
   }
 }

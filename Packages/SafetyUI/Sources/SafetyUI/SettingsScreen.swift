@@ -33,6 +33,8 @@ struct SettingsScreen: View {
                 } footer: {
                     Text(SupportCopy.settingsFooter)
                 }
+
+                AboutSection()
             }
             .navigationTitle(Text("tab.settings", bundle: .module))
         }

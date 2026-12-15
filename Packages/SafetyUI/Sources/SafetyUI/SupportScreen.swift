@@ -38,6 +38,13 @@ struct SupportScreen: View {
         }
         .navigationTitle(Text(SupportCopy.title))
         .task { await model.load() }
+        .onChange(of: model.result) { _, result in
+            // VoiceOver users hear what happened to the tip without hunting for the
+            // new row, which appears below the button they are on.
+            if let result {
+                AccessibilityNotification.Announcement(SupportCopy.message(for: result)).post()
+            }
+        }
     }
 
     @ViewBuilder

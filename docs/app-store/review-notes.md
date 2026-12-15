@@ -26,6 +26,9 @@ WHAT TO TRY
 5. Nearby: nearest police stations using Apple Maps. Needs location and a connection.
 6. Settings > Support Kitty G: optional consumable tips. They unlock nothing.
 
+PRIVACY POLICY IN THE APP (Guideline 5.1.1)
+Settings > About > Privacy shows the privacy policy as text, so it can be read offline.
+
 PERMISSIONS
 Location When In Use is the only permission, asked for in context, never at launch. The app works without it and the alert says when location is unavailable. There are no background modes.
 

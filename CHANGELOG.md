@@ -8,6 +8,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Settings > About > Privacy: the privacy policy inside the app, readable offline, as App Review
+  Guideline 5.1.1 requires. It says that the iPhone may keep trusted contacts after the app is
+  deleted, and to remove them first. The app's version is shown under it.
+- VoiceOver reads out what happened to a tip.
+- CI builds the Release configuration for a device, the one that is archived for the App Store.
 - App Store submission material in `docs/app-store`: listing text, privacy label and age rating
   answers, notes for App Review, the three tips, a privacy policy and a support page. The order of
   work before launch, and what needs the maintainer, is in `docs/launch-checklist.md`.

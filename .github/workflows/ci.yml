@@ -127,6 +127,21 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
+      - name: Build the Release configuration for a device
+        # The configuration and SDK that are archived for the App Store. Everything
+        # above and below builds Debug for the simulator, where the UI test hooks
+        # are compiled in and the optimiser is off, so without this step the first
+        # Release build would be the one being submitted. Unsigned: this proves it
+        # compiles and links, not that it is ready to upload.
+        run: |
+          xcodebuild \
+            -project Kitty.xcodeproj \
+            -scheme Kitty \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
       - name: Run UI tests
         # Ad-hoc "sign to run locally", not CODE_SIGNING_ALLOWED=NO: an unsigned build
         # carries no simulator entitlements, so the Keychain refuses it and every

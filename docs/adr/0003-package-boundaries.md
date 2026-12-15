@@ -29,4 +29,6 @@ views through the SwiftUI `Environment`. No singletons and no service locator.
 - The watchOS companion and the Kotlin port both become cheap, because the expensive part — the
   content and the rules — is already platform-neutral.
 - `SafetyDomain`'s import restriction is the rule most likely to erode through one convenient import.
-  It is stated in `CLAUDE.md` and `CONTRIBUTING.md`, and should eventually be enforced in CI.
+  It is stated in `CONTRIBUTING.md` and enforced in CI twice over: `scripts/guard-domain-purity.sh`
+  rejects the imports by name, and a Linux job builds and tests the package, where the Apple-only
+  frameworks do not exist.

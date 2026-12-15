@@ -24,7 +24,8 @@ is nowhere for it to be seen.
 - **UK support directory.** Refuge, the National Domestic Abuse Helpline, Women's Aid, Rape Crisis,
   Victim Support, Samaritans and Citizens Advice, with accurate hours and coverage.
 
-Works with no signal. Most of it works with no permissions at all.
+Alerts, 999 and the support directory work with no signal. Finding nearby places needs a connection,
+because that search is done by Apple Maps. Most of the app works with no permissions at all.
 
 ## About the Silent Solution
 
@@ -41,8 +42,12 @@ it does **not** let police track you, and it does **not** guarantee that officer
 The App Store privacy label reads **Data Not Collected**, and that is literally true rather than a
 technicality. There is no backend to collect anything into.
 
-- The only permission requested is **location, while using the app**, used on-device to find nearby
-  services and to put a location in a message you send yourself.
+- The only permission requested is **location, while using the app**. It is used to put a location
+  in a message you send yourself, and to find nearby places.
+- **The Nearby tab sends your location to Apple Maps.** Finding police stations, planning a walking
+  route and working out which UK nation you are in are done by Apple's Maps service, so your
+  coordinates go to Apple while that tab is in use. They never go to the developer, and nothing else
+  in the app sends your location anywhere. If you do not open Nearby, nothing is sent.
 - Trusted contacts are chosen through the system contact picker, which runs outside the app — so the
   app never gains access to your address book and never asks for Contacts permission.
 - Contacts are stored in the iOS Keychain, on this device only, never synced.
@@ -111,5 +116,6 @@ ran it. People did call for help; the system around her failed. Her brother Will
 correcting that record. The app is named for her because the question her death raised — how someone
 in danger reaches help, and how quickly — is still unanswered for a lot of people.
 
-Crime statistics, where shown, contain public sector information licensed under the
+The app shows no crime statistics. If a later version does, they will contain public sector
+information licensed under the
 [Open Government Licence v3.0](http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).

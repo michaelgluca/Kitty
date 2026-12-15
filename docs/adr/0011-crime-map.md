@@ -31,5 +31,6 @@ signal about a street right now could induce false confidence.
 ## Regardless of the option chosen
 
 The crime-**reporting** deep links are UK-gated, because of guideline 1.7's "countries or regions
-where such involvement is present" clause. Never render crime points as precise pins on doorways, and
+where such involvement is present" clause. The gate follows the phone's region setting, and a person
+in the UK whose phone is set to another region can say so in the app, which overrides it. Never render crime points as precise pins on doorways, and
 filter `(0, 0)` coordinates or they plot in the Gulf of Guinea.

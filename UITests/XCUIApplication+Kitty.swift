@@ -14,8 +14,8 @@ extension XCUIApplication {
         return app
     }
 
-    /// A tab's button. Looked for in the tab bar first. Some simulator runtimes do
-    /// not report the floating tab bar as a tab bar at all, so if that finds nothing
+    /// A tab's button. Looked for in the tab bar first. On a wide screen the tabs
+    /// sit in a toolbar and there is no tab bar at all, so if that finds nothing
     /// the button is looked for by its label anywhere in the app. If neither finds
     /// it, the failure carries the whole hierarchy, so the log says what was there.
     @MainActor
@@ -28,9 +28,9 @@ extension XCUIApplication {
         return inBar
     }
 
-    /// The first button in a navigation bar, which is its leading one. Some simulator
-    /// runtimes report bar buttons with no button type, so if the typed query finds
-    /// nothing the bar's first hittable child is used.
+    /// The first button in a navigation bar, which is its leading one. If the typed
+    /// query finds nothing, the bar's first hittable child that is not its title is
+    /// used, and a miss prints the hierarchy so the log says what the bar held.
     @MainActor
     func firstButton(inBar title: String, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
         let bar = navigationBars[title]

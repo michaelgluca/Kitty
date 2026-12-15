@@ -205,6 +205,16 @@ public struct RightsPoint: Codable, Sendable, Equatable {
     public let nations: [Nation]
 }
 
+/// A number a rights topic tells the person to ring, so it can be a button and not
+/// only digits inside a paragraph.
+public struct NamedNumber: Codable, Sendable, Equatable {
+    /// Who answers. Shown above the button and used in the call confirmation.
+    public let name: String
+    public let phone: String
+    /// When the line is open, or when to use this number. Optional.
+    public let note: String?
+}
+
 /// A right, explained in plain English. General information, not legal advice.
 public struct RightsTopic: Codable, Sendable, Identifiable, Equatable {
     public let id: String
@@ -212,6 +222,9 @@ public struct RightsTopic: Codable, Sendable, Identifiable, Equatable {
     public let summary: String
     public let points: [RightsPoint]
     public let whatYouCanDo: String
+    /// The numbers `whatYouCanDo` names, each as something to tap. Absent when the
+    /// topic names none. The prose keeps the numbers too, so it reads whole.
+    public let contacts: [NamedNumber]?
     /// How the nations differ, where they do.
     public let nationDifferences: String?
     public let sources: [ContentSource]

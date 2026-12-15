@@ -61,7 +61,11 @@ struct AlertModelTests {
         return services
     }
 
-    private func model(_ services: Services, timeout: Duration = .milliseconds(300)) -> AlertModel {
+    /// The default is long on purpose. A stub answers at once, so no test waits for
+    /// it, but a short one could run out on a busy machine before the stub had its
+    /// turn on the main actor, and the alert would then go without its location.
+    /// Tests about the timeout itself pass their own.
+    private func model(_ services: Services, timeout: Duration = .seconds(30)) -> AlertModel {
         AlertModel(services: services, strings: Strings.alert, locale: Locale(identifier: "en_GB"), locationTimeout: timeout)
     }
 

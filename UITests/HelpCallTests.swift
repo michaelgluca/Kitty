@@ -24,7 +24,7 @@ final class HelpCallTests: XCTestCase {
         // Pins the region rather than depending on the simulator's locale.
         let app = XCUIApplication.forTesting(["-kitty.resetNation"], locale: locale)
         app.launch()
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         return app
     }
 

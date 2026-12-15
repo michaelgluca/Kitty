@@ -31,6 +31,7 @@ https://therowan.hscni.net/ | The Rowan
 https://victimsupport.scot/contact/ | Victim Support Scotland | manual 2026-09-27
 https://womensaid.org.uk/information-support/ | domestic abuse
 https://www.galop.org.uk/helpline | Galop
+https://www.gov.uk/government/publications/victims-of-domestic-violence/migrant-victims-of-domestic-abuse-concession-accessible | Migrant Victims of Domestic Abuse Concession
 https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers | 999 and 112
 https://www.gov.wales/live-fear-free/contact-live-fear-free | Live Fear Free
 https://www.nationaldahelpline.org.uk/ | National Domestic Abuse Helpline
@@ -66,6 +67,7 @@ https://www.gov.uk/government/publications/domestic-violence-disclosure-scheme-p
 https://www.gov.uk/government/publications/the-code-of-practice-for-victims-of-crime/code-of-practice-for-victims-of-crime-in-england-and-wales-victims-code | Code of Practice for Victims of Crime in England and Wales
 https://www.gov.uk/guidance/apply-for-a-domestic-abuse-protection-order-in-a-family-court | Apply for a domestic abuse protection order in a family court - GOV.UK
 https://www.gov.uk/guidance/civil-legal-aid-means-testing | Civil legal aid: means testing - GOV.UK
+https://www.gov.uk/guidance/domestic-abuse-protection-notices-and-orders-guidance-for-victims-of-domestic-abuse | guidance for victims of domestic abuse - GOV.UK
 https://www.gov.uk/guidance/homelessness-code-of-guidance-for-local-authorities/chapter-21-domestic-abuse | Chapter 21: Domestic abuse - Guidance - GOV.UK
 https://www.gov.uk/injunction-domestic-violence | been the victim of domestic abuse: Overview - GOV.UK
 https://www.gov.uk/stop-forced-marriage | Forced marriage - GOV.UK

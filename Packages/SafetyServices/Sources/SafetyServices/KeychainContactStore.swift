@@ -1,3 +1,4 @@
+#if canImport(Security)
 import Foundation
 import SafetyDomain
 import Security
@@ -8,14 +9,14 @@ import Security
 /// detail. Without `ThisDeviceOnly` the item is eligible for iCloud Keychain and
 /// encrypted-backup migration, which would carry a user's list of who they would
 /// turn to onto a device an abuser may control. See ADR-0004.
+///
+/// Compiled only where the Security framework exists, so the rest of the package
+/// still builds and tests on Linux.
 public struct KeychainContactStore: TrustedContactStoring {
 
     public enum Failure: Error, Equatable {
         case unexpectedStatus(OSStatus)
-        case corruptData
     }
-
-    private static let currentSchemaVersion = ContactEnvelope.currentSchemaVersion
 
     private let service: String
     private let account = "trusted-contacts"
@@ -32,6 +33,12 @@ public struct KeychainContactStore: TrustedContactStoring {
         ]
     }
 
+    /// Reports why a stored list could not be read, as a `ContactStoreFailure`.
+    ///
+    /// A Keychain status other than success or "not found" says nothing about the
+    /// data: the item may be intact and merely out of reach, as when the device is
+    /// locked. That is reported as temporary, never as damage, so the screen does
+    /// not offer to replace contacts that are still there.
     public func load() throws -> [TrustedContact] {
         var query = baseQuery
         query[kSecReturnData as String] = true
@@ -41,13 +48,18 @@ public struct KeychainContactStore: TrustedContactStoring {
         let status = SecItemCopyMatching(query as CFDictionary, &item)
 
         if status == errSecItemNotFound { return [] }
-        guard status == errSecSuccess else { throw Failure.unexpectedStatus(status) }
-        guard let data = item as? Data else { throw Failure.corruptData }
+        guard status == errSecSuccess else { throw ContactStoreFailure.temporarilyUnavailable }
+        guard let data = item as? Data else { throw ContactStoreFailure.malformed }
 
         do {
             return try ContactEnvelope.decode(data)
+        } catch let failure as ContactEnvelope.Failure {
+            switch failure {
+            case .futureSchema: throw ContactStoreFailure.newerVersion
+            case .malformed: throw ContactStoreFailure.malformed
+            }
         } catch {
-            throw Failure.corruptData
+            throw ContactStoreFailure.malformed
         }
     }
 
@@ -72,3 +84,4 @@ public struct KeychainContactStore: TrustedContactStoring {
         guard addStatus == errSecSuccess else { throw Failure.unexpectedStatus(addStatus) }
     }
 }
+#endif

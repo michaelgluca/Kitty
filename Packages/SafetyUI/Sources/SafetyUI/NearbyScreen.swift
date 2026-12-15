@@ -118,6 +118,13 @@ struct NearbyScreen: View {
 
     @ViewBuilder
     private func results(_ found: NearbyModel.Found) -> some View {
+        // When the search was made, so distances from where the person was a few
+        // minutes ago are never read as distances from where they are now.
+        Text(NearbyCopy.asOf(found.fixedAt, timeZone: services.time.timeZone))
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("nearby.asOf")
         StationMap(found: found)
         ForEach(Array(found.stations.enumerated()), id: \.element.id) { index, station in
             StationRow(

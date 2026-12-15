@@ -77,7 +77,23 @@ public protocol TextOpening: Sendable {
 
 // MARK: - Storage
 
+/// Why a stored contact list could not be read. Kept apart because each needs a
+/// different answer: only damaged data may be replaced, a newer build's list comes
+/// back with an app update, and a refusal by the device is worth trying again.
+public enum ContactStoreFailure: Error, Equatable, Sendable {
+    /// The stored data is damaged and cannot be decoded by any version.
+    case malformed
+    /// Written by a newer version of the app than this one.
+    case newerVersion
+    /// The device would not hand the list over just now, for example because it is
+    /// locked. The list itself may be intact.
+    case temporarilyUnavailable
+}
+
 public protocol TrustedContactStoring: Sendable {
+    /// Throws a `ContactStoreFailure` when a stored list exists but cannot be read.
+    /// Callers treat any other error as `temporarilyUnavailable`, the one answer
+    /// that never invites replacing the list.
     func load() throws -> [TrustedContact]
     func save(_ contacts: [TrustedContact]) throws
 }
@@ -122,7 +138,9 @@ public protocol SettingsOpening: Sendable {
 
 public protocol BatteryReading: Sendable {
     /// 0…1, or `nil` when unknown (the simulator reports no level).
-    var fraction: Double? { get }
+    ///
+    /// Read on the main actor: the device API behind it is main-actor only.
+    @MainActor var fraction: Double? { get }
 }
 
 public protocol TimeSource: Sendable {

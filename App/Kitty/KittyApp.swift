@@ -30,9 +30,12 @@ struct KittyApp: App {
     /// malformed; every screen that needs it is handed this same value, and the
     /// Alert tab says so in place of the 999 button when it is `nil`.
     private let pack: ContentPack?
+    /// The person's say over whether UK services are shown. Built once, here.
+    private let region: SystemRegionChoice
 
     init() {
         services = Services.live()
+        region = SystemRegionChoice.live()
         pack = Self.loadContent()
     }
 
@@ -51,8 +54,10 @@ struct KittyApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(services: services, pack: pack)
-                .environment(\.regionStance, RegionDetection.current())
+            // The region goes in as something the person can overrule, not as a
+            // fixed value: `RootView` publishes the stance to every screen and
+            // updates it the moment they say where they are.
+            RootView(services: services, pack: pack, region: region)
         }
     }
 }

@@ -44,6 +44,9 @@ jobs:
       - name: URL allowlist matches the content pack
         run: ./scripts/guard-allowlist-sync.sh
 
+      - name: User-facing text comes from the String Catalog
+        run: ./scripts/guard-string-catalog.sh
+
   links:
     name: Outbound URLs resolve
     runs-on: ubuntu-latest

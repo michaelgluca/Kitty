@@ -47,6 +47,36 @@ jobs:
       - name: Build SafetyTesting
         run: swift build --package-path Packages/SafetyTesting
 
+  linux:
+    name: Platform-neutral packages on Linux
+    # SafetyDomain and SafetyContent must not depend on any Apple-only framework
+    # (ADR-0003). Building and testing them where SwiftUI, UIKit, MapKit and
+    # CoreLocation do not exist enforces that mechanically: an import of any of them
+    # fails to compile here. scripts/guard-domain-purity.sh is the fast static half
+    # of the same rule. SafetyServices is included because its Keychain store, the
+    # only Apple-only file in it, is compiled only where Security exists.
+    #
+    # The packages declare swift-tools-version 6.4, which no tagged Linux image
+    # carries yet, so this uses the main-branch nightly. The Toolchain step prints
+    # what was actually pulled, so a break caused by a new nightly is diagnosable.
+    runs-on: ubuntu-latest
+    container: swiftlang/swift:nightly-main-noble
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Toolchain
+        run: swift --version
+
+      - name: Test SafetyDomain
+        run: swift test --package-path Packages/SafetyDomain
+
+      - name: Test SafetyContent
+        run: swift test --package-path Packages/SafetyContent
+
+      - name: Test SafetyServices
+        run: swift test --package-path Packages/SafetyServices
+
   app:
     name: App build
     # Needs Xcode 27 for the iOS 27 SDK. Verified against actions/runner-images:

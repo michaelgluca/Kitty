@@ -54,6 +54,9 @@ print((datetime.date.today() - d).days)
 ' "$verified" 2>/dev/null || echo "bad")
       if [ "$age" = "bad" ]; then
         printf '  FAIL  manual  %s\n        unreadable date "%s" — use manual YYYY-MM-DD\n' "$url" "$verified"; fail=1
+      elif [ "$age" -lt 0 ]; then
+        # A date in the future has a negative age and would otherwise never go stale.
+        printf '  FAIL  manual  %s\n        "%s" is in the future. Record the day it was actually checked.\n' "$url" "$verified"; fail=1
       elif [ "$age" -gt "$MANUAL_MAX_AGE_DAYS" ]; then
         printf '  FAIL  stale   %s\n        verified by hand %s days ago (limit %s). Load it in a browser, check the title contains "%s", then update the date.\n' "$url" "$age" "$MANUAL_MAX_AGE_DAYS" "$want"; fail=1
       else

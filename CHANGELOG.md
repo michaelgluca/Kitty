@@ -8,6 +8,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Settings > Support Kitty G: optional tips through in-app purchase towards the yearly Apple
+  developer fee. Nothing is unlocked by a tip, and the screen says that Apple emails a receipt and
+  lists the tip in purchase history. See ADR-0015.
 - Repository foundations: `.gitignore` as the first commit, Apache-2.0 licence, `NOTICE`,
   trade mark policy, contributing guide, code of conduct and security policy.
 - Architecture Decision Records under `docs/adr`.

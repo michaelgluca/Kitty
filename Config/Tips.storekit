@@ -1,0 +1,63 @@
+{
+  "identifier" : "4F1C2A7E",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "6740000001",
+      "localizations" : [
+        {
+          "description" : "A small thank you towards the Apple developer fee.",
+          "displayName" : "Small coffee",
+          "locale" : "en_GB"
+        }
+      ],
+      "productID" : "kittyg.tip.small",
+      "referenceName" : "Small coffee",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "6740000002",
+      "localizations" : [
+        {
+          "description" : "A thank you towards the Apple developer fee.",
+          "displayName" : "Large coffee",
+          "locale" : "en_GB"
+        }
+      ],
+      "productID" : "kittyg.tip.medium",
+      "referenceName" : "Large coffee",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "6740000003",
+      "localizations" : [
+        {
+          "description" : "A generous thank you towards the Apple developer fee.",
+          "displayName" : "Coffee and cake",
+          "locale" : "en_GB"
+        }
+      ],
+      "productID" : "kittyg.tip.large",
+      "referenceName" : "Coffee and cake",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_storefront" : "GBR"
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

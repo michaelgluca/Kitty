@@ -30,10 +30,14 @@ struct KittyApp: App {
     /// malformed; every screen that needs it is handed this same value, and the
     /// Alert tab says so in place of the 999 button when it is `nil`.
     private let pack: ContentPack?
+    /// Finishes tips that complete after their purchase sheet has gone. Held for the
+    /// life of the app.
+    private let tipTransactions: Task<Void, Never>
 
     init() {
         services = Services.live()
         pack = Self.loadContent()
+        tipTransactions = TipTransactions.finishAsTheyArrive(productIDs: TipProducts.ids)
     }
 
     private static func loadContent() -> ContentPack? {
@@ -75,6 +79,7 @@ extension Services {
         services.maps = AppleMapsOpener()
         services.areas = MapKitAreaNamer()
         services.nations = UserDefaultsNationStore(defaults: .standard, key: nationStoreKey())
+        services.tips = StoreKitTipping(productIDs: TipProducts.ids)
         #if DEBUG
         UITestSupport.prepare(services.contacts)
         UITestSupport.prepare(nations: services.nations)

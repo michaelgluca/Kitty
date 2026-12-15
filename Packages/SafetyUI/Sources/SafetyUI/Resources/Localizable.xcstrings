@@ -1227,6 +1227,162 @@
         }
       }
     },
+    "support.settings.row": {
+      "comment": "Settings row that opens the optional tip screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support Kitty G"
+          }
+        }
+      }
+    },
+    "support.settings.footer": {
+      "comment": "Footer under the Support Kitty G row in Settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitty G is free, with nothing locked away. A tip is optional and changes nothing in the app."
+          }
+        }
+      }
+    },
+    "support.title": {
+      "comment": "Title of the optional tip screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support Kitty G"
+          }
+        }
+      }
+    },
+    "support.intro": {
+      "comment": "Explains what a tip is for. Must say it is optional and unlocks nothing.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitty G is free and will stay free. There are no ads, no subscriptions and nothing to unlock. Keeping it on the App Store means paying Apple a developer membership fee every year. If the app has been useful to you and you would like to, you can buy the developer a coffee towards that fee. It is completely optional, and every part of Kitty G works the same either way."
+          }
+        }
+      }
+    },
+    "support.options.header": {
+      "comment": "Header above the list of tips.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy me a coffee"
+          }
+        }
+      }
+    },
+    "support.state.loading": {
+      "comment": "Shown while the tips load from the App Store.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading tips…"
+          }
+        }
+      }
+    },
+    "support.state.unavailable": {
+      "comment": "Shown when no tips can be loaded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tips cannot be loaded right now. There may be no connection, or purchases may be turned off on this device. Kitty G works exactly the same without one."
+          }
+        }
+      }
+    },
+    "support.retry": {
+      "comment": "Button that tries loading the tips again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "support.privacy": {
+      "comment": "Footer under the tips. Says honestly what a tip leaves behind, because someone else may check this phone or this Apple Account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tips are handled by Apple, and Kitty G never learns who left one. Apple emails a receipt to your Apple Account and lists the tip in your purchase history, so anyone who can see either of those could see it."
+          }
+        }
+      }
+    },
+    "support.result.thanks": {
+      "comment": "Shown after a tip goes through.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you. It really does help keep Kitty G free for everyone."
+          }
+        }
+      }
+    },
+    "support.result.pending": {
+      "comment": "Shown when a tip is waiting for approval, for example through Ask to Buy.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your tip is waiting for approval, for example from a family organiser. You will not be charged unless it is approved."
+          }
+        }
+      }
+    },
+    "support.result.failed": {
+      "comment": "Shown when a tip did not go through.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The tip did not go through. You can try again later, and Kitty G works the same either way."
+          }
+        }
+      }
+    },
+    "support.option.accessibility": {
+      "comment": "VoiceOver label for a tip button. %1$@ is the tip's name, %2$@ its price.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
+          }
+        }
+      }
+    },
     "alert.result.sent.combined": {
       "comment": "Joins the sent message (%1$@, alert.result.sent) and the location sentence (%2$@). Reorder or change the separator if your language needs it.",
       "extractionState": "manual",

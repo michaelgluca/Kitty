@@ -327,3 +327,42 @@ public final class InMemoryNationStore: NationStoring, @unchecked Sendable {
         lock.withLock { stored = nationID }
     }
 }
+
+/// Answers with fixed tip options, and with tip outcomes in order, then `.cancelled`.
+/// Records every tip asked for. Charges nobody: there is no store behind it.
+public final class StubTipping: Tipping, @unchecked Sendable {
+    private let lock = NSLock()
+    private var optionOutcomes: [TipOptionsOutcome]
+    private var tipOutcomes: [TipOutcome]
+    private var _optionRequestCount = 0
+    private var _tipped: [TipOption] = []
+
+    /// - Parameter options: answered in order; the last one repeats.
+    public init(options: [TipOptionsOutcome] = [.unavailable], tips: [TipOutcome] = []) {
+        self.optionOutcomes = options
+        self.tipOutcomes = tips
+    }
+
+    public static let small = TipOption(id: "test.tip.small", displayName: "Small coffee", displayPrice: "£0.99")
+    public static let large = TipOption(id: "test.tip.large", displayName: "Large coffee", displayPrice: "£2.99")
+
+    public var optionRequestCount: Int { lock.withLock { _optionRequestCount } }
+    public var tipped: [TipOption] { lock.withLock { _tipped } }
+
+    @MainActor
+    public func options() async -> TipOptionsOutcome {
+        lock.withLock {
+            _optionRequestCount += 1
+            if optionOutcomes.count > 1 { return optionOutcomes.removeFirst() }
+            return optionOutcomes.first ?? .unavailable
+        }
+    }
+
+    @MainActor
+    public func tip(_ option: TipOption) async -> TipOutcome {
+        lock.withLock {
+            _tipped.append(option)
+            return tipOutcomes.isEmpty ? .cancelled : tipOutcomes.removeFirst()
+        }
+    }
+}

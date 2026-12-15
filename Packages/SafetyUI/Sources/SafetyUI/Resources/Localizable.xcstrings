@@ -1612,6 +1612,18 @@
         }
       }
     },
+    "rights.contacts": {
+      "comment": "Heading on a rights topic, above buttons that call the numbers the topic names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbers to call"
+          }
+        }
+      }
+    },
     "rights.differences": {
       "comment": "Heading for how the nations differ.",
       "extractionState": "manual",

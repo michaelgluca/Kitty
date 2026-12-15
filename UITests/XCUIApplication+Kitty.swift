@@ -14,6 +14,34 @@ extension XCUIApplication {
         return app
     }
 
+    /// A tab's button. Looked for in the tab bar first. On a wide screen the tabs
+    /// sit in a toolbar and there is no tab bar at all, so if that finds nothing
+    /// the button is looked for by its label anywhere in the app. If neither finds
+    /// it, the failure carries the whole hierarchy, so the log says what was there.
+    @MainActor
+    func tab(_ name: String, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        let inBar = tabBars.buttons[name]
+        if inBar.waitForExistence(timeout: 3) { return inBar }
+        let byLabel = descendants(matching: .any).matching(NSPredicate(format: "label == %@", name)).firstMatch
+        if byLabel.waitForExistence(timeout: 3) { return byLabel }
+        XCTFail("No tab named \(name). The app shows:\n\(debugDescription)", file: file, line: line)
+        return inBar
+    }
+
+    /// The first button in a navigation bar, which is its leading one. If the typed
+    /// query finds nothing, the bar's first hittable child that is not its title is
+    /// used, and a miss prints the hierarchy so the log says what the bar held.
+    @MainActor
+    func firstButton(inBar title: String, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        let bar = navigationBars[title]
+        let typed = bar.buttons.firstMatch
+        if typed.waitForExistence(timeout: 3) { return typed }
+        let children = bar.descendants(matching: .any).allElementsBoundByIndex
+        if let child = children.first(where: { $0.isHittable && $0.elementType != .staticText }) { return child }
+        XCTFail("No button in the \(title) bar. The app shows:\n\(debugDescription)", file: file, line: line)
+        return typed
+    }
+
     /// Scrolls until the element exists and can actually be tapped. Scrolls down the
     /// page by default; `towardsTop` scrolls back up, for something above the
     /// current scroll position.
@@ -55,7 +83,7 @@ extension XCUIApplication {
     /// Opens Refuges from the Nearby tab.
     @MainActor
     func openRefuges(file: StaticString = #filePath, line: UInt = #line) {
-        tabBars.buttons["Nearby"].tap()
+        tab("Nearby").tap()
         let link = buttons["nearby.refuges"]
         reveal(link, file: file, line: line)
         link.tap()
@@ -64,7 +92,7 @@ extension XCUIApplication {
     /// Opens the iPhone features from the link at the foot of Get help.
     @MainActor
     func openIPhoneFeatures(file: StaticString = #filePath, line: UInt = #line) {
-        tabBars.buttons["Get help"].tap()
+        tab("Get help").tap()
         let link = buttons["help.features.link"]
         reveal(link, file: file, line: line)
         link.tap()
@@ -90,7 +118,7 @@ extension XCUIApplication {
     /// Switches Test Mode on in Settings, then returns to the Alert tab.
     @MainActor
     func turnOnTestMode(file: StaticString = #filePath, line: UInt = #line) {
-        tabBars.buttons["Settings"].tap()
+        tab("Settings").tap()
         let toggle = switches["settings.testMode"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 3), file: file, line: line)
         // Tap the switch itself: tapping a Form row's label does not flip a Toggle
@@ -107,6 +135,6 @@ extension XCUIApplication {
                 .press(forDuration: 0.1, thenDragTo: target.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)))
         }
         XCTAssertEqual(toggle.value as? String, "1", "Test Mode did not switch on", file: file, line: line)
-        tabBars.buttons["Alert"].tap()
+        tab("Alert").tap()
     }
 }

@@ -49,7 +49,7 @@ final class FilterTests: XCTestCase {
     func test999AndTheTestModeBannerAreNeverFiltered() {
         let app = launch()
         app.turnOnTestMode()
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         choose("Northern Ireland", in: app)
         let chip = app.buttons["filter.topic.work"]
         app.reveal(chip)
@@ -81,7 +81,7 @@ final class FilterTests: XCTestCase {
     @MainActor
     func testNothingMatchesSaysSoAndClearRestoresTheList() {
         let app = launch()
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         search("zzqx", in: app)
         let clear = app.buttons["filter.noMatches.clear"]
         app.reveal(clear)
@@ -96,7 +96,7 @@ final class FilterTests: XCTestCase {
     @MainActor
     func testScotlandShowsItsOwnHelplineAndHidesEnglands() {
         let app = launch()
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         choose("Scotland", in: app)
         let summary = element("filter.summary", in: app)
         app.reveal(summary)
@@ -114,7 +114,7 @@ final class FilterTests: XCTestCase {
     @MainActor
     func testSearchingStalkingFindsTheServicesForIt() {
         let app = launch()
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         search("stalking", in: app)
         let victimSupport = app.staticTexts["Victim Support Supportline"]
         app.reveal(victimSupport)
@@ -142,7 +142,7 @@ final class FilterTests: XCTestCase {
         file: StaticString = #filePath, line: UInt = #line
     ) {
         let app = launch()
-        app.tabBars.buttons[tab].tap()
+        app.tab(tab).tap()
         let chip = app.buttons["filter.topic.domesticAbuse"]
         app.reveal(chip, file: file, line: line)
         let menu = app.buttons["filter.nation"]
@@ -174,12 +174,12 @@ final class FilterTests: XCTestCase {
     @MainActor
     func testTheNationSurvivesARelaunch() {
         var app = launch()
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         choose("Wales", in: app)
         app.terminate()
 
         app = launch(resetNation: false)
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         let summary = element("filter.summary", in: app)
         app.reveal(summary)
         XCTAssertTrue(summary.label.contains("Showing Wales"), "The chosen nation must be remembered: \(summary.label)")
@@ -188,7 +188,7 @@ final class FilterTests: XCTestCase {
     @MainActor
     func testChipsWrapAndCanBeTappedAtTheLargestTextSize() {
         let app = launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         let window = app.windows.firstMatch.frame
         for id in ["domesticAbuse", "sexualViolence", "stalkingAndHarassment", "onlineAbuse",
                    "forcedMarriageAndFGM", "housingAndMoney", "work", "reportingAndVictimsRights"] {
@@ -210,7 +210,7 @@ final class FilterTests: XCTestCase {
     @MainActor
     func testSearchingStalkingOnLearnFindsTheTopic() {
         let app = launch()
-        app.tabBars.buttons["Learn"].tap()
+        app.tab("Learn").tap()
         search("stalking", in: app)
         XCTAssertTrue(app.buttons["learn.rights.stalking-and-harassment"].waitForExistence(timeout: 3))
         XCTAssertFalse(app.buttons["learn.rights.housing-help"].exists, "A topic with no stalking in it must not match")
@@ -219,7 +219,7 @@ final class FilterTests: XCTestCase {
     @MainActor
     func testRightsForOtherNationsAreCollapsedNotRemoved() {
         let app = launch()
-        app.tabBars.buttons["Learn"].tap()
+        app.tab("Learn").tap()
         choose("Scotland", in: app)
         let topic = app.buttons["learn.rights.what-counts-as-domestic-abuse"]
         app.reveal(topic)
@@ -250,7 +250,7 @@ final class FilterTests: XCTestCase {
     @MainActor
     func testLearnSaysWhenNoRightsTopicMatchesEvenWithFeaturesListed() {
         let app = launch()
-        app.tabBars.buttons["Learn"].tap()
+        app.tab("Learn").tap()
         // Matches a feature and no right: "check in" would not do, since a rights point
         // says police "should finish a check within 28 days".
         search("crash detection", in: app)
@@ -299,7 +299,7 @@ final class FilterTests: XCTestCase {
     @MainActor
     func testRefugesAndGetHelpShareTheNation() {
         let app = launch(["-kitty.stubNearby"])
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         choose("Scotland", in: app)
 
         app.openRefuges()
@@ -312,7 +312,7 @@ final class FilterTests: XCTestCase {
         app.buttons["Wales"].tap()
         XCTAssertTrue(app.element(containing: "In Wales").waitForExistence(timeout: 3))
 
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         let summary = element("filter.summary", in: app)
         app.reveal(summary)
         XCTAssertTrue(summary.label.contains("Showing Wales"), "Changing it on Refuges must change it on Get help: \(summary.label)")
@@ -323,13 +323,13 @@ final class FilterTests: XCTestCase {
     @MainActor
     func testAMovedPersonIsOfferedTheNewNationButNeverSwitched() {
         let app = launch(["-kitty.stubNearby"])
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         choose("Scotland", in: app)
 
-        app.tabBars.buttons["Nearby"].tap()
+        app.tab("Nearby").tap()
         XCTAssertTrue(app.descendants(matching: .any)["nearby.station.test-station"].waitForExistence(timeout: 5))
 
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         let offer = app.buttons["filter.offer"]
         XCTAssertTrue(offer.waitForExistence(timeout: 5), "A different detected nation must be offered as a visible row")
         app.reveal(offer)

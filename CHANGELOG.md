@@ -113,6 +113,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Content: domestic abuse protection orders are described as available across England and Wales,
   and the Migrant Victims of Domestic Abuse Concession is named by its current name. A test fails
   once the content pack has gone a year without review.
+- Numbers a rights topic names (the Forced Marriage Unit, the NSPCC FGM helpline, the Housing
+  Executive and the Labour Relations Agency) are now buttons that call, behind the usual
+  confirmation.
 - Search no longer returns every "women" service for "men", and finds "cyberflashing" from
   "cyber flashing".
 - Project docs brought up to date: the transmission rule now covers Apple Maps and App Store tips,

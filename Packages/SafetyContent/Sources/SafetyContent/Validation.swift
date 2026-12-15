@@ -84,6 +84,14 @@ public extension ContentPack {
         for topic in rights {
             try checkName(topic.title, of: "rights topic \(topic.id)")
             for source in topic.sources { try checkLink(source.url, of: "rights topic \(topic.id)") }
+            for contact in topic.contacts ?? [] {
+                try checkName(contact.name, of: "a number in rights topic \(topic.id)")
+                // Required here, unlike a service's optional phone: an entry exists
+                // only to be rung.
+                if PhoneNumber(contact.phone) == nil {
+                    throw fail("rights topic \(topic.id) has a number that cannot be dialled")
+                }
+            }
         }
         try checkLink(refugeNote.source.url, of: "the refuge note")
         // The 999 button dials this. A value the dialler cannot read would remove the

@@ -166,7 +166,7 @@ public final class InMemoryContactStore: TrustedContactStoring, @unchecked Senda
     private let lock = NSLock()
     private var contacts: [TrustedContact]
     private var _saveCount = 0
-    private let loadFailure: (any Error)?
+    private var loadFailure: (any Error)?
     private let saveFailure: (any Error)?
 
     public init(contacts: [TrustedContact] = [], loadFailure: (any Error)? = nil, saveFailure: (any Error)? = nil) {
@@ -180,8 +180,14 @@ public final class InMemoryContactStore: TrustedContactStoring, @unchecked Senda
     /// Every call to `save`, whether or not it succeeded.
     public var saveCount: Int { lock.withLock { _saveCount } }
 
+    /// Changes what `load` does from now on: `nil` makes the list readable again, as
+    /// when a locked device is unlocked.
+    public func setLoadFailure(_ failure: (any Error)?) {
+        lock.withLock { loadFailure = failure }
+    }
+
     public func load() throws -> [TrustedContact] {
-        if let loadFailure { throw loadFailure }
+        if let failure = lock.withLock({ loadFailure }) { throw failure }
         return lock.withLock { contacts }
     }
 

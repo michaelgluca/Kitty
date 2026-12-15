@@ -94,6 +94,16 @@ struct NearbyCopyTests {
         #expect(NearbyCopy.showsCounterNote(in: state))
     }
 
+    @Test("A result says when it was found, in the time zone it is given")
+    func asOf() throws {
+        // 14:05 in London on a winter day, when London is on GMT.
+        let date = Date(timeIntervalSince1970: 1_768_485_900)
+        let london = try #require(TimeZone(identifier: "Europe/London"))
+        let text = NearbyCopy.asOf(date, timeZone: london, locale: Locale(identifier: "en_GB"))
+        #expect(text.contains("14:05"))
+        #expect(!text.contains("%@"))
+    }
+
     @Test("Asking for permission and progress states carry their own message, not the note", arguments: [
         NearbyModel.State.idle, .needsPermission, .locationOff, .locationRestricted, .locationApproximate, .locating, .searching,
     ])

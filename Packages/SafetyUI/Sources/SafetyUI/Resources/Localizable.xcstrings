@@ -50,6 +50,18 @@
         }
       }
     },
+    "alert.body.locationAccuracy": {
+      "comment": "%@ is a whole number of metres. Follows the coordinates, so the recipient knows how far off they may be.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accurate to about %@ m."
+          }
+        }
+      }
+    },
     "alert.body.locationUnavailable": {
       "comment": "Stated explicitly rather than omitted, so the recipient knows it is missing.",
       "extractionState": "manual",
@@ -443,17 +455,6 @@
         }
       }
     },
-    "region.notice.dismiss": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I understand"
-          }
-        }
-      }
-    },
     "region.notice.setUK": {
       "extractionState": "manual",
       "localizations": {
@@ -461,6 +462,186 @@
           "stringUnit": {
             "state": "translated",
             "value": "I am in the UK"
+          }
+        }
+      }
+    },
+    "region.notice.setUK.hint": {
+      "comment": "VoiceOver hint for the I am in the UK button on the non-UK notice.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the 999 button, UK helplines and refuge services. You can change this in Settings."
+          }
+        }
+      }
+    },
+    "settings.region.label": {
+      "comment": "Label of the Settings control that says whether UK services are shown.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UK services"
+          }
+        }
+      }
+    },
+    "settings.region.automatic": {
+      "comment": "Settings option: infer from the device region.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decide from this iPhone's region"
+          }
+        }
+      }
+    },
+    "settings.region.unitedKingdom": {
+      "comment": "Settings option: always show UK services.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I am in the UK"
+          }
+        }
+      }
+    },
+    "settings.region.elsewhere": {
+      "comment": "Settings option: never show UK services.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I am not in the UK"
+          }
+        }
+      }
+    },
+    "settings.region.footer": {
+      "comment": "Explains the region control in Settings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitty G shows the 999 button, UK helplines and refuge services when this iPhone's region is the United Kingdom. If that is wrong for you, say where you are here. Your choice stays on this iPhone."
+          }
+        }
+      }
+    },
+    "privacyCover.title": {
+      "comment": "The app's name, shown in place of the app in the app switcher so nothing personal is visible there.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitty G"
+          }
+        }
+      }
+    },
+    "help.call.named": {
+      "comment": "VoiceOver label of a service's Call button. %1$@ is the service's name; %2$@ is its phone number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Call %1$@ on %2$@"
+          }
+        }
+      }
+    },
+    "help.phoneUnavailable": {
+      "comment": "Shown when a service has a phone number that the app could not read. Must not say the service has no phone line.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This service's phone number could not be shown here. Check their website."
+          }
+        }
+      }
+    },
+    "help.status.bankHolidays": {
+      "comment": "Shown under Open now or Closed now for a service with fixed weekly hours.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hours may be different on bank holidays."
+          }
+        }
+      }
+    },
+    "contacts.unreadable.body.newerVersion": {
+      "comment": "Explains an unreadable list that a newer version of the app wrote.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They were saved by a newer version of Kitty G. Update the app to get them back. Nothing has been deleted."
+          }
+        }
+      }
+    },
+    "contacts.unreadable.body.temporary": {
+      "comment": "Explains an unreadable list when the device refused the read, for example while locked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your iPhone would not let Kitty G read them just now. This can happen just after unlocking. Nothing has been deleted."
+          }
+        }
+      }
+    },
+    "contacts.unreadable.retry": {
+      "comment": "Reads the trusted contacts again after the device refused.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "contacts.problem.listFull": {
+      "comment": "%@ is the most trusted contacts allowed, as a number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your alert can go to up to %@ people. Remove someone to add another."
+          }
+        }
+      }
+    },
+    "nearby.asOf": {
+      "comment": "%@ is the time of day the nearby stations were found.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Found at %@. Pull down to search again."
           }
         }
       }
@@ -1156,13 +1337,13 @@
       }
     },
     "contacts.unreadable.body": {
-      "comment": "Explains the unreadable state.",
+      "comment": "Explains an unreadable list whose saved data is damaged. The only case where starting a new list is offered.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "They may have been saved by a newer version of Kitty G. Updating the app may bring them back. Or start a new list."
+            "value": "The saved list is damaged, so Kitty G cannot read it. You can start a new list and choose your contacts again."
           }
         }
       }
@@ -1480,13 +1661,13 @@
       }
     },
     "feature.step": {
-      "comment": "%1$d is the step number (starting at 1); %2$@ is the step's own text. VoiceOver accessibility label for a setup step — the step number shown as a plain numeral icon is not read out on its own.",
+      "comment": "%1$lld is the step number (starting at 1); %2$@ is the step's own text. VoiceOver accessibility label for a setup step. The step number shown as a plain numeral icon is not read out on its own.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Step %1$d: %2$@"
+            "value": "Step %1$lld: %2$@"
           }
         }
       }

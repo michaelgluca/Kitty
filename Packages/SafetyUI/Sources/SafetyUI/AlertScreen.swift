@@ -31,8 +31,11 @@ struct AlertScreen: View {
     /// True only when the 999 button is missing because the bundled content failed
     /// to load — never merely because the region is not the UK, which is the
     /// disclaimer's job to explain.
+    ///
+    /// Derived from the plan, not from the number alone: a number that is present
+    /// but cannot be read leaves no button either, and must not leave silence.
     private var emergencyContentMissing: Bool {
-        region.isUnitedKingdom && emergencyNumber == nil
+        region.isUnitedKingdom && emergencyPlan == nil
     }
 
     var body: some View {
@@ -117,7 +120,10 @@ struct AlertScreen: View {
                 .task { refreshAuthorization() }
                 .onChange(of: scenePhase) { _, phase in
                     // Back from Settings, the answer may have changed.
-                    if phase == .active { refreshAuthorization() }
+                    if phase == .active {
+                        refreshAuthorization()
+                        contacts.reloadIfTemporarilyUnreadable()
+                    }
                 }
                 .onChange(of: testMode.isOn) { _, _ in
                     // A result raised in the other mode is no longer true: its call
@@ -156,6 +162,9 @@ struct AlertScreen: View {
     /// `alert.phase` here, right after `raise` returns, reacts every time regardless of
     /// whether the value repeats.
     private func raise(scrollProxy: ScrollViewProxy?) {
+        // A list the device refused earlier, for example while locked, is read
+        // again now rather than reported unreadable when it no longer is.
+        contacts.reloadIfTemporarilyUnreadable()
         let people = contacts.contacts
         let readable = contacts.loadState != .unreadable
         let isTest = testMode.isOn

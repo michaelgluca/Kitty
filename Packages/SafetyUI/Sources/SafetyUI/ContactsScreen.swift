@@ -6,6 +6,7 @@ struct ContactsScreen: View {
 
     @Environment(ContactsModel.self) private var model
     @Environment(AlertModel.self) private var alert
+    @Environment(\.scenePhase) private var scenePhase
 
     @State private var pendingRemoval: TrustedContact?
     @State private var confirmNewList = false
@@ -25,19 +26,42 @@ struct ContactsScreen: View {
             case .unreadable:
                 Section {
                     VStack(alignment: .leading, spacing: Design.Space.tight) {
+                        // Only the icon is coloured: orange text on a light
+                        // background is too faint for a heading that must be read.
                         Label {
-                            Text("contacts.unreadable.title", bundle: .module).font(.headline)
+                            Text("contacts.unreadable.title", bundle: .module)
+                                .font(.headline)
+                                .foregroundStyle(.primary)
                         } icon: {
                             Image(systemName: "exclamationmark.triangle.fill")
+                                .foregroundStyle(.orange)
                         }
-                        .foregroundStyle(.orange)
-                        Text("contacts.unreadable.body", bundle: .module)
+                        Text((model.unreadableReason ?? .temporary).explanation)
                             .font(.subheadline)
                             .fixedSize(horizontal: false, vertical: true)
-                        Button(role: .destructive) {
-                            confirmNewList = true
-                        } label: {
-                            Text("contacts.unreadable.startNew", bundle: .module)
+                        switch model.unreadableReason {
+                        case .damaged?:
+                            // The only case where replacing the list is offered.
+                            Button(role: .destructive) {
+                                confirmNewList = true
+                            } label: {
+                                Text("contacts.unreadable.startNew", bundle: .module)
+                                    .frame(minHeight: Design.minimumTapTarget)
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityIdentifier("contacts.unreadable.startNew")
+                        case .newerVersion?:
+                            // Nothing to tap: updating the app is the way back.
+                            EmptyView()
+                        case .temporary?, nil:
+                            Button {
+                                model.reloadIfTemporarilyUnreadable()
+                            } label: {
+                                Text("contacts.unreadable.retry", bundle: .module)
+                                    .frame(minHeight: Design.minimumTapTarget)
+                            }
+                            .buttonStyle(.bordered)
+                            .accessibilityIdentifier("contacts.unreadable.retry")
                         }
                     }
                 }
@@ -146,6 +170,10 @@ struct ContactsScreen: View {
             isPresented: Binding(get: { model.problem != nil }, set: { if !$0 { model.problem = nil } })
         ) {
             Button(Strings.localized("help.ok"), role: .cancel) {}
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // Back from the lock screen, a list the device refused may be readable.
+            if phase == .active { model.reloadIfTemporarilyUnreadable() }
         }
         .onChange(of: model.contacts) { _, _ in clearStaleAlertResult() }
         .onChange(of: model.loadState) { _, _ in clearStaleAlertResult() }

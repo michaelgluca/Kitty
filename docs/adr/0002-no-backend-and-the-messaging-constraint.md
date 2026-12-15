@@ -1,4 +1,4 @@
-# ADR-0002 — No backend, and what that forecloses
+# ADR-0002: No backend, and what that forecloses
 
 **Status:** Accepted
 

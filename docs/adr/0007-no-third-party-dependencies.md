@@ -1,10 +1,10 @@
-# ADR-0007 — Zero third-party dependencies, enforced in CI
+# ADR-0007: Zero third-party dependencies, enforced in CI
 
 **Status:** Accepted
 
 ## Context
 
-The 2023 proof of concept had zero dependencies — incidentally rather than deliberately. That absence
+The 2023 proof of concept had zero dependencies, incidentally rather than deliberately. That absence
 is doing real work: Apple's signed-SDK and SDK-privacy-manifest requirements apply only to SDKs on
 Apple's published list, so having none removes signature validation, manifest merging and third-party
 disclosure obligations entirely. It is also what makes "Data Not Collected" straightforwardly true.

@@ -1,4 +1,4 @@
-# ADR-0012 — The alert flow and Test Mode
+# ADR-0012: The alert flow and Test Mode
 
 **Status:** Accepted
 
@@ -31,7 +31,7 @@ deliberate.
   asks first. Elsewhere the disclaimer tells the person to call their local emergency number; the app
   does not guess 112 or 911.
 - **Test Mode covers every flow and is session-only.** Alert recipients become 07700 900001 upward,
-  999 becomes 07700 900999, Help-screen calls and texts become 07700 900000 — all in Ofcom's reserved
+  999 becomes 07700 900999, Help-screen calls and texts become 07700 900000, all in Ofcom's reserved
   drama range. It is never saved: off at every launch, and off whenever the app goes to the
   background.
 - **An unreadable contact list is never overwritten silently.** It is reported, and replacing it

@@ -1,18 +1,3 @@
-# ── Assistant instructions (workspace rule: never publish these) ───────────────
-CLAUDE.md
-.claude/
-# The engineer's own to-do list (workspace rule)
-HUMAN-TASKS.md
-# The high-level project plan for switching between projects (workspace rule)
-PROJECT-PLAN.md
-
-# ── Working notes (local only) ────────────────────────────────────────────────
-# Implementation plans, the subagent workspace and session handover notes carry
-# internal reasoning and context that is not meant for the public repository.
-docs/superpowers/
-.superpowers/
-HANDOVER.md
-
 # ── Project source material (not ours to redistribute) ─────────────────────────
 Dissertation.pdf
 docs/dissertation/

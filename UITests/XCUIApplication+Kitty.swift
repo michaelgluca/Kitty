@@ -44,20 +44,25 @@ extension XCUIApplication {
 
     /// Scrolls until the element exists and can actually be tapped. Scrolls down the
     /// page by default; `towardsTop` scrolls back up, for something above the
-    /// current scroll position.
+    /// current scroll position. If the element is not found that way, the other
+    /// direction is tried before giving up, so a test does not depend on knowing
+    /// how tall the rows above it happen to be.
     @MainActor
     func reveal(
         _ element: XCUIElement, towardsTop: Bool = false,
         file: StaticString = #filePath, line: UInt = #line
     ) {
-        var attempts = 0
-        while !isRevealed(element) && attempts < 30 {
-            if towardsTop {
-                swipeDown(velocity: .slow)
-            } else {
-                swipeUp(velocity: .slow)
+        for upwards in [towardsTop, !towardsTop] {
+            var attempts = 0
+            while !isRevealed(element) && attempts < 30 {
+                if upwards {
+                    swipeDown(velocity: .slow)
+                } else {
+                    swipeUp(velocity: .slow)
+                }
+                attempts += 1
             }
-            attempts += 1
+            if isRevealed(element) { break }
         }
         XCTAssertTrue(isRevealed(element), "Could not reach \(element)", file: file, line: line)
     }
@@ -113,6 +118,9 @@ extension XCUIApplication {
         } else {
             coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.05)).tap()
         }
+        // The dialog's backdrop outlives the dialog by a moment and takes any tap
+        // made in that time. Waiting here means no caller can tap into it.
+        _ = dismissRegion.waitForNonExistence(timeout: 3)
     }
 
     /// Switches Test Mode on in Settings, then returns to the Alert tab.

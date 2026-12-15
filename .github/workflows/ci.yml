@@ -41,7 +41,9 @@ jobs:
     # Filters: 999 is never filtered, the chosen nation is remembered and shared with Refuges, and a
     # filter that leaves nothing says so rather than showing an empty list.
     runs-on: xcode-27
-    # A hang fails the job here, not after GitHub's six-hour default.
+    # A hang fails the job here, not after GitHub's six-hour default. A full run took
+    # 52 minutes in December 2026, 46 of them UI tests, so this leaves room for a
+    # few retried tests without letting a stuck simulator hold a scarce runner.
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -53,34 +55,7 @@ jobs:
           swift --version
           xcodebuild -showsdks | grep -i 'ios' || true
 
-      # The local packages all support macOS, so their tests run on the host and
-      # need no simulator.
-      - name: Test SafetyDomain
-        run: swift test --package-path Packages/SafetyDomain
-
-      - name: Test SafetyContent
-        run: swift test --package-path Packages/SafetyContent
-
-      - name: Test SafetyUI
-        run: swift test --package-path Packages/SafetyUI
-
-      - name: Test SafetyServices
-        run: swift test --package-path Packages/SafetyServices
-
-      - name: Build SafetyTesting
-        run: swift build --package-path Packages/SafetyTesting
-
-      - name: Build for simulator
-        # No signing, so no secrets are needed and pull requests from forks work.
-        run: |
-          xcodebuild \
-            -project Kitty.xcodeproj \
-            -scheme Kitty \
-            -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO \
-            build
-
-      - name: Pick a simulator
+      - name: Pick a simulator and start booting it
         # Simulator names differ between runner images, so choose an available
         # iPhone on the newest iOS runtime instead of hard-coding one. Not simply the
         # first iPhone listed: a newer image put a wide, folding model first, which
@@ -118,6 +93,39 @@ jobs:
           UDID=${PICK%% *}
           echo "Using simulator $PICK"
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+          # Start booting now, so the simulator comes up while the packages are
+          # tested and the app is built. Left to xcodebuild, eight minutes passed
+          # between the end of the build and the first UI test, most of it bringing
+          # the simulator up. `boot` returns once the boot has started; the UI test
+          # step waits for it to finish, and boots it itself if this did not.
+          xcrun simctl boot "$UDID" || echo "Boot did not start early; xcodebuild will boot it."
+
+      # The local packages all support macOS, so their tests run on the host and
+      # need no simulator.
+      - name: Test SafetyDomain
+        run: swift test --package-path Packages/SafetyDomain
+
+      - name: Test SafetyContent
+        run: swift test --package-path Packages/SafetyContent
+
+      - name: Test SafetyUI
+        run: swift test --package-path Packages/SafetyUI
+
+      - name: Test SafetyServices
+        run: swift test --package-path Packages/SafetyServices
+
+      - name: Build SafetyTesting
+        run: swift build --package-path Packages/SafetyTesting
+
+      - name: Build for simulator
+        # No signing, so no secrets are needed and pull requests from forks work.
+        run: |
+          xcodebuild \
+            -project Kitty.xcodeproj \
+            -scheme Kitty \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
 
       - name: Run UI tests
         # Ad-hoc "sign to run locally", not CODE_SIGNING_ALLOWED=NO: an unsigned build
@@ -130,6 +138,7 @@ jobs:
         # still finishing. A test that fails twice running is a real failure, and
         # the log names every test that needed its second try.
         run: |
+          xcrun simctl bootstatus "${{ steps.sim.outputs.udid }}" -b
           xcodebuild test \
             -project Kitty.xcodeproj \
             -scheme Kitty \

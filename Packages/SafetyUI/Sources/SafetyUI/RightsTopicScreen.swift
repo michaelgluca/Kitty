@@ -1,4 +1,5 @@
 import SafetyContent
+import SafetyDomain
 import SwiftUI
 
 /// One rights topic: the law in plain English, then who has to look further and how.
@@ -14,7 +15,12 @@ struct RightsTopicScreen: View {
 
     var body: some View {
         let points = Self.points(of: topic, for: nationPreference.nation)
+        // Inside a host because the topic can name numbers to ring: the host owns the
+        // one confirmation and follows Test Mode, as on Get help and Refuges.
+        ServiceContactHost { contact in
         List {
+            contact.testModeBanner
+
             ProseSection(text: topic.summary)
 
             Section {
@@ -43,6 +49,16 @@ struct RightsTopicScreen: View {
 
             ProseSection(header: "rights.whatYouCanDo", text: topic.whatYouCanDo)
 
+            if let contacts = topic.contacts, !contacts.isEmpty {
+                Section {
+                    ForEach(contacts, id: \.phone) { entry in
+                        RightsContactRow(entry: entry) { number in contact.call(number, entry.name) }
+                    }
+                } header: {
+                    Text("rights.contacts", bundle: .module)
+                }
+            }
+
             if let differences = topic.nationDifferences {
                 ProseSection(header: "rights.differences", text: differences)
             }
@@ -66,6 +82,7 @@ struct RightsTopicScreen: View {
                 // end of the topic, not only in the list's footer above it.
                 Text("rights.disclaimer", bundle: .module)
             }
+        }
         }
         .navigationTitle(topic.title)
     }
@@ -102,5 +119,36 @@ private struct RightsPointRow: View {
         }
         .padding(.vertical, 2)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// One number a topic names: who answers, when, and a button that rings it. The
+/// button only reports the tap; the host confirms and places the call.
+private struct RightsContactRow: View {
+
+    let entry: NamedNumber
+    let call: (PhoneNumber) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Design.Space.tight) {
+            Text(entry.name).font(.headline).fixedSize(horizontal: false, vertical: true)
+            if let note = entry.note {
+                Text(note)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let number = PhoneNumber(entry.phone) {
+                CallButton(number: number, serviceName: entry.name) { call(number) }
+            } else {
+                // Content validation rejects a number that cannot be read, so this is
+                // not expected. If it happens, say so and never show a dead button.
+                Text("help.phoneUnavailable", bundle: .module)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.vertical, 2)
     }
 }

@@ -161,6 +161,7 @@ struct ContentValidationTests {
     private static func packJSON(
         rightsPoint: String = #"{"text":"A fact.","nations":["england"]}"#,
         rightsTopics: String = #"["domesticAbuse"]"#,
+        rightsContacts: String = "[]",
         reviewedOn: String = "2026-09-27",
         emergencyNumber: String = "999",
         emergencyRoutes: [String] = [],
@@ -170,7 +171,7 @@ struct ContentValidationTests {
     ) -> String {
         """
         {"version":6,"reviewedOn":"\(reviewedOn)","emergencyNumber":"\(emergencyNumber)","emergencyRoutes":[\(emergencyRoutes.joined(separator: ","))],"services":[\(services.joined(separator: ","))],"reporting":[\(reporting.joined(separator: ","))],"guides":[],
-         "rights":[{"id":"t","title":"T","summary":"S","points":[\(rightsPoint)],"whatYouCanDo":"W","sources":[{"title":"GOV.UK","url":"https://www.gov.uk/"}],"topics":\(rightsTopics)}],
+         "rights":[{"id":"t","title":"T","summary":"S","points":[\(rightsPoint)],"whatYouCanDo":"W","contacts":\(rightsContacts),"sources":[{"title":"GOV.UK","url":"https://www.gov.uk/"}],"topics":\(rightsTopics)}],
          "refuges":[\(refuges.joined(separator: ","))],
          "refugeNote":{"text":"No addresses.","source":{"title":"X","url":"https://example.org/"}}}
         """
@@ -221,6 +222,10 @@ struct ContentValidationTests {
          "reporting route p has a link that is not an https address"),
         (packJSON(emergencyRoutes: [#"{"id":"e","name":"E","detail":"D","learnMoreURL":"http://example.org/"}"#], refuges: allNations()),
          "emergency route e has a link that is not an https address"),
+        (packJSON(rightsContacts: #"[{"name":"A line","phone":"ask"}]"#, refuges: allNations()),
+         "rights topic t has a number that cannot be dialled"),
+        (packJSON(rightsContacts: #"[{"name":" ","phone":"0800 028 3550"}]"#, refuges: allNations()),
+         "a number in rights topic t has no name"),
         (packJSON(emergencyNumber: "", refuges: allNations()), "the emergency number cannot be dialled"),
         (packJSON(reviewedOn: "27 September 2026", refuges: allNations()), "the review date is not a date written as YYYY-MM-DD"),
         (packJSON(reviewedOn: "2026-02-31", refuges: allNations()), "the review date is not a date written as YYYY-MM-DD"),
@@ -231,6 +236,19 @@ struct ContentValidationTests {
         (packJSON(emergencyRoutes: [#"{"id":"x","name":"E","detail":"D"}"#], services: [supportService(id: "x", topics: general)], refuges: allNations()),
          "duplicate content ids"),
     ]
+
+    @Test("Every number a rights topic offers to ring is one its own text names")
+    func rightsContactsMatchTheProse() throws {
+        let pack = try ContentLoader.loadUK()
+        let offered = pack.rights.flatMap { topic in (topic.contacts ?? []).map { (topic, $0) } }
+        // The three topics whose text names a number: housing in Northern Ireland,
+        // rights at work in Northern Ireland, and forced marriage and FGM.
+        #expect(offered.count == 6)
+        for (topic, contact) in offered {
+            #expect(topic.whatYouCanDo.contains(contact.phone), "\(topic.id) offers \(contact.phone), which its text does not name")
+            #expect(PhoneNumber(contact.phone) != nil)
+        }
+    }
 
     private static let general = #"["general"]"#
     private static let reportingTopic = #"["reportingAndVictimsRights"]"#

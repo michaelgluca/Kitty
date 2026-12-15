@@ -1,13 +1,13 @@
-# ADR-0008 — Apache-2.0, plus a separate trade mark policy
+# ADR-0008: Apache-2.0, plus a separate trade mark policy
 
-**Status:** Proposed — recommended in the approved plan; confirm before the repository is published
+**Status:** Accepted. The repository is public under Apache-2.0, with `TRADEMARK.md` alongside.
 
 ## Context
 
 Copyleft on the App Store is legally contested and practically tolerated: Signal, Element and
 Bitwarden all ship AGPL or GPL binaries. It works because each is a sole copyright holder with a CLA,
-so nobody has standing to complain. The FSF's position — that Apple's Usage Rules are "further
-restrictions" barred by GPLv2 §6 / GPLv3 §10 — is live, and Apple's documented response to a credible
+so nobody has standing to complain. The FSF's position, that Apple's Usage Rules are "further
+restrictions" barred by GPLv2 §6 / GPLv3 §10, is live, and Apple's documented response to a credible
 complaint is takedown, as with GNU Go and VLC. **For a safety app an App Store takedown is a
 user-safety event, not a business inconvenience.**
 
@@ -22,7 +22,7 @@ MPL-2.0 is the one clean copyleft option and is what VLC chose to solve this exa
 
 - Strongest patent position of the candidates: §3 grants an express patent licence with a
   litigation-termination trigger. MIT and BSD-3-Clause grant none.
-- §6 withholds trade mark rights, but only defensively — it stops a forker claiming the licence gave
+- §6 withholds trade mark rights, but only defensively: it stops a forker claiming the licence gave
   them the name; it creates no trade mark right.
 - Real protection against a misleading fork comes from the separate trade mark policy plus
   registration, following the Signal / Bitwarden / Element pattern: code open, brand not. Apple's

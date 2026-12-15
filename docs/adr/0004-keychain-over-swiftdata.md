@@ -1,4 +1,4 @@
-# ADR-0004 — Keychain and a versioned Codable envelope, not SwiftData
+# ADR-0004: Keychain and a versioned Codable envelope, not SwiftData
 
 **Status:** Accepted
 

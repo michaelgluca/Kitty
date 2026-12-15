@@ -67,3 +67,20 @@ call: cancel at the confirmation.
       names or numbers.
 - [ ] With VoiceOver on, the alert button, the 999 button and each Call button are announced with
       what they do.
+
+## Accessibility and appearance
+
+Pull requests that could not check these on a device list their screens here. Check every screen
+below, then clear the list for the next release.
+
+- [ ] VoiceOver reads every control on the Alert, Get help, Learn, Nearby and Settings tabs with
+      what it does, in a sensible order.
+- [ ] At the largest accessibility text size (AX5), nothing is clipped or overlaps.
+- [ ] Every screen reads correctly in light and dark, with Increase Contrast and Reduce
+      Transparency on.
+- Screens changed since the last release that still need these checks: none yet.
+
+## Content
+
+- [ ] Recheck every law change dated before the release in the list in ADR-0013, against the
+      legislation itself, and update the content pack and its `reviewedOn` date.

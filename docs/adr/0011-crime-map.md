@@ -1,6 +1,7 @@
-# ADR-0011 — Crime map: scope and privacy
+# ADR-0011: No crime map
 
-**Status:** Open — decision required before milestone M4
+**Status:** Accepted: option 2, no crime map. Nearby finds police stations through MapKit only
+(ADR-0013), so the app sends no coordinates to any host but Apple's.
 
 ## Context
 
@@ -13,7 +14,7 @@ Two problems:
 1. **Privacy.** Querying it puts the user's coordinates in a GET query string, sent to a Home Office
    host from the user's IP. This is the only feature that breaks an otherwise perfect offline,
    zero-network story.
-2. **Guideline 1.7** — "Apps for reporting alleged criminal activity must involve local law
+2. **Guideline 1.7**: "Apps for reporting alleged criminal activity must involve local law
    enforcement, and can only be offered in countries or regions where such involvement is present."
    A directly comparable app, SafeSpot, was rejected under 1.7 for user-taggable reports.
 
@@ -23,7 +24,7 @@ signal about a street right now could induce false confidence.
 ## Options
 
 1. **Read-only official data, coordinates rounded to ~1 km, UK-gated, labelled with the exact data
-   month** — recommended. The API's radius is a mile regardless, so precision buys nothing.
+   month** (recommended). The API's radius is a mile regardless, so precision buys nothing.
 2. **Drop the crime map.** Keep only the police-station finder via `MKLocalSearch`, which needs no
    third-party host and preserves a perfect zero-network story.
 3. Keep as designed and accept the risk.

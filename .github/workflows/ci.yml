@@ -25,7 +25,7 @@ jobs:
     # A hang fails the job here, not after GitHub's six-hour default.
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Toolchain
         run: |
@@ -63,7 +63,7 @@ jobs:
     container: swiftlang/swift:nightly-main-noble
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Toolchain
         run: swift --version
@@ -91,7 +91,7 @@ jobs:
     # A hang fails the job here, not after GitHub's six-hour default.
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Toolchain
         run: |
@@ -124,7 +124,7 @@ jobs:
     # A hang fails the job here, not after GitHub's six-hour default.
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Pick a simulator
         # Simulator names differ between runner images, so choose an available

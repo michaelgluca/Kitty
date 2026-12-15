@@ -5,7 +5,7 @@ import SafetyDomain
 import SafetyServices
 
 /// Never logs a coordinate or a place. Only that something failed.
-nonisolated private let nearbyLog = Logger(subsystem: "uk.co.example.safety", category: "nearby")
+nonisolated private let nearbyLog = Logger(subsystem: adapterLogSubsystem, category: "nearby")
 
 private extension Coordinate {
     init(_ coordinate: CLLocationCoordinate2D) {
@@ -78,6 +78,9 @@ struct MapKitPlaceSearch: PlaceSearching {
         } catch let error as MKError where error.code == .placemarkNotFound {
             return .noneFound
         } catch {
+            // Leaving the tab or running out of time cancels the search. That is
+            // not a failure worth a log line; the caller has already moved on.
+            guard !Task.isCancelled else { return .failed }
             nearbyLog.error("Police-station search failed")
             return .failed
         }
@@ -108,6 +111,7 @@ struct MapKitRouteFinder: RouteFinding {
                 path: points.map(Coordinate.init)
             ))
         } catch {
+            guard !Task.isCancelled else { return .failed }
             nearbyLog.error("Walking route failed")
             return .failed
         }
@@ -142,6 +146,7 @@ struct MapKitAreaNamer: AreaNaming {
             return GeocodedArea(countryCode: representations?.region?.identifier, names: names)
         } catch {
             // The refuge list then asks the person where they are.
+            guard !Task.isCancelled else { return nil }
             nearbyLog.error("Reverse geocoding failed")
             return nil
         }

@@ -10,10 +10,17 @@
 // revisions, which is what this avoids.
 //
 // You do NOT need a paid Apple Developer Program membership to build and run the
-// tests. Simulator builds need no signing at all:
+// tests. A simulator build needs no signing at all:
 //
-//     xcodebuild -scheme Kitty -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
-//       CODE_SIGNING_ALLOWED=NO test
+//     xcodebuild -scheme Kitty -destination 'generic/platform=iOS Simulator' \
+//       CODE_SIGNING_ALLOWED=NO build
+//
+// The tests need an ad-hoc "sign to run locally" signature, which still needs no
+// certificate and no account. An unsigned build carries no entitlements, so the
+// simulator's Keychain refuses it and every trusted-contacts test fails:
+//
+//     xcodebuild test -scheme Kitty -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
+//       CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=
 //
 // To run on your own device, a free Apple Account works via Xcode's automatic
 // signing (7-day provisioning profiles).

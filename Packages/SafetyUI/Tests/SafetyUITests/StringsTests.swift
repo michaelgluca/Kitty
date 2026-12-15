@@ -14,7 +14,7 @@ struct StringsTests {
     func alertStringsResolve() {
         let s = Strings.alert
         let values = [
-            s.header, s.sentAt, s.locationLink, s.coordinates,
+            s.header, s.sentAt, s.locationLink, s.coordinates, s.locationAccuracy,
             s.locationUnavailable, s.battery, s.disclaimer, s.testNotice,
         ]
         for value in values {
@@ -28,7 +28,7 @@ struct StringsTests {
         let s = Strings.alert
         // Each of these is passed exactly one argument. A catalogue edit that drops
         // or duplicates a %@ would silently mangle the message.
-        for format in [s.sentAt, s.locationLink, s.coordinates, s.battery] {
+        for format in [s.sentAt, s.locationLink, s.coordinates, s.locationAccuracy, s.battery] {
             #expect(format.components(separatedBy: "%@").count == 2, "Expected one %@ in: \(format)")
         }
         // These take none.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hard code rules from CLAUDE.md that carry real-world consequences.
+# The hard code rules in CONTRIBUTING.md that carry real-world consequences.
 #
 # Each pattern matches the hazard itself, not prose describing it. An earlier version
 # flagged the comment that says "never use telprompt:" and the test that asserts the
@@ -13,20 +13,31 @@ cd "$(dirname "$0")/.."
 fail=0
 
 # Shipping Swift only. SafetyTesting is test infrastructure whose whole job is
-# fixtures, and Tests/ is tests.
-shipping=$(git ls-files '*.swift' | grep -v '/Tests/' | grep -v '^Packages/SafetyTesting/' || true)
+# fixtures, and the test targets are tests. Only those real paths are left out: a
+# directory that merely happens to be called Tests still ships.
+shipping=$(git ls-files '*.swift' | grep -vE '^(Packages/[^/]+/Tests/|UITests/|Packages/SafetyTesting/)' || true)
 all=$(git ls-files || true)
 
-scan "force unwrap or force try in shipping code. The 2023 build had 19, several in the emergency send path." \
-  "$shipping" 'try!|as!|\)!|\]!' || fail=1
+# Force unwraps, deliberate crashes and dialling URLs are checked by a small scanner
+# that drops comments and string contents first. A plain grep missed `name!.count`
+# because it only looked for `)!` and `]!`, and it could not tell a URL from a
+# comment describing one. See _swift_rules.py for exactly what is matched.
+if [ -n "$shipping" ]; then
+  rule_hits=$(printf '%s\n' "$shipping" | tr '\n' '\0' | xargs -0 python3 scripts/_swift_rules.py || true)
+  if [ -n "$rule_hits" ]; then
+    echo "FAIL: shipping code breaks a hard rule. The 2023 build had 19 force unwraps, several in the emergency send path."
+    printf '%s\n' "$rule_hits" | sed 's/^/    /'
+    fail=1
+  fi
+fi
 
-# Only inside a string literal — the URL actually being built, not a comment warning
+# Only inside a string literal: the URL actually being built, not a comment warning
 # against it.
 scan 'telprompt: used in a URL. Use tel: so the system call confirmation is always shown.' \
-  "$shipping" '"telprompt:' || fail=1
+  "$shipping" '"telprompt' || fail=1
 
 scan "a live emergency number appears as a literal. These belong in SafetyContent, behind an explicit user confirmation." \
-  "$shipping" '"(sms:|tel:)?(18000|999|112)"' || fail=1
+  "$shipping" '"[[:space:]]*((sms|tel):?(//)?)?[[:space:]]*(18000|999|112)[[:space:]]*"' || fail=1
 
 # emergencysms.org.uk was taken over and now serves a gambling affiliate site;
 # emergencysms.net is dead. Both are still linked from UK police and fire pages, so a

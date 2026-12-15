@@ -59,14 +59,26 @@ final class AlertFlowTests: XCTestCase {
 
     // MARK: - Alert my people
 
+    /// At most one of the two is shown, depending on the simulator's location
+    /// setting, and neither once location is allowed. That case is reported as a
+    /// skip, so a run that checked nothing never reads as a pass.
+    @MainActor
+    func testLocationButtonClearsTheMinimumTapTarget() throws {
+        let app = launch(["-kitty.resetContacts"])
+        XCTAssertTrue(app.buttons["alert.button"].waitForExistence(timeout: 5))
+        let shown = ["alert.location.allow", "alert.location.openSettings"].filter { app.buttons[$0].exists }
+        guard !shown.isEmpty else {
+            throw XCTSkip("Location is already allowed on this simulator, so neither location button is shown")
+        }
+        for id in shown {
+            XCTAssertGreaterThanOrEqual(app.buttons[id].frame.height, 44, "\(id) must clear the minimum tap target")
+        }
+    }
+
     @MainActor
     func testAlertWithNoContactsOpensSetup() {
         let app = launch(["-kitty.resetContacts"])
         XCTAssertTrue(app.buttons["alert.button"].waitForExistence(timeout: 5))
-        // Only one of these is shown, depending on the simulator's location setting.
-        for id in ["alert.location.allow", "alert.location.openSettings"] where app.buttons[id].exists {
-            XCTAssertGreaterThanOrEqual(app.buttons[id].frame.height, 44, "\(id) must clear the minimum tap target")
-        }
         app.buttons["alert.button"].tap()
         XCTAssertTrue(app.buttons["contacts.add"].waitForExistence(timeout: 5),
                       "With no contacts, the alert must open setup rather than fail")
@@ -85,7 +97,7 @@ final class AlertFlowTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Trusted contacts"].waitForExistence(timeout: 5),
                       "The first tap must open Trusted contacts")
 
-        app.navigationBars["Trusted contacts"].buttons.firstMatch.tap()
+        app.firstButton(inBar: "Trusted contacts").tap()
         XCTAssertTrue(app.buttons["alert.button"].waitForExistence(timeout: 5),
                       "Going back must return to the Alert tab")
 
@@ -217,7 +229,7 @@ final class AlertFlowTests: XCTestCase {
         app.buttons["Remove from trusted contacts"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["contact.Alice"].waitForNonExistence(timeout: 3))
 
-        app.navigationBars["Trusted contacts"].buttons.firstMatch.tap()
+        app.firstButton(inBar: "Trusted contacts").tap()
         XCTAssertTrue(app.buttons["alert.button"].waitForExistence(timeout: 5))
         XCTAssertFalse(result.exists, "A result offering to call a removed contact must be cleared")
         XCTAssertFalse(app.buttons["Call Alice (07700 900001)"].exists)
@@ -298,7 +310,7 @@ final class AlertFlowTests: XCTestCase {
     func testHelpScreenCallsUseTheStandInDuringTestMode() {
         let app = launch(["-kitty.resetContacts"])
         app.turnOnTestMode()
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         XCTAssertTrue(app.staticTexts["Test Mode is on"].waitForExistence(timeout: 3),
                       "Test Mode must be announced on the Help tab")
 

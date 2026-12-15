@@ -7,8 +7,14 @@
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
 
-	<!-- Empty by design, not by omission. Nothing is transmitted off the device by
-	     this app: no accounts, no backend, no analytics, no third-party SDKs. -->
+	<!-- Empty by design, not by omission. The developer collects nothing: no
+	     accounts, no backend, no analytics, no third-party SDKs.
+
+	     One thing does leave the device. The Nearby tab asks Apple's Maps service
+	     for police stations, a walking route and the name of the area, and that
+	     request carries the person's location to Apple. It is Apple's service under
+	     Apple's privacy policy, the developer never receives it, and so it is not
+	     data collected by this app. -->
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array/>
 

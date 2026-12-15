@@ -24,21 +24,30 @@ final class HelpCallTests: XCTestCase {
         // Pins the region rather than depending on the simulator's locale.
         let app = XCUIApplication.forTesting(["-kitty.resetNation"], locale: locale)
         app.launch()
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         return app
     }
 
     @MainActor
     private func assertConfirms(
-        number: String, service: String, in app: XCUIApplication,
+        number: String, service: String, in app: XCUIApplication, above: Bool = false,
         file: StaticString = #filePath, line: UInt = #line
     ) {
         let button = app.buttons["Call \(number)"]
-        app.reveal(button, file: file, line: line)
+        // `above` is for a service listed before the one just tapped: its row may
+        // have scrolled off the top, and scrolling further down would never find it.
+        app.reveal(button, towardsTop: above, file: file, line: line)
         button.tap()
 
         // The title names the service that was tapped...
         let title = app.staticTexts["Call \(service)?"]
+        if !title.waitForExistence(timeout: 3) {
+            // A tap made while the previous dialog is still animating away is
+            // swallowed, and nothing opens. Tapping again is safe: the checks below
+            // still require this service's name and this number, so a dialog that
+            // belonged to another row would fail them all the same.
+            button.tap()
+        }
         XCTAssertTrue(title.waitForExistence(timeout: 3),
                       "Tapping Call \(number) did not confirm \(service)", file: file, line: line)
 
@@ -99,10 +108,10 @@ final class HelpCallTests: XCTestCase {
         let app = launchOnHelp()
         assertConfirms(number: "0808 80 10 800", service: "Live Fear Free", in: app)
         assertConfirms(number: "0800 027 1234", service: "Scotland's Domestic Abuse and Forced Marriage Helpline", in: app)
-        assertConfirms(number: "0808 80 10 800", service: "Live Fear Free", in: app)
+        assertConfirms(number: "0808 80 10 800", service: "Live Fear Free", in: app, above: true)
         assertConfirms(number: "0808 802 1414", service: "Domestic and Sexual Abuse Helpline", in: app)
         assertConfirms(number: "0808 801 0302", service: "Rape Crisis Scotland Helpline", in: app)
         assertConfirms(number: "0800 389 4424", service: "The Rowan Sexual Assault Referral Centre", in: app)
-        assertConfirms(number: "0808 801 0302", service: "Rape Crisis Scotland Helpline", in: app)
+        assertConfirms(number: "0808 801 0302", service: "Rape Crisis Scotland Helpline", in: app, above: true)
     }
 }

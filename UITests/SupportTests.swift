@@ -12,7 +12,7 @@ final class SupportTests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication.forTesting(["-kitty.stubTips"])
         app.launch()
-        app.tabBars.buttons["Settings"].tap()
+        app.tab("Settings").tap()
         let row = app.buttons["settings.support"]
         app.reveal(row)
         row.tap()

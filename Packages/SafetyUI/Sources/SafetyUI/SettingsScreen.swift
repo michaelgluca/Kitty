@@ -17,6 +17,7 @@ struct SettingsScreen: View {
                 } footer: {
                     Text("settings.testMode.footer", bundle: .module)
                 }
+                RegionSettingsSection()
 
                 Section {
                     NavigationLink {

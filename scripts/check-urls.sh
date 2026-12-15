@@ -19,6 +19,10 @@ cd "$(dirname "$0")/.."
 
 ALLOWLIST="${1:-docs/url-allowlist.txt}"
 MANUAL_MAX_AGE_DAYS=90
+# How many times a URL that timed out or was told to wait is tried, and the pause
+# between tries.
+ATTEMPTS=${ATTEMPTS:-5}
+RETRY_PAUSE_SECONDS=${RETRY_PAUSE_SECONDS:-30}
 [ -f "$ALLOWLIST" ] || { echo "OK: no allowlist yet (no content shipped)."; exit 0; }
 
 # A real browser User-Agent. Some charity and police sites sit behind bot
@@ -54,6 +58,9 @@ print((datetime.date.today() - d).days)
 ' "$verified" 2>/dev/null || echo "bad")
       if [ "$age" = "bad" ]; then
         printf '  FAIL  manual  %s\n        unreadable date "%s" — use manual YYYY-MM-DD\n' "$url" "$verified"; fail=1
+      elif [ "$age" -lt 0 ]; then
+        # A date in the future has a negative age and would otherwise never go stale.
+        printf '  FAIL  manual  %s\n        "%s" is in the future. Record the day it was actually checked.\n' "$url" "$verified"; fail=1
       elif [ "$age" -gt "$MANUAL_MAX_AGE_DAYS" ]; then
         printf '  FAIL  stale   %s\n        verified by hand %s days ago (limit %s). Load it in a browser, check the title contains "%s", then update the date.\n' "$url" "$age" "$MANUAL_MAX_AGE_DAYS" "$want"; fail=1
       else
@@ -65,8 +72,22 @@ print((datetime.date.today() - d).days)
     *) printf '  FAIL  %s  unknown mode "%s"\n' "$url" "$mode"; fail=1; continue ;;
   esac
 
-  meta=$(curl -sS -L --max-time 25 -A "$UA" -o "$BODY" -w '%{http_code} %{url_effective}' "$url" 2>/dev/null || echo "000 -")
-  code=${meta%% *}; final=${meta#* }
+  # A timeout, a gateway error or a "come back shortly" answer (202, 429) is often
+  # a busy server or bot protection warming up, not a dead page. Those are tried
+  # again after a pause. A 404, a redirect or a wrong title is never retried: it
+  # is an answer, not a hiccup.
+  attempt=1
+  while :; do
+    meta=$(curl -sS -L --max-time 25 -A "$UA" -o "$BODY" -w '%{http_code} %{url_effective}' "$url" 2>/dev/null || echo "000 -")
+    code=${meta%% *}; final=${meta#* }
+    case "$code" in
+      000|202|429|500|502|503|504) ;;
+      *) break ;;
+    esac
+    [ "$attempt" -ge "$ATTEMPTS" ] && break
+    attempt=$((attempt + 1))
+    sleep "$RETRY_PAUSE_SECONDS"
+  done
 
   if [ "$code" != "200" ]; then
     hint=""

@@ -132,6 +132,35 @@ struct ReadsAsPoliceStationTests {
         #expect(!readsAsPoliceStation(name: name))
     }
 
+    @Test(
+        "A station named without the word \"station\" is kept, so a farther one is not shown as nearest",
+        arguments: [
+            "Charing Cross Police",
+            "British Transport Police",
+            "Police Enquiry Office",
+            "Kentish Town Police Front Counter",
+            "Police Enquiries",
+        ]
+    )
+    func keepsStationsNamedWithoutStation(name: String) {
+        #expect(readsAsPoliceStation(name: name))
+    }
+
+    @Test(
+        "Other things with police in the name are still rejected",
+        arguments: [
+            "Police Museum",
+            "Police Federation",
+            "Police Sports Club",
+            "The Police Arms",
+            "Former Charing Cross Police",
+            "Police Supplies Shop",
+        ]
+    )
+    func rejectsOtherPoliceNames(name: String) {
+        #expect(!readsAsPoliceStation(name: name))
+    }
+
     @Test("An empty or missing name is rejected, not treated as a match")
     func rejectsEmptyOrMissingName() {
         #expect(!readsAsPoliceStation(name: ""))

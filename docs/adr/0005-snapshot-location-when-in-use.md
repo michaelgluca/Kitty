@@ -1,4 +1,4 @@
-# ADR-0005 — One location snapshot, When In Use only
+# ADR-0005: One location snapshot, When In Use only
 
 **Status:** Accepted
 
@@ -20,8 +20,11 @@ v1.0 captures a **single location snapshot** at the moment the user raises an al
   the app *cannot* track them in the background.
 - Removes the largest App Review flashpoint for safety apps, the periodic "has been using your
   location in the background" re-prompt, and the whole battery-budget question.
-- The location attempt is capped at 3 seconds and **never blocks the alert** — if no fix arrives, the
+- The location attempt is capped at 3 seconds and **never blocks the alert**: if no fix arrives, the
   message sends saying location is unavailable.
 - Reduced accuracy (~5 km) is surfaced honestly as insufficient rather than silently used.
-- `CLServiceSession`'s diagnostics `AsyncSequence` provides the explicit failure states that the
-  never-fail-silently rule requires.
+- The snapshot waits, within the 3 seconds, for a reading accurate to about 50 m. If none arrives it
+  uses the best usable reading it saw, and the message states how accurate that reading is.
+- Failure is never silent, and needs no diagnostics stream to be so: authorisation is checked before
+  the attempt, and an attempt that ends with no usable reading produces a message that says location
+  is unavailable. `CLLocationUpdate`'s diagnostic flags are not read.

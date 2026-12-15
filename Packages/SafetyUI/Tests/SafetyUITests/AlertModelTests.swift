@@ -61,7 +61,11 @@ struct AlertModelTests {
         return services
     }
 
-    private func model(_ services: Services, timeout: Duration = .milliseconds(300)) -> AlertModel {
+    /// The default is long on purpose. A stub answers at once, so no test waits for
+    /// it, but a short one could run out on a busy machine before the stub had its
+    /// turn on the main actor, and the alert would then go without its location.
+    /// Tests about the timeout itself pass their own.
+    private func model(_ services: Services, timeout: Duration = .seconds(30)) -> AlertModel {
         AlertModel(services: services, strings: Strings.alert, locale: Locale(identifier: "en_GB"), locationTimeout: timeout)
     }
 
@@ -282,6 +286,30 @@ struct AlertModelTests {
         await first.value
         #expect(composer.composedCount == 1)
         #expect(m.phase == .finished(.handedToMessages(includedLocation: true)))
+    }
+
+    @Test("Test Mode switching off while an alert is in flight leaves nobody to call in the other mode", .timeLimit(.minutes(1)))
+    func modeChangesInFlight() async throws {
+        let composer = HangingMessageComposer()
+        defer { composer.release() }
+        let m = model(services(messages: composer))
+
+        let first = Task { await m.raise(contacts: SafeTestNumbers.contacts, contactsReadable: true, testMode: true) }
+        for _ in 0..<10_000 where m.phase != .composing { await Task.yield() }
+        try #require(m.phase == .composing)
+
+        // The app was left with the composer up: Test Mode switched itself off and
+        // the screen asked for a reset, which must not touch an alert in flight.
+        m.reset()
+        #expect(m.phase == .composing)
+
+        composer.release(with: .failed)
+        await first.value
+        #expect(m.phase == .finished(.failed))
+        #expect(m.raisedInTestMode)
+        // With Test Mode now off, the rehearsal's drama numbers are not offered.
+        #expect(m.callableRecipients(testModeIsOn: false).isEmpty)
+        #expect(m.callableRecipients(testModeIsOn: true).map(\.number) == [TestModeNumbers.contact(at: 0), TestModeNumbers.contact(at: 1)])
     }
 
     @Test("Defaults to a three-second location timeout")

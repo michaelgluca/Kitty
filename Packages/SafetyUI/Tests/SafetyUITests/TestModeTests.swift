@@ -62,14 +62,30 @@ struct HelpCallTestModeTests {
     @Test("In Test Mode a Help-screen text opens Messages to the stand-in, never the service")
     func textInTestMode() async throws {
         let real = try #require(PhoneNumber("61016"))
-        let target = ServiceContactActions.target(for: real, testMode: true)
-        #expect(target == TestModeNumbers.service)
+        #expect(ServiceContactActions.target(for: real, testMode: true) == TestModeNumbers.service)
 
-        // SpyTextOpener stops the test outright if handed a number outside the drama
-        // range, so a Test Mode text that leaked the real number could not pass here.
+        // Through the same call the screen makes. SpyTextOpener stops the test
+        // outright if handed a number outside the drama range, so a Test Mode text
+        // that leaked the real number could not pass here.
         let texter = SpyTextOpener()
-        #expect(await texter.openText(to: target))
+        let actions = ServiceContactActions()
+        await actions.text(real, testMode: true, using: texter)
         #expect(texter.opened == [TestModeNumbers.service])
+        #expect(actions.failure == nil)
+    }
+
+    @Test("In Test Mode a confirmed Help-screen call dials the stand-in, never the service")
+    func callInTestMode() async throws {
+        let real = try #require(PhoneNumber("0808 2000 247"))
+        let actions = ServiceContactActions()
+        actions.requestCall(real, serviceName: "Helpline", testMode: true)
+        let pending = try #require(actions.pendingCall)
+
+        // SpyDialler refuses any number outside the drama range, as above.
+        let dialler = SpyDialler()
+        await actions.place(pending, using: dialler)
+        #expect(dialler.dialled == [TestModeNumbers.service])
+        #expect(actions.failure == nil)
     }
 
     @Test("Outside Test Mode a Help-screen text goes to exactly the number shown")

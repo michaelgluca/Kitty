@@ -26,7 +26,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Alert message composition, with 13 tests covering the branches that matter: no location, a
   reduced-accuracy fix, null-island coordinates, a missing battery reading, and locale-independent
   coordinate formatting.
-- A UK content pack as structured data, with tests pinning the facts that must not regress —
+- A UK content pack as structured data, with tests pinning the facts that must not regress:
   Women's Aid has no telephone helpline, the Silent Solution guidance debunks the viral version,
   text-to-999 states its registration requirement, and 18000 is described as a number you call.
 - A guard that keeps `SafetyDomain` free of UI and Apple-only frameworks.
@@ -37,8 +37,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   LGBT+ people. Numbers are shown the way operators publish them.
 - Opening hours that handle evening-only lines and different weekday and weekend
   hours, evaluated in UK time.
-- Apple's built-in safety features — Emergency SOS, emergency contacts, Medical ID,
-  Check In and Safety Check — with the trade-offs a user must know first.
+- Apple's built-in safety features (Emergency SOS, emergency contacts, Medical ID,
+  Check In and Safety Check), with the trade-offs a user must know first.
 
 - UK crime reporting: GOV.UK's reporting page, 101, Crimestoppers, British Transport
   Police and StreetSafe. The app never collects a report itself, and the section is
@@ -93,6 +93,40 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Call buttons on the help screen did not place calls: the real dialler had not
   been wired in, so every tap reported that the call could not start.
 - 101 could not be called: phone numbers required at least five digits.
+- Someone in the UK whose phone is set to another region had no 999 button and no way to get one.
+  The non-UK notice now has an "I am in the UK" button, and Settings can change or undo the choice.
+  Jersey, Guernsey and the Isle of Man are treated as the UK.
+- Trusted contact numbers written as "(+44) 7700 900001" or "+44 07700 900001" were saved in a form
+  that would not connect. Both are now stored correctly, non-ASCII digits are converted, and
+  contacts saved earlier are repaired when loaded.
+- The alert message now says how accurate the location is, and the app waits within its 3 second
+  limit for a better reading instead of sending the first one.
+- A contact list the Keychain could not read for a temporary reason was offered the same "start a
+  new list" reset as a damaged one. Temporary failures now retry, and the reset is offered only
+  for damaged data.
+- The app switcher no longer shows trusted contacts: the app is covered whenever it is not active.
+- The Test Mode banner now appears on Refuges, "Open now" updates while a screen stays open, Nearby
+  shows when its results were found, and opening hours carry a bank holiday caveat.
+- Safety-critical text is no longer orange or green on its own; only the icon is coloured.
+- The README, the location permission text and the privacy manifest now say that Nearby sends your
+  location to Apple Maps. Nothing is sent to the developer.
+- The networking, dependency, domain purity and safety rule guards could each be bypassed. They
+  are stricter, a guard for user-facing string literals is added, and SafetyDomain, SafetyContent
+  and SafetyServices are now built and tested on Linux in CI.
+- Content: domestic abuse protection orders are described as available across England and Wales,
+  and the Migrant Victims of Domestic Abuse Concession is named by its current name. A test fails
+  once the content pack has gone a year without review.
+- Numbers a rights topic names (the Forced Marriage Unit, the NSPCC FGM helpline, the Housing
+  Executive and the Labour Relations Agency) are now buttons that call, behind the usual
+  confirmation.
+- Search no longer returns every "women" service for "men", and finds "cyberflashing" from
+  "cyber flashing".
+- Project docs brought up to date: the transmission rule now covers Apple Maps and App Store tips,
+  a rule records that the app stays free with no running costs, ADR-0008, ADR-0010 and ADR-0011 are
+  closed, the README test command and feature list match the app, and device-only checks move to
+  the release checklist.
+- Content: the Acas time limit for most claims is 6 months minus 1 day since 1 October 2026, with
+  the old limit for problems before that date, as Acas states.
 
 ### Notes
 - This is a rebuild. The 2023 MSc dissertation proof of concept is preserved on the

@@ -31,11 +31,13 @@ struct ContactsModelTests {
         #expect(m.contacts.map(\.displayName) == ["Alice (test)", "Bob (test)"])
     }
 
-    @Test("An unreadable list is reported rather than shown as empty, and nothing can be saved over it")
-    func unreadable() async {
-        // Written by a newer build, or damaged. The contacts may come back if the app
-        // is updated, so an edit here must not silently replace them.
-        let store = InMemoryContactStore(loadFailure: Boom())
+    @Test("An unreadable list is reported rather than shown as empty, and nothing can be saved over it", arguments: [
+        ContactStoreFailure.malformed, .newerVersion, .temporarilyUnavailable,
+    ])
+    func unreadable(failure: ContactStoreFailure) async {
+        // Whatever the reason, the contacts may still be there or may come back, so
+        // an edit here must not silently replace them.
+        let store = InMemoryContactStore(loadFailure: failure)
         let m = model(store, picks: [carol])
         #expect(m.loadState == .unreadable)
         #expect(!m.canEdit)
@@ -48,12 +50,93 @@ struct ContactsModelTests {
         #expect(store.saveCount == 0)
     }
 
-    @Test("Starting a new list replaces an unreadable one, and only that")
-    func startNewList() {
+    @Test("Each reason a list cannot be read is kept apart", arguments: [
+        (ContactStoreFailure.malformed, ContactsModel.UnreadableReason.damaged),
+        (.newerVersion, .newerVersion),
+        (.temporarilyUnavailable, .temporary),
+    ])
+    func reasons(failure: ContactStoreFailure, expected: ContactsModel.UnreadableReason) {
+        let m = model(InMemoryContactStore(loadFailure: failure))
+        #expect(m.unreadableReason == expected)
+    }
+
+    @Test("An error the store did not classify is treated as temporary, never as damage")
+    func unclassifiedIsTemporary() {
         let store = InMemoryContactStore(loadFailure: Boom())
+        let m = model(store)
+        #expect(m.loadState == .unreadable)
+        #expect(m.unreadableReason == .temporary)
+        m.startNewList()
+        #expect(store.saveCount == 0)
+    }
+
+    @Test("A list from a newer version, or one the device refused, is never replaced", arguments: [
+        ContactStoreFailure.newerVersion, .temporarilyUnavailable,
+    ])
+    func startNewListRefused(failure: ContactStoreFailure) {
+        // Both are still there: one comes back with an update, the other once the
+        // device hands it over. Saving an empty list would destroy them.
+        let stored = SafeTestNumbers.contacts
+        let store = InMemoryContactStore(contacts: stored, loadFailure: failure)
+        let m = model(store)
+        m.startNewList()
+        #expect(m.loadState == .unreadable)
+        #expect(store.saveCount == 0)
+        #expect(store.saved == stored)
+    }
+
+    @Test("A list the device refused is read again once it lets go, with nothing lost")
+    func retriesTemporary() {
+        let stored = SafeTestNumbers.contacts
+        let store = InMemoryContactStore(contacts: stored, loadFailure: ContactStoreFailure.temporarilyUnavailable)
+        let m = model(store)
+        #expect(m.unreadableReason == .temporary)
+
+        // Still refused: stays unreadable.
+        m.reloadIfTemporarilyUnreadable()
+        #expect(m.loadState == .unreadable)
+
+        store.setLoadFailure(nil)
+        m.reloadIfTemporarilyUnreadable()
+        #expect(m.loadState == .loaded)
+        #expect(m.unreadableReason == nil)
+        #expect(m.contacts == stored)
+        #expect(store.saveCount == 0)
+    }
+
+    @Test("Only a temporary failure is retried", arguments: [ContactStoreFailure.malformed, .newerVersion])
+    func retryIsOnlyForTemporary(failure: ContactStoreFailure) {
+        let store = InMemoryContactStore(contacts: SafeTestNumbers.contacts, loadFailure: failure)
+        let m = model(store)
+        store.setLoadFailure(nil)
+        m.reloadIfTemporarilyUnreadable()
+        #expect(m.loadState == .unreadable)
+    }
+
+    @Test("A full list says so before the picker opens, and adds nobody")
+    func listFull() async throws {
+        let full = try (0..<ContactsModel.maximumContacts).map { index in
+            TrustedContact(displayName: "Person \(index)", phoneNumber: try #require(PhoneNumber("07700 9000\(10 + index)")))
+        }
+        let store = InMemoryContactStore(contacts: full)
+        let picker = StubContactPicker([carol])
+        let m = ContactsModel(store: store, picker: picker)
+        m.load()
+
+        await m.addFromPicker()
+        #expect(m.problem == .listFull)
+        #expect(m.contacts.count == ContactsModel.maximumContacts)
+        #expect(picker.presentedCount == 0)
+        #expect(store.saveCount == 0)
+    }
+
+    @Test("Starting a new list replaces a damaged one, and only that")
+    func startNewList() {
+        let store = InMemoryContactStore(loadFailure: ContactStoreFailure.malformed)
         let m = model(store)
         m.startNewList()
         #expect(m.loadState == .loaded)
+        #expect(m.unreadableReason == nil)
         #expect(m.contacts.isEmpty)
         #expect(store.saveCount == 1)
 
@@ -140,10 +223,11 @@ struct ContactsModelTests {
 
     @Test("If starting a new list cannot be saved, the unreadable list stays unreadable and says so")
     func startNewListFails() {
-        let store = InMemoryContactStore(loadFailure: Boom(), saveFailure: Boom())
+        let store = InMemoryContactStore(loadFailure: ContactStoreFailure.malformed, saveFailure: Boom())
         let m = model(store)
         m.startNewList()
         #expect(m.loadState == .unreadable)
+        #expect(m.unreadableReason == .damaged)
         #expect(!m.canEdit)
         #expect(m.contacts.isEmpty)
         #expect(m.problem == .saveFailed)

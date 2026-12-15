@@ -27,7 +27,7 @@ jobs:
     name: Constraints
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: No third-party dependencies (ADR-0007)
         run: ./scripts/guard-dependencies.sh
@@ -44,6 +44,9 @@ jobs:
       - name: URL allowlist matches the content pack
         run: ./scripts/guard-allowlist-sync.sh
 
+      - name: User-facing text comes from the String Catalog
+        run: ./scripts/guard-string-catalog.sh
+
   links:
     name: Outbound URLs resolve
     runs-on: ubuntu-latest
@@ -51,7 +54,7 @@ jobs:
     # the scheduled run and pushes to main are what must stay honest.
     continue-on-error: ${{ github.event_name == 'pull_request' }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check every allowlisted URL
         run: ./scripts/check-urls.sh
 
@@ -60,7 +63,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Every commit is signed off

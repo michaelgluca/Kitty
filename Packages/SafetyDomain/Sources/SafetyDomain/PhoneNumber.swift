@@ -9,7 +9,7 @@ import Foundation
 public struct PhoneNumber: Hashable, Sendable, Codable {
     public let raw: String
 
-    /// Digits plus a leading `+`, suitable for a `tel:` or `sms:` URL.
+    /// ASCII digits plus a leading `+`, suitable for a `tel:` or `sms:` URL.
     public let dialable: String
 
     /// Numbers in Ofcom's reserved drama range (07700 900000–900999) cannot reach a
@@ -31,8 +31,12 @@ public struct PhoneNumber: Hashable, Sendable, Codable {
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
 
-        let hasPlus = trimmed.hasPrefix("+")
-        let digits = trimmed.filter(\.isNumber)
+        // The plus counts wherever it sits before the first digit: people save
+        // "(+44) 7700 900001", and reading that as a national number starting 44
+        // would text and call nobody.
+        let lead = trimmed.prefix { Self.asciiDigit($0) == nil }
+        let hasPlus = lead.contains("+")
+        let digits = Self.withoutUKTrunkZero(String(trimmed.compactMap(Self.asciiDigit)), hasPlus: hasPlus)
         // Three digits is the shortest real service number in the UK — 101, the
         // police non-emergency line. An earlier five-digit minimum silently made 101
         // impossible to call.
@@ -44,6 +48,54 @@ public struct PhoneNumber: Hashable, Sendable, Codable {
 
         self.raw = trimmed
         self.dialable = (hasPlus ? "+" : "") + digits
+    }
+
+    /// The ASCII digit a character stands for, or `nil` when it is not a decimal digit.
+    ///
+    /// A contact saved with Arabic-Indic or fullwidth digits is the same number, but a
+    /// `tel:` URL takes ASCII only, so those are converted. Characters that merely carry
+    /// a numeric value, such as a vulgar fraction or a CJK numeral, are not digits of a
+    /// phone number and are dropped.
+    private static func asciiDigit(_ character: Character) -> Character? {
+        let scalars = character.unicodeScalars
+        guard scalars.count == 1, let scalar = scalars.first,
+              scalar.properties.generalCategory == .decimalNumber,
+              let value = character.wholeNumberValue, (0...9).contains(value)
+        else { return nil }
+        return Character(String(value))
+    }
+
+    /// "+44 07700 900001" and "0044 07700 900001" carry the national trunk 0 after
+    /// the country code. Dialled like that the call does not connect, so the 0 is
+    /// dropped here, where every number is built, and not only where contacts are
+    /// chosen. No UK national significant number starts with 0.
+    private static func withoutUKTrunkZero(_ digits: String, hasPlus: Bool) -> String {
+        if hasPlus, digits.hasPrefix("440") { return "44" + digits.dropFirst(3) }
+        if !hasPlus, digits.hasPrefix("00440") { return "0044" + digits.dropFirst(5) }
+        return digits
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case raw, dialable
+    }
+
+    /// Re-derives `dialable` from `raw` instead of trusting what was stored, so a
+    /// contact saved by a build that normalised a number wrongly is repaired when it
+    /// is next loaded. The stored `dialable` is the fallback, because failing to
+    /// decode one number would make the whole contact list unreadable.
+    public init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let raw = try container.decode(String.self, forKey: .raw)
+        let stored = try container.decode(String.self, forKey: .dialable)
+        if let derived = PhoneNumber(raw) {
+            self = derived
+        } else if let fallback = PhoneNumber(stored) {
+            self.init(raw: raw, dialable: fallback.dialable)
+        } else {
+            throw DecodingError.dataCorruptedError(
+                forKey: .raw, in: container, debugDescription: "Not a phone number"
+            )
+        }
     }
 
     /// Memberwise, for values that are valid by construction. Private, so everything

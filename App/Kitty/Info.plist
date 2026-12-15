@@ -37,7 +37,7 @@
 	     signal, to App Review and to users, that this app cannot track anyone in the
 	     background. See ADR-0005. -->
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Kitty G uses your location on this device to find nearby police stations and to put where you are into a message you choose to send. Your location is never sent to the developer, because there is no server.</string>
+	<string>Kitty G uses your location to put where you are into a message you choose to send, and to find nearby police stations. That search is done by Apple Maps, so the Nearby tab sends your location to Apple. It is never sent to the developer.</string>
 
 	<!-- Uses only HTTPS and the encryption built into iOS. -->
 	<key>ITSAppUsesNonExemptEncryption</key>

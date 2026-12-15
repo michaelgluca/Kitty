@@ -151,20 +151,27 @@ struct ContentValidationTests {
         #"{"id":"\#(id)","name":"R","kind":"helpline","coverage":\#(coverage),"summary":"S","phone":"0808 2000 247","url":"https://example.org/","availability":"allHours","source":"https://example.org/","topics":[]}"#
     }
 
-    private static func supportService(id: String, topics: String) -> String {
-        #"{"id":"\#(id)","name":"S","kind":"helpline","coverage":"unitedKingdom","summary":"S","url":"https://example.org/","availability":"allHours","source":"https://example.org/","topics":\#(topics)}"#
+    private static func supportService(
+        id: String, topics: String, name: String = "S", url: String = "https://example.org/", phone: String? = nil
+    ) -> String {
+        let number = phone.map { #","phone":"\#($0)""# } ?? ""
+        return #"{"id":"\#(id)","name":"\#(name)","kind":"helpline","coverage":"unitedKingdom","summary":"S","url":"\#(url)"\#(number),"availability":"allHours","source":"https://example.org/","topics":\#(topics)}"#
     }
 
     private static func packJSON(
         rightsPoint: String = #"{"text":"A fact.","nations":["england"]}"#,
         rightsTopics: String = #"["domesticAbuse"]"#,
+        rightsContacts: String = "[]",
+        reviewedOn: String = "2026-09-27",
+        emergencyNumber: String = "999",
+        emergencyRoutes: [String] = [],
         services: [String] = [],
         reporting: [String] = [],
         refuges: [String]
     ) -> String {
         """
-        {"version":6,"reviewedOn":"2026-09-27","emergencyNumber":"999","emergencyRoutes":[],"services":[\(services.joined(separator: ","))],"reporting":[\(reporting.joined(separator: ","))],"guides":[],
-         "rights":[{"id":"t","title":"T","summary":"S","points":[\(rightsPoint)],"whatYouCanDo":"W","sources":[{"title":"GOV.UK","url":"https://www.gov.uk/"}],"topics":\(rightsTopics)}],
+        {"version":6,"reviewedOn":"\(reviewedOn)","emergencyNumber":"\(emergencyNumber)","emergencyRoutes":[\(emergencyRoutes.joined(separator: ","))],"services":[\(services.joined(separator: ","))],"reporting":[\(reporting.joined(separator: ","))],"guides":[],
+         "rights":[{"id":"t","title":"T","summary":"S","points":[\(rightsPoint)],"whatYouCanDo":"W","contacts":\(rightsContacts),"sources":[{"title":"GOV.UK","url":"https://www.gov.uk/"}],"topics":\(rightsTopics)}],
          "refuges":[\(refuges.joined(separator: ","))],
          "refugeNote":{"text":"No addresses.","source":{"title":"X","url":"https://example.org/"}}}
         """
@@ -204,7 +211,47 @@ struct ContentValidationTests {
         (packJSON(rightsTopics: #"["domesticAbuse","domesticAbuse"]"#, refuges: allNations()), "rights topic t has a duplicate topic"),
         (packJSON(refuges: allNations().map { $0.replacingOccurrences(of: #""topics":[]"#, with: #""topics":["domesticAbuse"]"#) }),
          "refuge route r-england has topics; refuges are listed by nation only"),
+        (packJSON(services: [supportService(id: "s", topics: general, name: "  ")], refuges: allNations()), "service s has no name"),
+        (packJSON(services: [supportService(id: "s", topics: general, url: "http://example.org/")], refuges: allNations()),
+         "service s has a link that is not an https address"),
+        (packJSON(services: [supportService(id: "s", topics: general, url: "example.org")], refuges: allNations()),
+         "service s has a link that is not an https address"),
+        (packJSON(services: [supportService(id: "s", topics: general, phone: "ask")], refuges: allNations()),
+         "service s has a number that cannot be dialled"),
+        (packJSON(reporting: [supportService(id: "p", topics: reportingTopic, url: "http://example.org/")], refuges: allNations()),
+         "reporting route p has a link that is not an https address"),
+        (packJSON(emergencyRoutes: [#"{"id":"e","name":"E","detail":"D","learnMoreURL":"http://example.org/"}"#], refuges: allNations()),
+         "emergency route e has a link that is not an https address"),
+        (packJSON(rightsContacts: #"[{"name":"A line","phone":"ask"}]"#, refuges: allNations()),
+         "rights topic t has a number that cannot be dialled"),
+        (packJSON(rightsContacts: #"[{"name":" ","phone":"0800 028 3550"}]"#, refuges: allNations()),
+         "a number in rights topic t has no name"),
+        (packJSON(emergencyNumber: "", refuges: allNations()), "the emergency number cannot be dialled"),
+        (packJSON(reviewedOn: "27 September 2026", refuges: allNations()), "the review date is not a date written as YYYY-MM-DD"),
+        (packJSON(reviewedOn: "2026-02-31", refuges: allNations()), "the review date is not a date written as YYYY-MM-DD"),
+        // An id shared between a service and a reporting route, or an emergency route,
+        // would leave two rows the list cannot tell apart.
+        (packJSON(services: [supportService(id: "x", topics: general)], reporting: [supportService(id: "x", topics: reportingTopic)], refuges: allNations()),
+         "duplicate content ids"),
+        (packJSON(emergencyRoutes: [#"{"id":"x","name":"E","detail":"D"}"#], services: [supportService(id: "x", topics: general)], refuges: allNations()),
+         "duplicate content ids"),
     ]
+
+    @Test("Every number a rights topic offers to ring is one its own text names")
+    func rightsContactsMatchTheProse() throws {
+        let pack = try ContentLoader.loadUK()
+        let offered = pack.rights.flatMap { topic in (topic.contacts ?? []).map { (topic, $0) } }
+        // The three topics whose text names a number: housing in Northern Ireland,
+        // rights at work in Northern Ireland, and forced marriage and FGM.
+        #expect(offered.count == 6)
+        for (topic, contact) in offered {
+            #expect(topic.whatYouCanDo.contains(contact.phone), "\(topic.id) offers \(contact.phone), which its text does not name")
+            #expect(PhoneNumber(contact.phone) != nil)
+        }
+    }
+
+    private static let general = #"["general"]"#
+    private static let reportingTopic = #"["reportingAndVictimsRights"]"#
 
     @Test("A content defect is rejected at load, and the failure names it", arguments: defects)
     func rejected(json: String, reason: String) {
@@ -226,5 +273,80 @@ struct ContentValidationTests {
     @Test("General on a service is valid")
     func generalOnAService() throws {
         try Self.validate(Self.packJSON(services: [Self.supportService(id: "s", topics: #"["general"]"#)], refuges: Self.allNations()))
+    }
+}
+
+@Suite("Content review date")
+struct ContentReviewDateTests {
+
+    private func date(_ year: Int, _ month: Int, _ day: Int) throws -> Date {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .gmt
+        return try #require(calendar.date(from: DateComponents(year: year, month: month, day: day)))
+    }
+
+    @Test("The review date is read as a day")
+    func reads() throws {
+        let pack = try ContentLoader.loadUK()
+        let reviewed = try #require(pack.reviewedDate)
+        #expect(pack.daysSinceReview(asOf: reviewed) == 0)
+        #expect(pack.daysSinceReview(asOf: reviewed.addingTimeInterval(86_400 * 10)) == 10)
+    }
+
+    @Test("A pack is due a review once the limit has passed, and not before")
+    func limit() throws {
+        let pack = try ContentLoader.loadUK()
+        let reviewed = try #require(pack.reviewedDate)
+        let day: TimeInterval = 86_400
+        #expect(!pack.isReviewOverdue(asOf: reviewed))
+        #expect(!pack.isReviewOverdue(asOf: reviewed.addingTimeInterval(day * 365)))
+        #expect(pack.isReviewOverdue(asOf: reviewed.addingTimeInterval(day * 366)))
+        #expect(pack.isReviewOverdue(asOf: reviewed.addingTimeInterval(day * 30), limitDays: 29))
+    }
+
+    @Test("A review dated in the future is not a review")
+    func future() throws {
+        let pack = try ContentLoader.loadUK()
+        let reviewed = try #require(pack.reviewedDate)
+        #expect(pack.isReviewOverdue(asOf: reviewed.addingTimeInterval(-86_400)))
+    }
+
+    @Test("The limit is a year")
+    func limitIsAYear() {
+        #expect(ContentPack.reviewLimitDays == 365)
+    }
+
+    /// Runs against the real clock on purpose. Law and helplines change, and nothing
+    /// else in the build notices: a pilot's end date passed while this pack still
+    /// called it the future. When this fails, review every entry against its source,
+    /// then update `reviewedOn` in uk-content.json.
+    @Test("The bundled pack has been reviewed within the last year")
+    func bundledPackIsFresh() throws {
+        let pack = try ContentLoader.loadUK()
+        let days = try #require(pack.daysSinceReview(asOf: Date()))
+        #expect(
+            !pack.isReviewOverdue(asOf: Date()),
+            "The content pack was last reviewed on \(pack.reviewedOn), \(days) days ago. Review it and update reviewedOn."
+        )
+    }
+}
+
+@Suite("Content that must not go stale")
+struct DatedContentTests {
+
+    @Test("Domestic abuse protection orders are described as available across England and Wales, not as a pilot")
+    func protectionOrders() throws {
+        let topic = try #require(try ContentLoader.loadUK().rights.first { $0.id == "protection-orders" })
+        let text = topic.points.map(\.text).joined(separator: " ")
+        #expect(text.contains("wherever you live in England or Wales"))
+        #expect(!text.lowercased().contains("pilot"))
+    }
+
+    @Test("The concession for people with no recourse to public funds is given its current name, and its former one")
+    func concession() throws {
+        let topic = try #require(try ContentLoader.loadUK().rights.first { $0.id == "housing-help" })
+        let text = topic.points.map(\.text).joined(separator: " ")
+        #expect(text.contains("Migrant Victims of Domestic Abuse Concession"))
+        #expect(text.contains("Destitute Domestic Violence Concession"))
     }
 }

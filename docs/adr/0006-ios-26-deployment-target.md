@@ -1,4 +1,4 @@
-# ADR-0006 — Minimum deployment target iOS 26
+# ADR-0006: Minimum deployment target iOS 26
 
 **Status:** Accepted
 
@@ -14,7 +14,7 @@ Minimum **iOS 26**, built against the **iOS 27 SDK**.
 ## Consequences
 
 - Every Liquid Glass API and the modern App Intents surface are available **unconditionally, with no
-  `#available` fences** — a real reduction in code and test surface versus an iOS 17 or 18 floor.
+  `#available` fences**, a real reduction in code and test surface versus an iOS 17 or 18 floor.
 - AlarmKit (iOS 26+) and Critical Messaging (iOS 18.2+) are both reachable for v1.1 without raising
   the floor again.
 - It keeps last year's devices. This matters more than usual here: people in financially abusive

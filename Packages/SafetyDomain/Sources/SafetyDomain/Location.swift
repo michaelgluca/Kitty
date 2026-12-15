@@ -19,18 +19,6 @@ public struct Coordinate: Hashable, Sendable, Codable {
         // the Gulf of Guinea. Treat null island as missing data everywhere.
         return !(latitude == 0 && longitude == 0)
     }
-
-    /// Rounded to roughly a kilometre.
-    ///
-    /// Used before any coordinate leaves the device toward a third-party service.
-    /// `data.police.uk` searches a one-mile radius regardless, so precision buys
-    /// nothing there and costs privacy. See ADR-0011.
-    public func coarsened() -> Coordinate {
-        Coordinate(
-            latitude: (latitude * 100).rounded() / 100,
-            longitude: (longitude * 100).rounded() / 100
-        )
-    }
 }
 
 /// A location reading, with enough context to decide whether it is worth using.
@@ -59,9 +47,26 @@ public struct LocationFix: Hashable, Sendable {
     /// position sent as "where I am" is worse than none, because it reads as current.
     public static let maximumAge: TimeInterval = 120
 
+    /// How far after `now` a reading may be timestamped and still be believed. The
+    /// clocks can disagree by a moment; a reading from minutes ahead is a fault.
+    public static let maximumClockSkew: TimeInterval = 5
+
     /// Whether this reading is recent enough to send at `now`. A reading timestamped
-    /// slightly after `now` — the clocks disagree by a moment — counts as fresh.
+    /// slightly after `now` counts as fresh; one from further in the future does
+    /// not, because its real age is unknown.
     public func isFresh(at now: Date) -> Bool {
-        now.timeIntervalSince(timestamp) <= Self.maximumAge
+        let age = now.timeIntervalSince(timestamp)
+        return age <= Self.maximumAge && age >= -Self.maximumClockSkew
+    }
+
+    /// The accuracy to state in a message, in whole metres, rounded up so the
+    /// message never claims more precision than the reading has: to the next 5 m
+    /// below 100 m, and to the next 50 m from there. `nil` for an invalid accuracy.
+    public var statedAccuracyMetres: Int? {
+        guard horizontalAccuracy.isFinite, horizontalAccuracy >= 0 else { return nil }
+        let step: Double = horizontalAccuracy < 100 ? 5 : 50
+        let rounded = (horizontalAccuracy / step).rounded(.up) * step
+        // Bounded before converting, so no value can overflow Int.
+        return Int(min(max(rounded, 5), 100_000))
     }
 }

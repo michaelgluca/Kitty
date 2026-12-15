@@ -734,7 +734,7 @@
           ]
         },
         {
-          "text": "Domestic abuse protection orders are being piloted. You can only apply for one if the abuser lives in Greater Manchester, Croydon, Bromley, Sutton, Hartlepool, Middlesbrough, Redcar and Cleveland, Stockton-on-Tees or North Wales. Applying is free. The pilot is due to end on 24 November 2026.",
+          "text": "You can apply for a domestic abuse protection order wherever you live in England or Wales. The police, or someone supporting you such as a relative or a support worker, can also apply. There is no court fee for a victim, and breaking the order is a crime.",
           "nations": [
             "england",
             "wales"
@@ -767,6 +767,10 @@
         {
           "title": "Apply for a domestic abuse protection order in a family court - GOV.UK",
           "url": "https://www.gov.uk/guidance/apply-for-a-domestic-abuse-protection-order-in-a-family-court"
+        },
+        {
+          "title": "Domestic abuse protection notices and orders: guidance for victims of domestic abuse - GOV.UK",
+          "url": "https://www.gov.uk/guidance/domestic-abuse-protection-notices-and-orders-guidance-for-victims-of-domestic-abuse"
         },
         {
           "title": "The Domestic Abuse Act 2021 (Commencement No. 6, 8 and 9 and Saving Provisions) (Amendment) Regulations 2026",
@@ -815,7 +819,7 @@
           ]
         },
         {
-          "text": "If you have no recourse to public funds, you are not usually eligible for this help. Get advice from a domestic abuse service first, and ask about the Destitute Domestic Violence Concession.",
+          "text": "If you have no recourse to public funds, you are not usually eligible for this help. Get advice from a domestic abuse service first, and ask about the Migrant Victims of Domestic Abuse Concession, which used to be called the Destitute Domestic Violence Concession.",
           "nations": [
             "england"
           ]
@@ -840,11 +844,19 @@
         }
       ],
       "whatYouCanDo": "Contact your council's homelessness team. In Northern Ireland, contact the Housing Executive on 03448 920 900, or 03448 920 908 out of hours.",
+      "contacts": [
+        {"name": "Housing Executive (Northern Ireland)", "phone": "03448 920 900"},
+        {"name": "Housing Executive, out of hours", "phone": "03448 920 908"}
+      ],
       "nationDifferences": "England and Wales give people made homeless by domestic abuse \"priority need\". Scotland counts you as homeless if staying at home would probably lead to abuse. In Northern Ireland, the Housing Executive deals with homelessness.",
       "sources": [
         {
           "title": "Homelessness code of guidance for local authorities - Chapter 21: Domestic abuse - Guidance - GOV.UK",
           "url": "https://www.gov.uk/guidance/homelessness-code-of-guidance-for-local-authorities/chapter-21-domestic-abuse"
+        },
+        {
+          "title": "Migrant Victims of Domestic Abuse Concession (accessible) - GOV.UK",
+          "url": "https://www.gov.uk/government/publications/victims-of-domestic-violence/migrant-victims-of-domestic-abuse-concession-accessible"
         },
         {
           "title": "Housing (Wales) Act 2014",
@@ -921,8 +933,8 @@
       "nationDifferences": "In Scotland, forensic samples can be kept for 26 months, so you can decide to report later. In Northern Ireland, nothing that identifies a victim of a sexual offence may be published in their lifetime or for 25 years after their death, and suspects who are not charged also have anonymity.",
       "sources": [
         {
-          "title": "How the CPS charges and prosecutes rape cases | The Crown Prosecution Service",
-          "url": "https://www.cps.gov.uk/how-cps-charges-and-prosecutes-rape-cases"
+          "title": "Our commitment to rape victims | The Crown Prosecution Service",
+          "url": "https://www.cps.gov.uk/our-commitment-rape-victims"
         },
         {
           "title": "What you need to know first - Rape and Serious Sexual Assault | The Crown Prosecution Service",
@@ -1161,7 +1173,7 @@
           ]
         },
         {
-          "text": "Act fast: for most claims, you must contact Acas within 3 months minus 1 day. This changes to 6 months minus 1 day where your time limit starts on or after 1 October 2026.",
+          "text": "Act fast: for most claims, you must contact Acas within 6 months minus 1 day. If the problem happened before 1 October 2026, the limit is 3 months minus 1 day.",
           "nations": [
             "england",
             "wales",
@@ -1176,6 +1188,9 @@
         }
       ],
       "whatYouCanDo": "Raise it with your employer, in writing if you can, and keep notes and evidence. Get advice from Acas (England, Scotland, Wales) or the Labour Relations Agency (Northern Ireland: 03300 555 300).",
+      "contacts": [
+        {"name": "Labour Relations Agency (Northern Ireland)", "phone": "03300 555 300"}
+      ],
       "nationDifferences": "In Northern Ireland, claims go to an Industrial Tribunal, and sacking a woman because she is pregnant is sex discrimination.",
       "sources": [
         {
@@ -1328,6 +1343,11 @@
         }
       ],
       "whatYouCanDo": "If you are in danger, call 999. The Forced Marriage Unit: 020 7008 0151 (Monday to Friday, 9am to 5pm), 020 7008 5000 out of hours, or fmu@fcdo.gov.uk. NSPCC FGM helpline: 0800 028 3550.",
+      "contacts": [
+        {"name": "Forced Marriage Unit", "phone": "020 7008 0151", "note": "Monday to Friday, 9am to 5pm"},
+        {"name": "Forced Marriage Unit, out of hours", "phone": "020 7008 5000"},
+        {"name": "NSPCC FGM helpline", "phone": "0800 028 3550"}
+      ],
       "nationDifferences": "In Scotland, people under 16 cannot consent to marriage, and courts can also make forced marriage protection orders. In Northern Ireland, you apply for an FGM protection order to the High Court or a county court.",
       "sources": [
         {
@@ -1448,7 +1468,7 @@
       "name": "National Domestic Abuse Helpline",
       "kind": "helpline",
       "coverage": "england",
-      "audience": null,
+      "audience": "Women",
       "summary": "Free, 24 hours a day, every day. Advisers can help you find a refuge vacancy for you and your children, or other specialist services near you. Confidential, in many languages, with BSL video relay on weekdays from 10am to 6pm.",
       "phone": "0808 2000 247",
       "textNumber": null,

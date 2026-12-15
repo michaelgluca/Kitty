@@ -101,6 +101,21 @@ extension ContactsModel.Problem {
             Strings.localized("contacts.problem.saveFailed")
         case .pickerUnavailable:
             Strings.localized("contacts.problem.pickerUnavailable")
+        case .listFull:
+            String(format: Strings.localized("contacts.problem.listFull"), String(ContactsModel.maximumContacts))
+        }
+    }
+}
+
+extension ContactsModel.UnreadableReason {
+
+    /// What the contacts screen says under "could not be read". Each reason gets
+    /// its own words, because each has a different way forward.
+    var explanation: String {
+        switch self {
+        case .damaged: Strings.localized("contacts.unreadable.body")
+        case .newerVersion: Strings.localized("contacts.unreadable.body.newerVersion")
+        case .temporary: Strings.localized("contacts.unreadable.body.temporary")
         }
     }
 }

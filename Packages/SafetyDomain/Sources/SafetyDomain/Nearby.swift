@@ -90,8 +90,9 @@ public extension Array where Element == NearbyPlace {
 /// Police Station" pub, a "Police Station Museum", a telephone box — also read as a
 /// station by name. The accept rules cover all four nations: English and Scottish
 /// wording, Welsh ("Gorsaf Heddlu", or "Gorsaf yr Heddlu"), and the Police Service of
-/// Northern Ireland. A real station that fails them is hidden, and a farther one is
-/// then shown as nearest, so a missing nation's wording is a defect, not a nicety.
+/// Northern Ireland, plus names that end in "police" or name a public counter. A
+/// real station that fails them is hidden, and a farther one is then shown as
+/// nearest, so a missing nation's wording is a defect, not a nicety.
 public func readsAsPoliceStation(name: String?) -> Bool {
     guard let name, !name.isEmpty else { return false }
     let lower = name.lowercased()
@@ -110,6 +111,11 @@ public func readsAsPoliceStation(name: String?) -> Bool {
     // Welsh: "gorsaf" alone is any station (a railway station), and "heddlu" alone is
     // the force (a headquarters or a force name), so both must be present.
     if words.contains("gorsaf") && words.contains("heddlu") { return true }
+    // Map data often drops the word "station": "Charing Cross Police". A name that
+    // ends in "police" is a police premises, where "Police Federation" or "Police
+    // Sports Club" is not.
+    if words.last == "police" { return true }
+    if PoliceStationName.counterPhrases.contains(where: { spaced.contains(" \($0) ") }) { return true }
     return false
 }
 
@@ -119,4 +125,8 @@ private enum PoliceStationName {
     static let rejectedWords: Set<String> = ["museum", "amgueddfa", "former", "closed", "telephone"]
     /// Whole-word phrases that mean the same.
     static let rejectedPhrases = ["old police station", "police box", "phone box"]
+    /// Whole-word phrases for a public counter that is not called a station.
+    static let counterPhrases = [
+        "police enquiry", "police enquiries", "police front counter", "police front office", "police counter",
+    ]
 }

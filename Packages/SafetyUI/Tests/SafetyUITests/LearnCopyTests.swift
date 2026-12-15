@@ -53,7 +53,7 @@ struct LearnCopyTests {
 
     // VoiceOver: a Label whose icon is a plain number is not read as "step one" on
     // its own, so each step needs an explicit accessibility label built from a
-    // positional format — "Step %1$d: %2$@" — so the step number is always read
+    // positional format, "Step %1$lld: %2$@", so the step number is always read
     // before the step's own text, regardless of argument order in a future edit.
     @Test("The step accessibility format names the step number, then the step text")
     func stepAccessibilityFormat() {

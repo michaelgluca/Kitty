@@ -30,12 +30,15 @@ struct KittyApp: App {
     /// malformed; every screen that needs it is handed this same value, and the
     /// Alert tab says so in place of the 999 button when it is `nil`.
     private let pack: ContentPack?
+    /// The person's say over whether UK services are shown. Built once, here.
+    private let region: SystemRegionChoice
     /// Finishes tips that complete after their purchase sheet has gone. Held for the
     /// life of the app.
     private let tipTransactions: Task<Void, Never>
 
     init() {
         services = Services.live()
+        region = SystemRegionChoice.live()
         pack = Self.loadContent()
         tipTransactions = TipTransactions.finishAsTheyArrive(productIDs: TipProducts.ids)
     }
@@ -55,8 +58,10 @@ struct KittyApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView(services: services, pack: pack)
-                .environment(\.regionStance, RegionDetection.current())
+            // The region goes in as something the person can overrule, not as a
+            // fixed value: `RootView` publishes the stance to every screen and
+            // updates it the moment they say where they are.
+            RootView(services: services, pack: pack, region: region)
         }
     }
 }

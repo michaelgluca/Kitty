@@ -12,6 +12,7 @@ private let strings = AlertStrings(
     sentAt: "Sent %@",
     locationLink: "Where I am: %@",
     coordinates: "Coordinates: %@",
+    locationAccuracy: "Accurate to about %@ m.",
     locationUnavailable: "My location is not available.",
     battery: "Phone battery: %@",
     disclaimer: "Sent by hand from Kitty G. This app does not contact emergency services.",
@@ -45,6 +46,8 @@ struct AlertMessageTests {
         // Plain coordinates matter: not every recipient is on an iPhone, and a UK
         // call handler can read numbers out loud.
         #expect(body.contains("51.50853, -0.12574"))
+        // Five decimal places read as exact, so the message says how good the fix is.
+        #expect(body.contains("Accurate to about 15 m."))
         #expect(body.contains("42%"))
         #expect(body.contains("does not contact emergency services"))
     }
@@ -179,6 +182,79 @@ struct AlertMessageTests {
         #expect(body.contains("maps.apple.com"))
     }
 
+    @Test("A fix timestamped well into the future is not believed")
+    func futureFixIsNotFresh() {
+        let ahead = LocationFix(
+            coordinate: london().coordinate,
+            horizontalAccuracy: 12,
+            timestamp: fixedDate.addingTimeInterval(600)
+        )
+        #expect(!ahead.isFresh(at: fixedDate))
+        #expect(AlertContext(sentAt: fixedDate, location: ahead, batteryFraction: nil).usableLocation == nil)
+    }
+
+    @Test("States accuracy rounded up, never finer than the reading", arguments: [
+        (0.0, 5), (3.2, 5), (12.0, 15), (40.0, 40), (41.0, 45), (99.0, 100),
+        (100.0, 100), (101.0, 150), (640.0, 650), (1_000.0, 1_000),
+    ])
+    func statedAccuracy(accuracy: Double, metres: Int) {
+        #expect(london(accuracy: accuracy).statedAccuracyMetres == metres)
+    }
+
+    @Test("An invalid accuracy states nothing")
+    func invalidAccuracyStatesNothing() {
+        #expect(london(accuracy: -1).statedAccuracyMetres == nil)
+        #expect(london(accuracy: .nan).statedAccuracyMetres == nil)
+        #expect(london(accuracy: .infinity).statedAccuracyMetres == nil)
+    }
+
+    @Test("A coarse but usable fix says how coarse it is")
+    func coarseFixSaysSo() {
+        let body = AlertMessageRenderer.render(
+            AlertContext(sentAt: fixedDate, location: london(accuracy: 870), batteryFraction: nil),
+            strings: strings,
+            locale: Locale(identifier: "en_GB"),
+            timeZone: .gmt
+        )
+        #expect(body.contains("Accurate to about 900 m."))
+    }
+
+    @Test("No accuracy line when there is no location")
+    func noAccuracyWithoutLocation() {
+        let body = AlertMessageRenderer.render(
+            AlertContext(sentAt: fixedDate, location: nil, batteryFraction: nil),
+            strings: strings,
+            locale: Locale(identifier: "en_GB"),
+            timeZone: .gmt
+        )
+        #expect(!body.contains("Accurate to"))
+    }
+
+    @Test("A battery reading out of range is clamped, and one that is not a number is left out", arguments: [
+        (-1.0, "0%"), (1.7, "100%"), (0.005, "1%"),
+    ])
+    func batteryOutOfRange(fraction: Double, shown: String) {
+        let body = AlertMessageRenderer.render(
+            AlertContext(sentAt: fixedDate, location: nil, batteryFraction: fraction),
+            strings: strings,
+            locale: Locale(identifier: "en_GB"),
+            timeZone: .gmt
+        )
+        #expect(body.contains("Phone battery: \(shown)"))
+    }
+
+    @Test("A battery reading that is not a number never traps", arguments: [Double.nan, .infinity, -.infinity])
+    func batteryNotANumber(fraction: Double) {
+        let body = AlertMessageRenderer.render(
+            AlertContext(sentAt: fixedDate, location: nil, batteryFraction: fraction),
+            strings: strings,
+            locale: Locale(identifier: "en_GB"),
+            timeZone: .gmt
+        )
+        #expect(!body.contains("Phone battery"))
+        #expect(body.contains("I need help."))
+    }
+
     @Test("usableLocation agrees with what the message says")
     func usableLocationMatchesMessage() {
         let fresh = AlertContext(sentAt: fixedDate, location: fix(ageInSeconds: 10), batteryFraction: nil)
@@ -219,6 +295,76 @@ struct PhoneNumberTests {
         #expect(PhoneNumber("12") == nil)
     }
 
+    @Test("A plus before the first digit counts, wherever it is written", arguments: [
+        "(+44) 7700 900001", "( +44 ) 7700 900001", " +44 7700 900001",
+    ])
+    func plusInsideBrackets(written: String) {
+        // Read as a national number starting 44, this would reach nobody.
+        #expect(PhoneNumber(written)?.dialable == "+447700900001")
+    }
+
+    @Test("A plus after the first digit is formatting, not a prefix")
+    func plusAfterDigits() {
+        #expect(PhoneNumber("07700+900001")?.dialable == "07700900001")
+    }
+
+    @Test("Drops the trunk 0 written after the UK country code", arguments: [
+        ("+44 07700 900001", "+447700900001"),
+        ("(+44) 07700 900001", "+447700900001"),
+        ("0044 07700 900001", "00447700900001"),
+    ])
+    func trunkZeroAfterCountryCode(written: String, dialable: String) {
+        #expect(PhoneNumber(written)?.dialable == dialable)
+    }
+
+    @Test("A national number that merely starts 440 is left alone")
+    func nationalNumberStarting440() {
+        #expect(PhoneNumber("4401 234567")?.dialable == "4401234567")
+    }
+
+    @Test("Digits from other scripts are converted to ASCII", arguments: [
+        "\u{0660}\u{0667}\u{0667}\u{0660}\u{0660} \u{0669}\u{0660}\u{0660}\u{0660}\u{0660}\u{0661}",
+        "\u{FF10}\u{FF17}\u{FF17}\u{FF10}\u{FF10} \u{FF19}\u{FF10}\u{FF10}\u{FF10}\u{FF10}\u{FF11}",
+    ])
+    func nonASCIIDigits(written: String) throws {
+        let number = try #require(PhoneNumber(written))
+        #expect(number.dialable == "07700900001")
+        #expect(number.callURL?.absoluteString == "tel:07700900001")
+    }
+
+    @Test("Characters with a numeric value that are not digits are dropped")
+    func numericNonDigits() {
+        // A vulgar fraction and a CJK numeral both carry a number, but neither is a
+        // digit anyone dials.
+        #expect(PhoneNumber("07700 900001\u{00BD}\u{4E94}")?.dialable == "07700900001")
+        #expect(PhoneNumber("\u{00BD}\u{4E94}\u{00B2}") == nil)
+    }
+
+    @Test("Decoding repairs a number stored by a build that normalised it wrongly")
+    func decodingRederives() throws {
+        let stored = Data(#"{"raw":"(+44) 07700 900001","dialable":"4407700900001"}"#.utf8)
+        let number = try JSONDecoder().decode(PhoneNumber.self, from: stored)
+        #expect(number.raw == "(+44) 07700 900001")
+        #expect(number.dialable == "+447700900001")
+    }
+
+    @Test("Encoding keeps the stored shape, and round-trips")
+    func codingRoundTrip() throws {
+        let number = try #require(PhoneNumber("+44 7700 900001"))
+        let data = try JSONEncoder().encode(number)
+        let object = try #require(try JSONSerialization.jsonObject(with: data) as? [String: String])
+        #expect(object == ["raw": "+44 7700 900001", "dialable": "+447700900001"])
+        #expect(try JSONDecoder().decode(PhoneNumber.self, from: data) == number)
+    }
+
+    @Test("A stored number with nothing diallable in it fails to decode")
+    func decodingRejectsGarbage() {
+        let stored = Data(#"{"raw":"none","dialable":""}"#.utf8)
+        #expect(throws: DecodingError.self) {
+            try JSONDecoder().decode(PhoneNumber.self, from: stored)
+        }
+    }
+
     @Test("Recognises Ofcom's reserved drama range, in national and international form")
     func dramaRange() {
         // These cannot reach a real subscriber, which is what makes Test Mode safe.
@@ -231,14 +377,6 @@ struct PhoneNumberTests {
 
 @Suite("Coordinate")
 struct CoordinateTests {
-
-    @Test("Coarsening rounds to roughly a kilometre")
-    func coarsening() {
-        let precise = Coordinate(latitude: 51.508530, longitude: -0.125740)
-        let coarse = precise.coarsened()
-        #expect(coarse.latitude == 51.51)
-        #expect(coarse.longitude == -0.13)
-    }
 
     @Test("Rejects out-of-range and null-island coordinates")
     func plausibility() {

@@ -18,29 +18,25 @@ public struct RootView: View {
     private let services: Services
     private let pack: ContentPack?
 
-    @State private var contacts: ContactsModel
-    @State private var alert: AlertModel
-    @State private var nearby: NearbyModel
-    @State private var nationPreference: NationPreference
+    @StateObject private var models: RootModels
     @State private var testMode = TestModeSession()
 
     @Environment(\.scenePhase) private var scenePhase
 
-    public init(services: Services = .unavailable, pack: ContentPack?) {
+    /// `region` is where the person's own answer to "are you in the UK?" is kept.
+    /// The default remembers nothing and infers nothing, for previews and tests.
+    public init(
+        services: Services = .unavailable,
+        pack: ContentPack?,
+        region: any RegionChoosing = InMemoryRegionChoice()
+    ) {
         self.services = services
         self.pack = pack
-        // Loaded here, before the first frame, so an alert raised immediately after
-        // launch sees the saved list rather than an empty one.
-        let contacts = ContactsModel(store: services.contacts, picker: services.picker)
-        contacts.load()
-        _contacts = State(initialValue: contacts)
-        _alert = State(initialValue: AlertModel(services: services, strings: Strings.alert))
-        _nearby = State(initialValue: NearbyModel(services: services))
-        // Read before the first frame too, so Get help never flashes all of the UK and
-        // then narrows to the saved nation under the person's eyes.
-        let nationPreference = NationPreference(store: services.nations)
-        nationPreference.load()
-        _nationPreference = State(initialValue: nationPreference)
+        // An autoclosure: SwiftUI runs it once, for the first body, and never again.
+        // This initialiser runs every time the parent redraws, and building the
+        // models here directly would read the Keychain each time only to throw the
+        // result away.
+        _models = StateObject(wrappedValue: RootModels(services: services, region: region))
     }
 
     public var body: some View {
@@ -62,12 +58,82 @@ public struct RootView: View {
             }
         }
         .environment(\.services, services)
-        .environment(contacts)
-        .environment(alert)
-        .environment(nearby)
-        .environment(nationPreference)
+        // Read from the model, so saying "I am in the UK" shows the 999 button and
+        // the UK services at once, with no relaunch.
+        .environment(\.regionStance, models.region.stance)
+        .environment(models.region)
+        .environment(models.contacts)
+        .environment(models.alert)
+        .environment(models.nearby)
+        .environment(models.nationPreference)
         .environment(testMode)
-        .onChange(of: scenePhase) { _, phase in testMode.scenePhaseChanged(to: phase) }
+        .overlay {
+            // The app switcher shows a picture of the app as it was left. Without
+            // this it would show trusted contacts' names and numbers to anyone who
+            // picks up the phone. Shown whenever the scene is not active, which
+            // also covers Control Centre and an incoming call. It is an overlay
+            // only: nothing beneath it is rebuilt or dismissed, and the system's
+            // own sheets (Messages, the contact picker) are presented above it.
+            if scenePhase != .active { PrivacyCover() }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            testMode.scenePhaseChanged(to: phase)
+            if phase == .active {
+                // The device region may have been changed in Settings, and a list
+                // the device refused while locked may be readable now.
+                models.region.refresh()
+                models.contacts.reloadIfTemporarilyUnreadable()
+            }
+        }
+    }
+}
+
+/// The models the tabs share, built once for the life of the root view.
+///
+/// An `ObservableObject` only so `@StateObject` can own it: nothing here is
+/// published, because each model is `@Observable` and tracked on its own.
+@MainActor
+final class RootModels: ObservableObject {
+
+    let contacts: ContactsModel
+    let alert: AlertModel
+    let nearby: NearbyModel
+    let nationPreference: NationPreference
+    let region: RegionPreference
+
+    init(services: Services, region: any RegionChoosing) {
+        // Loaded here, before the first frame, so an alert raised immediately after
+        // launch sees the saved list rather than an empty one.
+        let contacts = ContactsModel(store: services.contacts, picker: services.picker)
+        contacts.load()
+        self.contacts = contacts
+        alert = AlertModel(services: services, strings: Strings.alert)
+        nearby = NearbyModel(services: services)
+        // Read before the first frame too, so Get help never flashes all of the UK and
+        // then narrows to the saved nation under the person's eyes.
+        let nationPreference = NationPreference(store: services.nations)
+        nationPreference.load()
+        self.nationPreference = nationPreference
+        self.region = RegionPreference(store: region)
+    }
+}
+
+/// What the app switcher and any other inactive moment show in place of the app.
+/// Opaque and plain: the app's name, and nothing a person entered.
+private struct PrivacyCover: View {
+    var body: some View {
+        ZStack {
+            Rectangle().fill(.background).ignoresSafeArea()
+            VStack(spacing: Design.Space.base) {
+                Image(systemName: "lock.fill")
+                    .font(.largeTitle)
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+                Text("privacyCover.title", bundle: .module)
+                    .font(.title2.weight(.semibold))
+            }
+        }
+        .accessibilityIdentifier("privacy.cover")
     }
 }
 

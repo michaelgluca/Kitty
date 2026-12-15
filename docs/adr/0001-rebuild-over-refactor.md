@@ -1,4 +1,4 @@
-# ADR-0001 — Clean rebuild rather than refactor
+# ADR-0001: Clean rebuild rather than refactor
 
 **Status:** Accepted
 
@@ -9,7 +9,7 @@ The 2023 dissertation proof of concept is 783 lines across 14 files. It **builds
 compiles" is not the argument.
 
 The argument is that there is nothing structural to preserve and the behaviour is wrong. The
-`Model/View/Controller` folders are labels only — commit `ad2d251` ("move contentView to controller")
+`Model/View/Controller` folders are labels only: commit `ad2d251` ("move contentView to controller")
 moved a file between folders with a zero-line diff. There are 0 ViewModels, 0 protocols, 0 injection
 points, 0 tests, and no abstraction over `UIApplication`, `MapKit` or `LAContext`. All non-view logic
 is roughly 60 lines across six functions, and every one of them is defective: the Face ID gate never
@@ -31,5 +31,5 @@ forward no code.
   requires an error architecture that does not exist; testable-without-999 requires a substitution
   seam at every call site; the Android port requires platform-neutral content.
 - One real asset transfers for free: the zero-collection posture is already complete, because it is
-  an *absence* of code — no `URLSession`, no analytics, no SPM packages.
+  an *absence* of code: no `URLSession`, no analytics, no SPM packages.
 - The 2023 history is preserved locally on `archive/dissertation-2023`.

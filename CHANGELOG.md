@@ -23,7 +23,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Alert message composition, with 13 tests covering the branches that matter: no location, a
   reduced-accuracy fix, null-island coordinates, a missing battery reading, and locale-independent
   coordinate formatting.
-- A UK content pack as structured data, with tests pinning the facts that must not regress —
+- A UK content pack as structured data, with tests pinning the facts that must not regress:
   Women's Aid has no telephone helpline, the Silent Solution guidance debunks the viral version,
   text-to-999 states its registration requirement, and 18000 is described as a number you call.
 - A guard that keeps `SafetyDomain` free of UI and Apple-only frameworks.
@@ -34,8 +34,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   LGBT+ people. Numbers are shown the way operators publish them.
 - Opening hours that handle evening-only lines and different weekday and weekend
   hours, evaluated in UK time.
-- Apple's built-in safety features — Emergency SOS, emergency contacts, Medical ID,
-  Check In and Safety Check — with the trade-offs a user must know first.
+- Apple's built-in safety features (Emergency SOS, emergency contacts, Medical ID,
+  Check In and Safety Check), with the trade-offs a user must know first.
 
 - UK crime reporting: GOV.UK's reporting page, 101, Crimestoppers, British Transport
   Police and StreetSafe. The app never collects a report itself, and the section is
@@ -115,6 +115,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   once the content pack has gone a year without review.
 - Search no longer returns every "women" service for "men", and finds "cyberflashing" from
   "cyber flashing".
+- Project docs brought up to date: the transmission rule now covers Apple Maps and App Store tips,
+  a rule records that the app stays free with no running costs, ADR-0008, ADR-0010 and ADR-0011 are
+  closed, the README test command and feature list match the app, and device-only checks move to
+  the release checklist.
+- Content: the Acas time limit for most claims is 6 months minus 1 day since 1 October 2026, with
+  the old limit for problems before that date, as Acas states.
 
 ### Notes
 - This is a rebuild. The 2023 MSc dissertation proof of concept is preserved on the

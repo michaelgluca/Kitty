@@ -55,51 +55,6 @@ jobs:
           swift --version
           xcodebuild -showsdks | grep -i 'ios' || true
 
-      - name: Pick a simulator and start booting it
-        # Simulator names differ between runner images, so choose an available
-        # iPhone on the newest iOS runtime instead of hard-coding one. Not simply the
-        # first iPhone listed: a newer image put a wide, folding model first, which
-        # lays the app out like an iPad, with its tabs in a toolbar and no tab bar,
-        # and the tests are written for the ordinary phone layout. A numbered Pro
-        # model is preferred, then a plain numbered model, then whatever is left,
-        # across every iOS runtime: the folding model sits alone on its own runtime.
-        id: sim
-        run: |
-          xcrun simctl list devices available
-          PICK=$(xcrun simctl list devices available -j | python3 -c '
-          import json, re, sys
-          devices = json.load(sys.stdin)["devices"]
-          phones = []
-          for runtime, listed in devices.items():
-              version = re.search(r"iOS-(\d+)-(\d+)", runtime)
-              if not version:
-                  continue
-              for d in listed:
-                  name = d["name"]
-                  if not name.startswith("iPhone"):
-                      continue
-                  pro = re.fullmatch(r"iPhone (\d+) Pro", name)
-                  plain = re.fullmatch(r"iPhone (\d+)", name)
-                  kind, model = (2, int(pro.group(1))) if pro else (1, int(plain.group(1))) if plain else (0, 0)
-                  # The kind of phone first, so an unusual model never wins because
-                  # it alone sits on a newer runtime. Then the newest iOS, then the
-                  # newest model.
-                  phones.append(((kind, int(version.group(1)), int(version.group(2)), model), d))
-          if not phones:
-              sys.exit(1)
-          best = max(phones, key=lambda p: p[0])[1]
-          print(best["udid"] + " " + best["name"])
-          ') || { echo "No iPhone simulator available on this runner"; exit 1; }
-          UDID=${PICK%% *}
-          echo "Using simulator $PICK"
-          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
-          # Start booting now, so the simulator comes up while the packages are
-          # tested and the app is built. Left to xcodebuild, eight minutes passed
-          # between the end of the build and the first UI test, most of it bringing
-          # the simulator up. `boot` returns once the boot has started; the UI test
-          # step waits for it to finish, and boots it itself if this did not.
-          xcrun simctl boot "$UDID" || echo "Boot did not start early; xcodebuild will boot it."
-
       # The local packages all support macOS, so their tests run on the host and
       # need no simulator.
       - name: Test SafetyDomain
@@ -142,6 +97,51 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
+      - name: Pick a simulator
+        # Left until just before the UI tests, and not booted early. Booting the
+        # simulator at the start of the job, to have it ready sooner, was tried: the
+        # boot took the machine's processors for minutes, `swift test` waited five to
+        # fifteen minutes before it began to build, and tests that measure a timeout
+        # against the clock failed. One thing at a time is faster here.
+        #
+        # Simulator names differ between runner images, so choose an available
+        # iPhone on the newest iOS runtime instead of hard-coding one. Not simply the
+        # first iPhone listed: a newer image put a wide, folding model first, which
+        # lays the app out like an iPad, with its tabs in a toolbar and no tab bar,
+        # and the tests are written for the ordinary phone layout. A numbered Pro
+        # model is preferred, then a plain numbered model, then whatever is left,
+        # across every iOS runtime: the folding model sits alone on its own runtime.
+        id: sim
+        run: |
+          xcrun simctl list devices available
+          PICK=$(xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          devices = json.load(sys.stdin)["devices"]
+          phones = []
+          for runtime, listed in devices.items():
+              version = re.search(r"iOS-(\d+)-(\d+)", runtime)
+              if not version:
+                  continue
+              for d in listed:
+                  name = d["name"]
+                  if not name.startswith("iPhone"):
+                      continue
+                  pro = re.fullmatch(r"iPhone (\d+) Pro", name)
+                  plain = re.fullmatch(r"iPhone (\d+)", name)
+                  kind, model = (2, int(pro.group(1))) if pro else (1, int(plain.group(1))) if plain else (0, 0)
+                  # The kind of phone first, so an unusual model never wins because
+                  # it alone sits on a newer runtime. Then the newest iOS, then the
+                  # newest model.
+                  phones.append(((kind, int(version.group(1)), int(version.group(2)), model), d))
+          if not phones:
+              sys.exit(1)
+          best = max(phones, key=lambda p: p[0])[1]
+          print(best["udid"] + " " + best["name"])
+          ') || { echo "No iPhone simulator available on this runner"; exit 1; }
+          UDID=${PICK%% *}
+          echo "Using simulator $PICK"
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
       - name: Run UI tests
         # Ad-hoc "sign to run locally", not CODE_SIGNING_ALLOWED=NO: an unsigned build
         # carries no simulator entitlements, so the Keychain refuses it and every
@@ -153,7 +153,6 @@ jobs:
         # still finishing. A test that fails twice running is a real failure, and
         # the log names every test that needed its second try.
         run: |
-          xcrun simctl bootstatus "${{ steps.sim.outputs.udid }}" -b
           xcodebuild test \
             -project Kitty.xcodeproj \
             -scheme Kitty \

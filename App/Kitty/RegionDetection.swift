@@ -7,7 +7,10 @@ import SafetyServices
 ///
 /// Deliberately not CoreLocation: knowing which helplines to list is not worth a
 /// location prompt, and a user who declines one must not lose the content.
-enum RegionDetection {
+///
+/// Nonisolated: it reads only the locale and UserDefaults, both safe from any
+/// thread, and `SystemRegionChoice` calls it from outside the main actor.
+nonisolated enum RegionDetection {
 
     static let overrideKey = "region.override"
 
@@ -53,7 +56,7 @@ enum RegionDetection {
 
 /// The person's say over the region, remembered across launches. What Settings and
 /// the "I am in the UK" button on the non-UK notice write to.
-struct SystemRegionChoice: RegionChoosing {
+nonisolated struct SystemRegionChoice: RegionChoosing {
 
     let key: String
 
@@ -61,7 +64,7 @@ struct SystemRegionChoice: RegionChoosing {
     func storedChoice() -> RegionStance? { RegionDetection.storedOverride(key: key) }
     func setChoice(_ stance: RegionStance?) { RegionDetection.setOverride(stance, key: key) }
 
-    static func live() -> SystemRegionChoice {
+    @MainActor static func live() -> SystemRegionChoice {
         #if DEBUG
         // UI tests keep their own choice, cleared at every launch, so a test that
         // says "I am in the UK" never changes a later test's region or a developer's

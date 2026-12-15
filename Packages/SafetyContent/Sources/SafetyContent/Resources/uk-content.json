@@ -734,7 +734,7 @@
           ]
         },
         {
-          "text": "Domestic abuse protection orders are being piloted. You can only apply for one if the abuser lives in Greater Manchester, Croydon, Bromley, Sutton, Hartlepool, Middlesbrough, Redcar and Cleveland, Stockton-on-Tees or North Wales. Applying is free. The pilot is due to end on 24 November 2026.",
+          "text": "You can apply for a domestic abuse protection order wherever you live in England or Wales. The police, or someone supporting you such as a relative or a support worker, can also apply. There is no court fee for a victim, and breaking the order is a crime.",
           "nations": [
             "england",
             "wales"
@@ -767,6 +767,10 @@
         {
           "title": "Apply for a domestic abuse protection order in a family court - GOV.UK",
           "url": "https://www.gov.uk/guidance/apply-for-a-domestic-abuse-protection-order-in-a-family-court"
+        },
+        {
+          "title": "Domestic abuse protection notices and orders: guidance for victims of domestic abuse - GOV.UK",
+          "url": "https://www.gov.uk/guidance/domestic-abuse-protection-notices-and-orders-guidance-for-victims-of-domestic-abuse"
         },
         {
           "title": "The Domestic Abuse Act 2021 (Commencement No. 6, 8 and 9 and Saving Provisions) (Amendment) Regulations 2026",
@@ -815,7 +819,7 @@
           ]
         },
         {
-          "text": "If you have no recourse to public funds, you are not usually eligible for this help. Get advice from a domestic abuse service first, and ask about the Destitute Domestic Violence Concession.",
+          "text": "If you have no recourse to public funds, you are not usually eligible for this help. Get advice from a domestic abuse service first, and ask about the Migrant Victims of Domestic Abuse Concession, which used to be called the Destitute Domestic Violence Concession.",
           "nations": [
             "england"
           ]
@@ -845,6 +849,10 @@
         {
           "title": "Homelessness code of guidance for local authorities - Chapter 21: Domestic abuse - Guidance - GOV.UK",
           "url": "https://www.gov.uk/guidance/homelessness-code-of-guidance-for-local-authorities/chapter-21-domestic-abuse"
+        },
+        {
+          "title": "Migrant Victims of Domestic Abuse Concession (accessible) - GOV.UK",
+          "url": "https://www.gov.uk/government/publications/victims-of-domestic-violence/migrant-victims-of-domestic-abuse-concession-accessible"
         },
         {
           "title": "Housing (Wales) Act 2014",
@@ -1448,7 +1456,7 @@
       "name": "National Domestic Abuse Helpline",
       "kind": "helpline",
       "coverage": "england",
-      "audience": null,
+      "audience": "Women",
       "summary": "Free, 24 hours a day, every day. Advisers can help you find a refuge vacancy for you and your children, or other specialist services near you. Confidential, in many languages, with BSL video relay on weekdays from 10am to 6pm.",
       "phone": "0808 2000 247",
       "textNumber": null,

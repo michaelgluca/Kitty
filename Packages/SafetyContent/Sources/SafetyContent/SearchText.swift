@@ -36,12 +36,39 @@ public enum SearchText {
         !words(in: query).isEmpty
     }
 
-    /// Whether every word appears, as part of any word, in one of the fields. No words
-    /// matches everything. Fields are joined with a line break, so one word can never
+    /// A piece of text as the words in it: normalised, then split wherever a character
+    /// is neither a letter nor a digit, so "self-harm" is "self" and "harm".
+    static func tokens(in text: String) -> [String] {
+        normalise(text)
+            .split(whereSeparator: { !$0.isLetter && !$0.isNumber })
+            .map(String.init)
+    }
+
+    /// Whether every word typed begins a word in one of the fields. No words matches
+    /// everything.
+    ///
+    /// The start of a word, not any part of one: "men" must find the Men's Advice Line
+    /// and not every service with "women" in its name, which is what matching anywhere
+    /// in a word did. Typing part of a word still works, so "stalk" finds "stalking".
+    ///
+    /// A word written both joined and apart is found either way. "cyber flashing" finds
+    /// "cyberflashing" because the words typed are also tried run together, and
+    /// "cyberflashing" finds "cyber flashing" because each pair of neighbouring words in
+    /// a field is also tried run together. Fields are kept apart, so one word can never
     /// match across two fields.
     public static func contains(_ words: [String], in fields: [String]) -> Bool {
         guard !words.isEmpty else { return true }
-        let haystack = fields.map(normalise).joined(separator: "\n")
-        return words.allSatisfy { haystack.contains($0) }
+        var starts: [String] = []
+        for field in fields {
+            let tokens = tokens(in: field)
+            starts.append(contentsOf: tokens)
+            starts.append(contentsOf: zip(tokens, tokens.dropFirst()).map { $0 + $1 })
+        }
+        // A typed word with punctuation inside it ("non-molestation") is its parts.
+        let typed = words.flatMap(tokens(in:))
+        guard !typed.isEmpty else { return true }
+        func begins(_ word: String) -> Bool { starts.contains { $0.hasPrefix(word) } }
+        if typed.allSatisfy(begins) { return true }
+        return typed.count > 1 && begins(typed.joined())
     }
 }

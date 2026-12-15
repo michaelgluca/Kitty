@@ -21,7 +21,7 @@ final class LearnNearbyTests: XCTestCase {
     @MainActor
     func testRightsTopicSaysWhereEachPointApplies() {
         let app = launch()
-        app.tabBars.buttons["Learn"].tap()
+        app.tab("Learn").tap()
         let topic = app.buttons["learn.rights.what-counts-as-domestic-abuse"]
         app.reveal(topic)
         topic.tap()
@@ -36,7 +36,7 @@ final class LearnNearbyTests: XCTestCase {
     @MainActor
     func testIPhoneFeatureShowsItsSetupSteps() {
         let app = launch()
-        app.tabBars.buttons["Learn"].tap()
+        app.tab("Learn").tap()
         let feature = app.buttons["learn.feature.check-in"]
         app.reveal(feature)
         feature.tap()
@@ -62,7 +62,7 @@ final class LearnNearbyTests: XCTestCase {
     func testLearnAndRefugesShowUnavailableNeverAnEmptyListWithoutContent() {
         let app = launch(["-kitty.withoutContent", "-kitty.stubNearby"])
 
-        app.tabBars.buttons["Learn"].tap()
+        app.tab("Learn").tap()
         XCTAssertTrue(app.staticTexts["Information could not be loaded"].waitForExistence(timeout: 3),
                       "Learn must say content could not be loaded, never show an empty list")
         XCTAssertFalse(app.buttons["learn.rights.what-counts-as-domestic-abuse"].exists)
@@ -77,7 +77,7 @@ final class LearnNearbyTests: XCTestCase {
     @MainActor
     func testNearbyAsksForLocationBeforeShowingAnything() {
         let app = launch(resetLocation: true)
-        app.tabBars.buttons["Nearby"].tap()
+        app.tab("Nearby").tap()
         XCTAssertTrue(app.buttons["nearby.allow"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.descendants(matching: .any)["nearby.map"].exists, "No map before there is a real location")
     }
@@ -85,7 +85,7 @@ final class LearnNearbyTests: XCTestCase {
     @MainActor
     func testNearbyShowsTheNearestStationWithDirections() {
         let app = launch(["-kitty.stubNearby"])
-        app.tabBars.buttons["Nearby"].tap()
+        app.tab("Nearby").tap()
         XCTAssertTrue(app.descendants(matching: .any)["nearby.station.test-station"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Test Police Station"].exists)
         XCTAssertTrue(app.element(containing: "on foot").exists)
@@ -102,7 +102,7 @@ final class LearnNearbyTests: XCTestCase {
     @MainActor
     func testFailedSearchStillSaysFrontCountersAreLimitedAndToCall999() {
         let app = launch(["-kitty.stubNearby", "-kitty.stubNearbySearchFails"])
-        app.tabBars.buttons["Nearby"].tap()
+        app.tab("Nearby").tap()
         XCTAssertTrue(app.buttons["nearby.retry"].waitForExistence(timeout: 5), "A failed search offers a retry")
         XCTAssertTrue(app.element(containing: "could not search").exists, "The failure says what happened")
         XCTAssertFalse(app.descendants(matching: .any)["nearby.map"].exists, "No map without a result")
@@ -140,7 +140,7 @@ final class LearnNearbyTests: XCTestCase {
     @MainActor
     func testRefugesAreNotOfferedOutsideTheUK() {
         let app = launch(["-kitty.stubNearby"], locale: "en_US")
-        app.tabBars.buttons["Nearby"].tap()
+        app.tab("Nearby").tap()
         XCTAssertTrue(app.staticTexts["Written for the UK"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["nearby.refuges"].exists)
     }
@@ -188,7 +188,7 @@ final class LearnNearbyTests: XCTestCase {
     @MainActor
     func testNoPhoneLineNoticeShowsOnHelpButNeverOnRefuges() {
         let app = launch(["-kitty.stubNearby"])
-        app.tabBars.buttons["Get help"].tap()
+        app.tab("Get help").tap()
         let noPhoneOnHelp = app.element(containing: "This service has no phone line.")
         app.reveal(noPhoneOnHelp)
         XCTAssertTrue(noPhoneOnHelp.exists, "Women's Aid must still show it has no phone line on Get help")

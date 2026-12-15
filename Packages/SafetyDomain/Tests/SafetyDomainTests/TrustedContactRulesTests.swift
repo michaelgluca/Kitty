@@ -50,6 +50,30 @@ struct TrustedContactRulesTests {
         #expect(contact.phoneNumber.dialable == dialable)
     }
 
+    @Test("Stores a diallable number when the trunk 0 is written without brackets", arguments: [
+        ("+44 07700 900001", "+447700900001"),
+        ("0044 07700 900001", "00447700900001"),
+        ("(+44) 7700 900001", "+447700900001"),
+        ("(+44) (0)7700 900001", "+447700900001"),
+    ])
+    func storesADiallableNumber(written: String, dialable: String) throws {
+        // The alert texts this number. With the 0 kept, or the plus lost, it reaches nobody.
+        #expect(try make(written).get().phoneNumber.dialable == dialable)
+    }
+
+    @Test("A bracketed country code is the same person as the national form")
+    func bracketedCountryCodeIsADuplicate() throws {
+        let alice = try make("07700 900001").get()
+        #expect(make("(+44) 7700 900001", name: "Al", existing: [alice]) == .failure(.duplicate(existingName: "Alice")))
+    }
+
+    @Test("A short code is still refused when its country code is in brackets", arguments: [
+        "(+44) 999", "(+44) 18000", "(+44) 0999",
+    ])
+    func refusesBracketedShortCodes(number: String) {
+        #expect(make(number) == .failure(.serviceNumber))
+    }
+
     @Test("Keeps a (0) that is part of a national number")
     func keepsANationalLeadingZero() throws {
         // Only after a country code is "(0)" a trunk prefix to drop. Written at the

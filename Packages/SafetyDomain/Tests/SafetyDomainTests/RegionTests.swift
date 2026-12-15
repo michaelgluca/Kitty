@@ -53,6 +53,21 @@ struct RegionTests {
         ).isUnitedKingdom)
     }
 
+    @Test("The Crown Dependencies get UK services: 999 works there", arguments: [
+        "JE", "GG", "IM", "JEY", "GGY", "IMN", "je",
+    ])
+    func crownDependencies(code: String) {
+        #expect(RegionResolver.resolve(RegionSignals(deviceRegion: code)).isUnitedKingdom)
+        #expect(RegionResolver.resolve(RegionSignals(deviceRegion: "US", storefrontCode: code)).isUnitedKingdom)
+    }
+
+    @Test("An override still wins over a Crown Dependency signal")
+    func overrideBeatsCrownDependency() {
+        #expect(!RegionResolver.resolve(
+            RegionSignals(deviceRegion: "JE", userOverride: .elsewhere(countryCode: "FR"))
+        ).isUnitedKingdom)
+    }
+
     @Test("Case and the non-ISO \"UK\" spelling are accepted")
     func normalisation() {
         #expect(RegionResolver.normalise("gb") == "GB")

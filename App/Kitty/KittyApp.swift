@@ -84,6 +84,7 @@ extension Services {
         UITestSupport.prepare(services.contacts)
         UITestSupport.prepare(nations: services.nations)
         if UITestSupport.stubsNearby { UITestSupport.stubNearby(&services) }
+        if UITestSupport.stubsTips { UITestSupport.stubTips(&services) }
         #endif
         return services
     }

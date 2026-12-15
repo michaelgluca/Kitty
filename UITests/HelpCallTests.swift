@@ -30,11 +30,13 @@ final class HelpCallTests: XCTestCase {
 
     @MainActor
     private func assertConfirms(
-        number: String, service: String, in app: XCUIApplication,
+        number: String, service: String, in app: XCUIApplication, above: Bool = false,
         file: StaticString = #filePath, line: UInt = #line
     ) {
         let button = app.buttons["Call \(number)"]
-        app.reveal(button, file: file, line: line)
+        // `above` is for a service listed before the one just tapped: its row may
+        // have scrolled off the top, and scrolling further down would never find it.
+        app.reveal(button, towardsTop: above, file: file, line: line)
         button.tap()
 
         // The title names the service that was tapped...
@@ -99,10 +101,10 @@ final class HelpCallTests: XCTestCase {
         let app = launchOnHelp()
         assertConfirms(number: "0808 80 10 800", service: "Live Fear Free", in: app)
         assertConfirms(number: "0800 027 1234", service: "Scotland's Domestic Abuse and Forced Marriage Helpline", in: app)
-        assertConfirms(number: "0808 80 10 800", service: "Live Fear Free", in: app)
+        assertConfirms(number: "0808 80 10 800", service: "Live Fear Free", in: app, above: true)
         assertConfirms(number: "0808 802 1414", service: "Domestic and Sexual Abuse Helpline", in: app)
         assertConfirms(number: "0808 801 0302", service: "Rape Crisis Scotland Helpline", in: app)
         assertConfirms(number: "0800 389 4424", service: "The Rowan Sexual Assault Referral Centre", in: app)
-        assertConfirms(number: "0808 801 0302", service: "Rape Crisis Scotland Helpline", in: app)
+        assertConfirms(number: "0808 801 0302", service: "Rape Crisis Scotland Helpline", in: app, above: true)
     }
 }

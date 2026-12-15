@@ -90,6 +90,31 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Call buttons on the help screen did not place calls: the real dialler had not
   been wired in, so every tap reported that the call could not start.
 - 101 could not be called: phone numbers required at least five digits.
+- Someone in the UK whose phone is set to another region had no 999 button and no way to get one.
+  The non-UK notice now has an "I am in the UK" button, and Settings can change or undo the choice.
+  Jersey, Guernsey and the Isle of Man are treated as the UK.
+- Trusted contact numbers written as "(+44) 7700 900001" or "+44 07700 900001" were saved in a form
+  that would not connect. Both are now stored correctly, non-ASCII digits are converted, and
+  contacts saved earlier are repaired when loaded.
+- The alert message now says how accurate the location is, and the app waits within its 3 second
+  limit for a better reading instead of sending the first one.
+- A contact list the Keychain could not read for a temporary reason was offered the same "start a
+  new list" reset as a damaged one. Temporary failures now retry, and the reset is offered only
+  for damaged data.
+- The app switcher no longer shows trusted contacts: the app is covered whenever it is not active.
+- The Test Mode banner now appears on Refuges, "Open now" updates while a screen stays open, Nearby
+  shows when its results were found, and opening hours carry a bank holiday caveat.
+- Safety-critical text is no longer orange or green on its own; only the icon is coloured.
+- The README, the location permission text and the privacy manifest now say that Nearby sends your
+  location to Apple Maps. Nothing is sent to the developer.
+- The networking, dependency, domain purity and safety rule guards could each be bypassed. They
+  are stricter, a guard for user-facing string literals is added, and SafetyDomain, SafetyContent
+  and SafetyServices are now built and tested on Linux in CI.
+- Content: domestic abuse protection orders are described as available across England and Wales,
+  and the Migrant Victims of Domestic Abuse Concession is named by its current name. A test fails
+  once the content pack has gone a year without review.
+- Search no longer returns every "women" service for "men", and finds "cyberflashing" from
+  "cyber flashing".
 
 ### Notes
 - This is a rebuild. The 2023 MSc dissertation proof of concept is preserved on the

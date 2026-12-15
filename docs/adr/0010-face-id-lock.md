@@ -29,3 +29,7 @@ help".
 The honest protections for the abusive-partner threat remain: the discreet primary mark, no
 notifications in v1.0, a redacted app-switcher snapshot, honest copy that does not imply the app is
 hidden, and routing users to Apple's Safety Check.
+
+The snapshot redaction is a cover placed over the root view whenever the scene is not active, so
+the picture iOS takes as the app goes to the background shows the cover and not trusted contacts.
+It is not a lock: opening the app shows its content again with no authentication.

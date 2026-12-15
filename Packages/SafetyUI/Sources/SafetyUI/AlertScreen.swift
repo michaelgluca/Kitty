@@ -29,7 +29,7 @@ struct AlertScreen: View {
     }
 
     /// True only when the 999 button is missing because the bundled content failed
-    /// to load — never merely because the region is not the UK, which is the
+    /// to load, never merely because the region is not the UK, which is the
     /// disclaimer's job to explain.
     ///
     /// Derived from the plan, not from the number alone: a number that is present
@@ -84,7 +84,7 @@ struct AlertScreen: View {
                 }
                 .safeAreaInset(edge: .bottom) {
                     // Pinned above the tab bar, outside the scroll content, so it is
-                    // always on screen, in thumb reach and one tap from launch —
+                    // always on screen, in thumb reach and one tap from launch,
                     // whatever the text size, the scroll position, or how much the
                     // Test Mode banner and the location row take up.
                     // Opaque, so scrolled content never shows through it.
@@ -138,7 +138,7 @@ struct AlertScreen: View {
                     // once it finishes. This is a genuine value change every time (it is
                     // always reached from `.idle` or a *different* `.finished` outcome),
                     // unlike two identical `.finished` outcomes in a row, which `onChange`
-                    // would not detect — see `raise(scrollProxy:)`.
+                    // would not detect, see `raise(scrollProxy:)`.
                     if case .locating = phase {
                         scrollToStatus(proxy)
                         // The wait for a location can take up to three seconds. A
@@ -157,7 +157,7 @@ struct AlertScreen: View {
     /// *same* outcome as last time (for example, no contacts, twice in a row).
     ///
     /// `AlertModel.phase` does not change value in that case, so a view driven only by
-    /// `.onChange(of: alert.phase)` would never react to the second tap — no navigation
+    /// `.onChange(of: alert.phase)` would never react to the second tap, no navigation
     /// to add a contact, no VoiceOver announcement, nothing visibly different. Reading
     /// `alert.phase` here, right after `raise` returns, reacts every time regardless of
     /// whether the value repeats.
@@ -174,7 +174,7 @@ struct AlertScreen: View {
                 if outcome == .needsContacts || outcome == .contactsUnreadable {
                     showContacts = true
                 }
-                // VoiceOver users hear the outcome without hunting for it, every time —
+                // VoiceOver users hear the outcome without hunting for it, every time,
                 // not only the first time a given outcome occurs.
                 AccessibilityNotification.Announcement(AlertCopy.message(for: outcome)).post()
             }
@@ -183,7 +183,7 @@ struct AlertScreen: View {
     }
 
     /// Brings the status view into the middle of the screen. Animated unless Reduce
-    /// Motion is on, in which case the jump still happens — only the animation is
+    /// Motion is on, in which case the jump still happens, only the animation is
     /// skipped, never the outcome itself.
     private func scrollToStatus(_ proxy: ScrollViewProxy?) {
         guard let proxy else { return }

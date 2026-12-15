@@ -6,7 +6,7 @@
     {
       "id": "voice-999",
       "name": "Call 999 or 112",
-      "detail": "Police, ambulance, fire or coastguard. 112 reaches exactly the same service. When you call from an iPhone, it tries to send your location to the emergency services automatically — you do not need an app to do that.",
+      "detail": "Police, ambulance, fire or coastguard. 112 reaches exactly the same service. When you call from an iPhone, it tries to send your location to the emergency services automatically. You do not need an app to do that.",
       "prerequisite": null,
       "learnMoreURL": "https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers"
     },
@@ -33,7 +33,7 @@
     },
     {
       "id": "relay-uk-18000",
-      "name": "Relay UK — dial 18000",
+      "name": "Relay UK (dial 18000)",
       "detail": "Dial 18000 to reach 999 through a relay assistant, if you are deaf, hard of hearing or have a speech impairment. 18000 is a number you call, not one you text.",
       "prerequisite": null,
       "learnMoreURL": "https://www.relayuk.bt.com/how-to-use-relay-uk/contact-999-using-relay-uk.html"
@@ -254,7 +254,7 @@
       "kind": "helpline",
       "coverage": "unitedKingdom",
       "audience": "Men, including trans and non-binary people",
-      "summary": "Confidential support for men experiencing domestic abuse. Run by Respect. Not open at night or at weekends — outside those hours, Samaritans is open.",
+      "summary": "Confidential support for men experiencing domestic abuse. Run by Respect. Not open at night or at weekends. Outside those hours, Samaritans is open.",
       "phone": "0808 801 0327",
       "url": "https://mensadviceline.org.uk/",
       "availability": {
@@ -275,7 +275,7 @@
     },
     {
       "id": "galop",
-      "name": "Galop — LGBT+ abuse helpline",
+      "name": "Galop: LGBT+ abuse helpline",
       "kind": "helpline",
       "coverage": null,
       "audience": "LGBT+ people aged 18 and over",
@@ -318,7 +318,7 @@
       "kind": "reporting",
       "coverage": "unitedKingdom",
       "audience": null,
-      "summary": "Every way to report a crime, sent to the right police force for where you are — including Scotland, which is separate. Use it when nobody is in danger right now.",
+      "summary": "Every way to report a crime, sent to the right police force for where you are, including Scotland, which is separate. Use it when nobody is in danger right now.",
       "phone": null,
       "textNumber": null,
       "textNote": null,
@@ -338,7 +338,7 @@
     },
     {
       "id": "police-101",
-      "name": "101 — police, not an emergency",
+      "name": "101: police, not an emergency",
       "kind": "reporting",
       "coverage": "unitedKingdom",
       "audience": null,
@@ -366,7 +366,7 @@
       "kind": "reporting",
       "coverage": "unitedKingdom",
       "audience": null,
-      "summary": "An independent charity, not the police. Tell them what you know about a crime completely anonymously — they do not take your name. Open at any hour.",
+      "summary": "An independent charity, not the police. Tell them what you know about a crime completely anonymously. They do not take your name. Open at any hour.",
       "phone": "0800 555 111",
       "textNumber": null,
       "textNote": null,
@@ -406,7 +406,7 @@
       "kind": "reporting",
       "coverage": null,
       "audience": null,
-      "summary": "Tell the police anonymously about a public place where you feel unsafe — a dark alleyway, somewhere you were followed. It is not for reporting a crime, and because it is anonymous nobody can come back to you.",
+      "summary": "Tell the police anonymously about a public place where you feel unsafe, such as a dark alleyway or somewhere you were followed. It is not for reporting a crime, and because it is anonymous nobody can come back to you.",
       "phone": null,
       "textNumber": null,
       "textNote": null,

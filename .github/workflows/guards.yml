@@ -47,6 +47,9 @@ jobs:
       - name: User-facing text comes from the String Catalog
         run: ./scripts/guard-string-catalog.sh
 
+      - name: House style (no em-dashes)
+        run: ./scripts/guard-house-style.sh
+
   links:
     name: Outbound URLs resolve
     runs-on: ubuntu-latest
@@ -84,7 +87,7 @@ jobs:
           if [ "$missing" -ne 0 ]; then
             echo
             echo "Sign off with:  git commit -s   (or: git rebase --signoff $BASE)"
-            echo "See CONTRIBUTING.md — this project uses the Developer Certificate of Origin."
+            echo "See CONTRIBUTING.md: this project uses the Developer Certificate of Origin."
             exit 1
           fi
           echo "OK: all commits signed off."

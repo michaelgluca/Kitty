@@ -128,3 +128,77 @@ struct SupportCopyTests {
         #expect(SupportCopy.accessibilityLabel(for: StubTipping.small) == "Small coffee, £0.99")
     }
 }
+
+/// A store that holds back its answers until the test releases them, so a test can act
+/// while a purchase sheet is still showing or the products are still loading.
+///
+/// Every counter is `@MainActor`, like every call site in this file, so it needs no lock
+/// of its own. The answers wait in a `Gate`, which carries the lock.
+private final class HeldTipping: Tipping, @unchecked Sendable {
+    private let optionsReply = Gate<TipOptionsOutcome>()
+    private let tipReply = Gate<TipOutcome>()
+    @MainActor private(set) var optionRequestCount = 0
+    @MainActor private(set) var tipCount = 0
+
+    @MainActor
+    func options() async -> TipOptionsOutcome {
+        optionRequestCount += 1
+        return await optionsReply.wait()
+    }
+
+    @MainActor
+    func tip(_ option: TipOption) async -> TipOutcome {
+        tipCount += 1
+        return await tipReply.wait()
+    }
+
+    /// Lets every waiting caller finish, so a test leaves nothing hanging.
+    func release(options: TipOptionsOutcome = .unavailable, tip: TipOutcome = .cancelled) {
+        optionsReply.open(with: options)
+        tipReply.open(with: tip)
+    }
+}
+
+@MainActor
+@Suite("Optional tips while the store is still answering")
+struct SupportModelInFlightTests {
+
+    @Test("A second tap while the purchase sheet is showing cannot start a second purchase", .timeLimit(.minutes(1)))
+    func doubleTap() async throws {
+        let store = HeldTipping()
+        defer { store.release() }
+        let model = SupportModel(tips: store)
+
+        let first = Task { await model.tip(StubTipping.small) }
+        for _ in 0..<10_000 where store.tipCount == 0 { await Task.yield() }
+        try #require(store.tipCount == 1)
+        #expect(model.inFlight == StubTipping.small.id)
+
+        await model.tip(StubTipping.large)
+        #expect(store.tipCount == 1)
+        #expect(model.inFlight == StubTipping.small.id)
+
+        store.release(tip: .completed)
+        await first.value
+        #expect(model.inFlight == nil)
+        #expect(model.result == .thanks)
+    }
+
+    @Test("Opening the screen again while tips are loading does not ask the store twice", .timeLimit(.minutes(1)))
+    func loadWhileLoading() async throws {
+        let store = HeldTipping()
+        defer { store.release() }
+        let model = SupportModel(tips: store)
+
+        let first = Task { await model.load() }
+        for _ in 0..<10_000 where store.optionRequestCount == 0 { await Task.yield() }
+        try #require(model.state == .loading)
+
+        await model.load()
+        #expect(store.optionRequestCount == 1)
+
+        store.release(options: .found([StubTipping.small]))
+        await first.value
+        #expect(model.state == .ready([StubTipping.small]))
+    }
+}

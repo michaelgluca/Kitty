@@ -6,10 +6,10 @@ import Testing
 @Suite("Call and text URLs")
 struct ContactURLTests {
 
-    @Test("101 is dialable — a real three-digit police number")
+    @Test("101 is dialable, a real three-digit police number")
     func shortServiceNumbers() {
-        // PhoneNumber used to demand five digits, which silently made 101 — the
-        // police non-emergency number — impossible to call.
+        // PhoneNumber used to demand five digits, which silently made 101, the
+        // police non-emergency number, impossible to call.
         #expect(PhoneNumber("101")?.dialable == "101")
     }
 
@@ -36,8 +36,8 @@ struct ContactURLTests {
     @Test("Text URLs open Messages to the number with no pre-filled body")
     func textURL() throws {
         // The documented sms: scheme takes a number only. The widely copied "&body="
-        // is undocumented — Apple's own reference says the URL "must not include any
-        // message text" — and the 2023 build used it wrongly, with "&" where "?" was
+        // is undocumented, Apple's own reference says the URL "must not include any
+        // message text", and the 2023 build used it wrongly, with "&" where "?" was
         // needed. Nothing is appended.
         let url = try #require(PhoneNumber("61016")?.textURL)
         #expect(url.scheme == "sms")
@@ -50,7 +50,7 @@ struct ContactURLTests {
     @Test("A call URL and a text URL for the same number are never interchangeable")
     func callAndTextAreDistinct() throws {
         // The failure this guards: a text-only destination rendered as a call. For
-        // someone who cannot speak, that places a voice call — the opposite of what
+        // someone who cannot speak, that places a voice call, the opposite of what
         // they chose.
         let n = try #require(PhoneNumber("61016"))
         #expect(n.callURL?.scheme != n.textURL?.scheme)

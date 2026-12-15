@@ -34,7 +34,7 @@ public struct LocationFix: Hashable, Sendable {
         self.timestamp = timestamp
     }
 
-    /// Reduced accuracy — the user's Precise Location switch off — yields readings
+    /// Reduced accuracy, the user's Precise Location switch off, yields readings
     /// on the order of 5 km. That cannot support "here is where I am", so it is
     /// surfaced honestly as unusable rather than sent as though it were a location.
     public static let usableAccuracyThreshold: Double = 1_000

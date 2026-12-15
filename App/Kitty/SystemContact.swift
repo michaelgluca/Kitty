@@ -4,7 +4,7 @@ import UIKit
 
 /// Opens the system dialler.
 ///
-/// Deliberately thin. The URL — `tel:`, never `telprompt:` — is built and tested in
+/// Deliberately thin. The URL, `tel:`, never `telprompt:`, is built and tested in
 /// SafetyDomain; this only hands it to the system. There is no `canOpenURL` probe
 /// first: that API is deprecated in iOS 27, and the right pattern is to attempt the
 /// action and report honestly when it fails, which the caller does.

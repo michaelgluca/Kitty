@@ -28,7 +28,7 @@ struct NationTests {
         #expect(Nation(area: GeocodedArea(countryCode: "GB", names: ["Greater London", "London, England"])) == .england)
     }
 
-    @Test("Outside the UK, or when the country is unknown, there is no nation — never a guess")
+    @Test("Outside the UK, or when the country is unknown, there is no nation, never a guess")
     func notUK() {
         #expect(Nation(area: GeocodedArea(countryCode: "AU", names: ["New South Wales"])) == nil)
         #expect(Nation(area: GeocodedArea(countryCode: nil, names: ["England"])) == nil)

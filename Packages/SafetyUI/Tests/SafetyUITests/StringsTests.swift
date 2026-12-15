@@ -7,7 +7,7 @@ import Testing
 @Suite("Localised strings")
 struct StringsTests {
 
-    /// A missing String Catalog entry does not crash — SwiftUI renders the key
+    /// A missing String Catalog entry does not crash, SwiftUI renders the key
     /// itself. In the alert body that would send a contact the literal text
     /// "alert.body.header", which is why this is checked rather than eyeballed.
     @Test("Every alert string resolves to real text, not its key")

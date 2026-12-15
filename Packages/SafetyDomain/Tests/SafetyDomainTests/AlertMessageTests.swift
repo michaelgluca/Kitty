@@ -16,7 +16,7 @@ private let strings = AlertStrings(
     locationUnavailable: "My location is not available.",
     battery: "Phone battery: %@",
     disclaimer: "Sent by hand from Kitty G. This app does not contact emergency services.",
-    testNotice: "TEST — please ignore."
+    testNotice: "TEST, please ignore."
 )
 
 private let fixedDate = Date(timeIntervalSince1970: 1_758_900_000)
@@ -268,7 +268,7 @@ struct AlertMessageTests {
     @Test("A Test Mode message says so on its first line")
     func testNoticeComesFirst() {
         let body = render(AlertContext(sentAt: fixedDate, location: nil, batteryFraction: nil, isTest: true))
-        #expect(body.components(separatedBy: "\n").first == "TEST — please ignore.")
+        #expect(body.components(separatedBy: "\n").first == "TEST, please ignore.")
     }
 
     @Test("A real message carries no test notice")

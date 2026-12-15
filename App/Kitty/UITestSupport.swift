@@ -82,7 +82,7 @@ enum UITestSupport {
         services.areas = FixedArea(result: GeocodedArea(countryCode: "GB", names: ["England"]))
         // Without this, a UI test tapping Directions would leave the app and open
         // real Apple Maps. Reports success without doing so, so `directionsFailed`
-        // stays testable too — see `FixedMaps`.
+        // stays testable too, see `FixedMaps`.
         services.maps = FixedMaps(result: true)
     }
 

@@ -237,7 +237,7 @@ final class FilterTests: XCTestCase {
         XCTAssertTrue(englandAndWales.exists, "Other nations' points are hidden until opened, never removed")
     }
 
-    /// The same reading order required on Get help must hold on Learn too — see
+    /// The same reading order required on Get help must hold on Learn too, see
     /// `assertFilterControlsPrecedeResults`.
     @MainActor
     func testTheSummaryAndClearComeBeforeTheResultsOnLearn() {

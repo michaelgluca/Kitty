@@ -21,7 +21,7 @@ struct TopicTagTests {
     /// - Every reporting route carries `reportingAndVictimsRights`.
     /// - A rights topic carries `reportingAndVictimsRights` when it is itself about
     ///   victims' rights after a report, or when its own points state how long you have
-    ///   to report the crime to the police, or that there is no limit — not merely that
+    ///   to report the crime to the police, or that there is no limit, not merely that
     ///   you can report it to the police, which most rights topics also say.
     ///
     /// Changing a tag means changing its line, and its evidence, in the same commit.
@@ -67,10 +67,10 @@ struct TopicTagTests {
         // each of these.
         "report-a-crime": [.domesticAbuse, .sexualViolence, .stalkingAndHarassment, .onlineAbuse, .forcedMarriageAndFGM, .reportingAndVictimsRights],
         // "For police matters when nobody is in danger": every topic the rights content
-        // calls a crime — domestic abuse ("a crime"), sexual violence ("a crime"),
+        // calls a crime, domestic abuse ("a crime"), sexual violence ("a crime"),
         // stalking and harassment ("a crime everywhere in the UK"), online abuse ("a
         // crime in every UK nation"), forced marriage and FGM ("crimes across the UK")
-        // — and victims' rights. Rights "what you can do" also names 101 by name for
+        //, and victims' rights. Rights "what you can do" also names 101 by name for
         // domestic abuse, stalking and harassment in public.
         "police-101": [.domesticAbuse, .sexualViolence, .stalkingAndHarassment, .onlineAbuse, .forcedMarriageAndFGM, .reportingAndVictimsRights],
         // An anonymous tip line that "do[es] not take your name": not a victim's own route

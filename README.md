@@ -97,6 +97,13 @@ xcodebuild -project Kitty.xcodeproj -scheme Kitty \
   -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
 
+## Releasing
+
+[docs/launch-checklist.md](docs/launch-checklist.md) lists everything between `main` and the App
+Store, in order. The App Store listing, privacy answers and review notes are drafted in
+[docs/app-store](docs/app-store/README.md), and the checks only a real iPhone can do are in
+[docs/release-checklist.md](docs/release-checklist.md).
+
 ## Contributing
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. The short version: this is safety-critical

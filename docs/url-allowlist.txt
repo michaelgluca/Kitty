@@ -7,7 +7,7 @@
 #
 # Why a title fragment and not just "returns 200":
 #   - emergencysms.org.uk still returns 200. It was taken over and its title is now
-#     "Best Casinos Not on Gamstop" — while still being linked from UK police and
+#     "Best Casinos Not on Gamstop", while still being linked from UK police and
 #     fire service pages.
 #   - A wrong Apple support article ID also returns 200, on an unrelated article.
 #   - chat.womensaid.org.uk "worked" only because the checker followed its redirect
@@ -142,7 +142,7 @@ https://www.sdafmh.org.uk/en/information-support/your-rights-practical-informati
 https://www.womensaidni.org/get-help/local-groups/ | Local groups - Women’s Aid Federation Northern Ireland
 
 # The PPS NI policy PDF has no <title>, so its title cannot be checked. Verified by
-# hand on 2026-09-27 (HTTP 200, no redirect, Last-Modified 10 Nov 2023) — see
+# hand on 2026-09-27 (HTTP 200, no redirect, Last-Modified 10 Nov 2023), see
 # task-1-report.md.
 https://www.ppsni.gov.uk/files/ppsni/2023-11/PPS%20Policy%20for%20Prosecuting%20Sexual%20Offences.pdf | Policy for Prosecuting Sexual Offences - Public Prosecution Service for Northern Ireland (PDF) | manual 2026-09-27
 

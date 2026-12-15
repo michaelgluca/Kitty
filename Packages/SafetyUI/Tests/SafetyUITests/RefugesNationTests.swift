@@ -36,7 +36,7 @@ struct RefugesNationTests {
 
     /// Every combination that could misattribute a failure: the failed pick itself may be
     /// "all of the UK" (`nil`), a nation that is what Refuges lists, or a nation that
-    /// isn't — each crossed with a detected nation present or absent. `nationShown` is
+    /// isn't, each crossed with a detected nation present or absent. `nationShown` is
     /// used to derive what Refuges would actually show for each combination, so this
     /// exercises the whole pipeline, not a hand-picked `NationShown` that might drift
     /// from what the precedence rules would really produce.

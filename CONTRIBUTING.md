@@ -39,6 +39,8 @@ remembering it during review.
   from a hardcoded Trafalgar Square coordinate, so a user in Manchester got confident directions from
   the wrong city with no error shown. Never ship a fallback that is indistinguishable from real data.
 - **No user-facing string literals.** Everything goes through the String Catalog. CI checks this.
+- **No em-dashes**, in the app's text, the docs, code or comments. Use a comma, a colon, brackets or a
+  new sentence. CI checks this.
 - **`tel:` never `telprompt:`**, and never dial automatically.
 - **Do not log personal data.** `os.Logger` with `privacy: .private`. Never a coordinate, a contact
   detail or a message body.

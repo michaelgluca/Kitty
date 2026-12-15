@@ -103,7 +103,7 @@ struct NationStatusRows: View {
     }
 }
 
-/// "Use England — detected from your location", as its own row.
+/// "Use England, detected from your location", as its own row.
 struct NationOfferButton: View {
 
     let nation: Nation

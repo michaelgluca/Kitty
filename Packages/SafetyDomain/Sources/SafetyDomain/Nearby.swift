@@ -1,6 +1,6 @@
 import Foundation
 
-/// A place found near the person — for now, a police station.
+/// A place found near the person, for now, a police station.
 ///
 /// Deliberately not `MKMapItem`: this type stays platform-neutral (ADR-0003). MapKit
 /// is converted at the service boundary.
@@ -38,7 +38,7 @@ public struct WalkingRoute: Hashable, Sendable {
 public struct GeocodedArea: Hashable, Sendable {
     /// ISO 3166-1 alpha-2, such as "GB". `nil` when unknown.
     public let countryCode: String?
-    /// Names for the area, most specific first — a locality with context (e.g. "Glasgow, Scotland"),
+    /// Names for the area, most specific first, a locality with context (e.g. "Glasgow, Scotland"),
     /// then the full address (e.g. "1 Main St, Glasgow, G2, Scotland"). The nation is the last
     /// comma-separated part of these strings. MapKit's `regionName` is the country ("United Kingdom"),
     /// not the nation, and must not be placed here.
@@ -78,16 +78,16 @@ public extension Array where Element == NearbyPlace {
     }
 }
 
-/// Whether `name` reads as an actual police station — a front counter someone in
-/// danger could walk into — rather than merely something MapKit's `.police`
+/// Whether `name` reads as an actual police station, a front counter someone in
+/// danger could walk into, rather than merely something MapKit's `.police`
 /// points-of-interest category also covers, such as a museum inside a police
 /// building or a heritage police telephone box. Apple's category is broader than
 /// "police station", so a map-service result must pass this before it is shown as
 /// one. Pure and platform-neutral, so it is testable without a device and reusable
 /// by the later Kotlin port.
 ///
-/// The reject list is checked first, because the places it catches — "The Old
-/// Police Station" pub, a "Police Station Museum", a telephone box — also read as a
+/// The reject list is checked first, because the places it catches, "The Old
+/// Police Station" pub, a "Police Station Museum", a telephone box, also read as a
 /// station by name. The accept rules cover all four nations: English and Scottish
 /// wording, Welsh ("Gorsaf Heddlu", or "Gorsaf yr Heddlu"), and the Police Service of
 /// Northern Ireland, plus names that end in "police" or name a public counter. A

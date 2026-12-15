@@ -450,7 +450,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kitty G's helplines, police contacts and 999 guidance apply in the United Kingdom. Alerting your trusted contacts works anywhere. Check the emergency number where you are — in much of Europe it is 112."
+            "value": "Kitty G's helplines, police contacts and 999 guidance apply in the United Kingdom. Alerting your trusted contacts works anywhere. Check the emergency number where you are. In much of Europe it is 112."
           }
         }
       }
@@ -761,7 +761,7 @@
       }
     },
     "help.callConfirm.messageWithNumber": {
-      "comment": "%@ is the exact number that will be dialled — taken from the same value the Call button uses.",
+      "comment": "%@ is the exact number that will be dialled, taken from the same value the Call button uses.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -1661,7 +1661,7 @@
       }
     },
     "learn.features.footer": {
-      "comment": "Footer under the iPhone safety features list, on both the Learn tab and the Help tab's link. Not the same claim as the old help.guides.footer, which said Kitty G only links out — no longer true once steps are shown in-app.",
+      "comment": "Footer under the iPhone safety features list, on both the Learn tab and the Help tab's link. Not the same claim as the old help.guides.footer, which said Kitty G only links out, no longer true once steps are shown in-app.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2315,7 +2315,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Use %@ — detected from your location"
+            "value": "Use %@, detected from your location"
           }
         }
       }
@@ -2633,7 +2633,7 @@
       }
     },
     "filter.noMatches.features.body": {
-      "comment": "Shown under 'Nothing matches' on the iPhone features screen, which has no nation menu or topic chips — unlike filter.noMatches.body, said elsewhere.",
+      "comment": "Shown under 'Nothing matches' on the iPhone features screen, which has no nation menu or topic chips, unlike filter.noMatches.body, said elsewhere.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2645,7 +2645,7 @@
       }
     },
     "refuges.nation.couldNotSaveElsewhere": {
-      "comment": "Refuges: a choice could not be saved, but it isn't the one shown on this screen — said without claiming anything about what is shown, unlike refuges.nation.notSaved.",
+      "comment": "Refuges: a choice could not be saved, but it isn't the one shown on this screen, said without claiming anything about what is shown, unlike refuges.nation.notSaved.",
       "extractionState": "manual",
       "localizations": {
         "en": {

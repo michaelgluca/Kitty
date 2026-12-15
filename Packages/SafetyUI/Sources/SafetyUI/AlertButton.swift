@@ -72,8 +72,8 @@ public struct PrimaryAlertButton: View {
 /// The standing statement that this app is not an emergency service.
 ///
 /// Persistent rather than dismissible, and placed with the alert control rather than
-/// buried in Settings. Apple does not mandate this wording — there is no such
-/// guideline — but it is the cheapest defence against a reviewer reading the app as
+/// buried in Settings. Apple does not mandate this wording, there is no such
+/// guideline, but it is the cheapest defence against a reviewer reading the app as
 /// an emergency service under 5.1.5, and it is honest.
 public struct SafetyDisclaimer: View {
     @Environment(\.regionStance) private var region

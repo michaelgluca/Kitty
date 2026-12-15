@@ -85,7 +85,7 @@ struct ContactsScreen: View {
                             Spacer(minLength: Design.Space.tight)
 
                             // A visible, one-tap way to remove a contact, alongside the
-                            // swipe action below — not everyone discovers swipe-to-delete,
+                            // swipe action below, not everyone discovers swipe-to-delete,
                             // and removing someone who would be alerted deserves a visible
                             // tap plus confirmation.
                             if model.canEdit {
@@ -104,7 +104,7 @@ struct ContactsScreen: View {
                                 .accessibilityIdentifier("contact.remove.\(contact.displayName)")
                             }
                         }
-                        // Not role: .destructive — that animates the row away before
+                        // Not role: .destructive, that animates the row away before
                         // the person has confirmed, and it springs back on Cancel.
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             Button { pendingRemoval = contact } label: {
@@ -180,8 +180,8 @@ struct ContactsScreen: View {
     }
 
     /// A change made here can leave the Alert tab showing a result that is no longer
-    /// true — "no contacts" after one was just added, "unreadable" after starting a
-    /// new list, or an offer to call someone who has just been removed — so any
+    /// true, "no contacts" after one was just added, "unreadable" after starting a
+    /// new list, or an offer to call someone who has just been removed, so any
     /// finished result is cleared rather than left to mislead on return.
     private func clearStaleAlertResult() {
         if case .finished = alert.phase {

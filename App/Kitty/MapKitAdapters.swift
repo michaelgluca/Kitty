@@ -34,14 +34,14 @@ private extension MKMapItem {
 
 /// Police stations from Apple Maps.
 ///
-/// Every step — near or wide — searches by name as well as category: Apple's
+/// Every step, near or wide, searches by name as well as category: Apple's
 /// `.police` points-of-interest category alone is broader than "police station" and
 /// also covers things like a museum inside a police building or a heritage police
 /// telephone box (both were returned by a live search near Waterloo). There
 /// is no way to combine a natural-language query with
 /// `MKLocalPointsOfInterestRequest` (it has no query property), so every radius uses
 /// `MKLocalSearch.Request` instead, and every result is also checked against
-/// `readsAsPoliceStation(name:)` before being returned — belt and braces alongside
+/// `readsAsPoliceStation(name:)` before being returned, belt and braces alongside
 /// MapKit's own category filter. Results beyond the radius are dropped, so "nothing
 /// within N" is true when it is said, and a radius that filters down to nothing
 /// reports `.noneFound` rather than an unfiltered fallback, so `NearbyModel` widens
@@ -139,7 +139,7 @@ struct MapKitAreaNamer: AreaNaming {
             guard let item = try await request.mapItems.first else { return nil }
             let representations = item.addressRepresentations
             // `regionName` is the country ("United Kingdom"), not the nation, and must
-            // not be used here — a live probe confirmed this. `cityWithContext` (e.g.
+            // not be used here, a live probe confirmed this. `cityWithContext` (e.g.
             // "Glasgow, Scotland") and the full address are what actually carry the
             // nation, as the last comma-separated part.
             let names = [representations?.cityWithContext, item.address?.fullAddress].compactMap { $0 }

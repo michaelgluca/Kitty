@@ -56,8 +56,8 @@ final class LearnNearbyTests: XCTestCase {
     }
 
     /// With no content pack, the Learn tab must say so, never show
-    /// an empty list, and the Refuges link — reachable from Nearby regardless of the
-    /// pack — must do the same rather than a silent empty screen.
+    /// an empty list, and the Refuges link, reachable from Nearby regardless of the
+    /// pack, must do the same rather than a silent empty screen.
     @MainActor
     func testLearnAndRefugesShowUnavailableNeverAnEmptyListWithoutContent() {
         let app = launch(["-kitty.withoutContent", "-kitty.stubNearby"])
@@ -98,7 +98,7 @@ final class LearnNearbyTests: XCTestCase {
     }
 
     /// The 999 line must be on screen when no station is shown, not
-    /// only beside one — the person with no signal is the one who most needs it.
+    /// only beside one, the person with no signal is the one who most needs it.
     @MainActor
     func testFailedSearchStillSaysFrontCountersAreLimitedAndToCall999() {
         let app = launch(["-kitty.stubNearby", "-kitty.stubNearbySearchFails"])
@@ -131,7 +131,7 @@ final class LearnNearbyTests: XCTestCase {
         XCTAssertTrue(scotland.exists)
         XCTAssertFalse(app.staticTexts["National Domestic Abuse Helpline"].exists, "England's helpline must not be listed for Scotland")
         // The "chosen from your location" note is seeded from the
-        // stub's location, not from whatever is picked afterwards — it must not
+        // stub's location, not from whatever is picked afterwards, it must not
         // survive picking a different nation by hand.
         XCTAssertFalse(app.element(containing: "Chosen from your location").exists,
                        "Picking a nation by hand must clear the from-your-location note")
@@ -146,7 +146,7 @@ final class LearnNearbyTests: XCTestCase {
     }
 
     /// The refuge list must name the nation it is filtered to, and must
-    /// never show an address, postcode or map pin — refuge addresses are kept
+    /// never show an address, postcode or map pin, refuge addresses are kept
     /// confidential to protect people who fled to one (ADR-0013).
     @MainActor
     func testRefugesScreenNamesTheNationAndNeverShowsAnAddressOrMap() {
@@ -157,7 +157,7 @@ final class LearnNearbyTests: XCTestCase {
                       "The refuge list must name the nation it is filtered to")
 
         // Wait for a known service to be on screen, so the refuge list has genuinely
-        // loaded before the negative checks below run against it — a check made
+        // loaded before the negative checks below run against it, a check made
         // before anything rendered would pass for the wrong reason.
         let england = app.staticTexts["National Domestic Abuse Helpline"]
         app.reveal(england)
@@ -172,17 +172,17 @@ final class LearnNearbyTests: XCTestCase {
             "(?i).*\\b[A-Z]{1,2}[0-9][A-Z0-9]? ?[0-9][A-Z]{2}\\b.*"
         ))
         XCTAssertEqual(postcodeShaped.count, 0,
-                       "No text on the Refuges screen should read like a UK postcode — refuge addresses are confidential")
+                       "No text on the Refuges screen should read like a UK postcode, refuge addresses are confidential")
 
-        // Unlike the postcode check above, this can currently only ever pass —
-        // RefugesScreen has no Map view in its source at all — but it still guards
+        // Unlike the postcode check above, this can currently only ever pass,
+        // RefugesScreen has no Map view in its source at all, but it still guards
         // against one being added later, which the postcode check would not catch
         // (a map pin is not text). Kept for that reason, not because it can fail today.
         XCTAssertFalse(app.descendants(matching: .any)["nearby.map"].exists, "Refuges must never show a map")
     }
 
     /// Women's Aid having no phone line is worth saying on Get help,
-    /// where someone might otherwise go looking for a number — but every phoneless
+    /// where someone might otherwise go looking for a number, but every phoneless
     /// entry in the refuge list is a directory or council route that was never a
     /// phone line, so the same sentence must never appear there.
     @MainActor

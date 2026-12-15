@@ -67,7 +67,7 @@ public enum EmergencyCallPlanner {
     ///
     /// 999 works only in the UK. Elsewhere the region-aware disclaimer tells the
     /// person to call their local emergency number, rather than the app guessing one.
-    /// Missing content also means no button — never a guessed number.
+    /// Missing content also means no button, never a guessed number.
     public static func plan(emergencyNumber: String?, region: RegionStance, testMode: Bool) -> EmergencyCallPlan? {
         guard region.isUnitedKingdom, let raw = emergencyNumber, let number = PhoneNumber(raw) else { return nil }
         return EmergencyCallPlan(

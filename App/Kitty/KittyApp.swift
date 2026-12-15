@@ -6,7 +6,7 @@ import SwiftUI
 import os
 
 /// Failures loading the bundled content pack, worth knowing about without a device
-/// attached. Never carries the pack's content — only that loading it failed.
+/// attached. Never carries the pack's content, only that loading it failed.
 private let contentLogger = Logger(
     subsystem: Bundle.main.bundleIdentifier ?? "uk.co.example.safety",
     category: "content"
@@ -19,7 +19,7 @@ private let contentLogger = Logger(
 /// is what keeps the emergency paths substitutable in tests. See ADR-0003.
 ///
 /// This is a pure SwiftUI `App`, which satisfies the scene-based life cycle that
-/// iOS 27 SDK builds require — an app built against that SDK without it does not
+/// iOS 27 SDK builds require, an app built against that SDK without it does not
 /// launch at all.
 @main
 struct KittyApp: App {

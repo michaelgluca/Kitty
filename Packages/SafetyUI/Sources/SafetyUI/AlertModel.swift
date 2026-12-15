@@ -33,13 +33,13 @@ public final class AlertModel {
     public private(set) var phase: Phase = .idle
     /// Who the alert was for, kept so the failure states can offer to call them.
     public private(set) var recipients: [AlertRecipient] = []
-    /// Whether the current result was raised in Test Mode — so its drama numbers, or
+    /// Whether the current result was raised in Test Mode, so its drama numbers, or
     /// its real ones, are never offered once the mode has changed. See
     /// `callableRecipients(testModeIsOn:)`.
     public private(set) var raisedInTestMode = false
 
     /// `true` for as long as a `raise` is in flight, from the moment it is called
-    /// to the moment it returns — tracked independently of `phase`, which exists
+    /// to the moment it returns, tracked independently of `phase`, which exists
     /// only to drive the screen. `phase` stays `.idle`/`.finished` across some
     /// awaits (for example when location is not authorised), so relying on it here
     /// would let a second tap slip through a future suspension point and stack a

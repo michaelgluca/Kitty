@@ -5,8 +5,8 @@ import SwiftUI
 ///
 /// Never saved. Off at every launch, and off whenever the app goes to the background.
 /// Left on by accident, Test Mode would send a real alert to drama numbers and dial
-/// a drama number instead of 999, so the moment someone leaves the app — the moment
-/// it is most likely to be forgotten — it switches itself off.
+/// a drama number instead of 999, so the moment someone leaves the app, the moment
+/// it is most likely to be forgotten, it switches itself off.
 @MainActor
 @Observable
 public final class TestModeSession {

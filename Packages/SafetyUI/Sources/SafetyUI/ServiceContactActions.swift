@@ -20,7 +20,7 @@ final class ServiceContactActions {
         pendingCall = PendingCall.make(serviceName: serviceName, number: number, testMode: testMode)
     }
 
-    /// Dials exactly the number that was confirmed — never re-read from state.
+    /// Dials exactly the number that was confirmed, never re-read from state.
     func place(_ call: PendingCall, using dialler: any Dialling) async {
         if await dialler.dial(call.dialled) == false {
             failure = .call(call.dialled)
@@ -116,7 +116,7 @@ struct ServiceContactHost<Content: View>: View {
 }
 
 /// A call awaiting confirmation. Captured whole at the moment of the tap, so the
-/// confirmation and the dial both read one value and cannot drift apart — not even
+/// confirmation and the dial both read one value and cannot drift apart, not even
 /// if Test Mode is switched off while the dialog is open.
 struct PendingCall: Equatable {
     let serviceName: String

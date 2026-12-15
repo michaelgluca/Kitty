@@ -3,7 +3,7 @@ import SafetyDomain
 import SafetyServices
 import SwiftUI
 
-/// Women's refuges near you — as the services that place women in refuge, never as
+/// Women's refuges near you, as the services that place women in refuge, never as
 /// addresses. Refuge addresses are confidential, and a feature that found them would
 /// hand an abuser the means to find someone who fled (ADR-0013).
 ///
@@ -44,7 +44,7 @@ struct RefugesScreen: View {
                     RefugeListSection(pack: pack, nation: shown.nation, time: services.time, contact: contact)
                 } else {
                     // The pack is bundled, so this should be unreachable in a real
-                    // install — but reachable in DEBUG (-kitty.withoutContent), and a
+                    // install, but reachable in DEBUG (-kitty.withoutContent), and a
                     // silent empty screen would read as "there are no refuges", which is
                     // both false and dangerous.
                     ContentUnavailableNotice(titleKey: "refuges.unavailable.title", bodyKey: "refuges.unavailable.body")
@@ -77,7 +77,7 @@ extension RefugesScreen {
 
     /// The order of precedence:
     /// 1. The person's saved choice, shared with Get help and Learn.
-    /// 2. A pick made here that could not be saved — but only when it named a nation.
+    /// 2. A pick made here that could not be saved, but only when it named a nation.
     ///    A failed pick of "all of the UK" is not a nation to list, so it is treated
     ///    exactly as if there had been no unsaved pick at all, and falls through.
     /// 3. Until they choose, the nation found from their location. It is shown so the
@@ -105,7 +105,7 @@ extension RefugesScreen {
     }
 }
 
-/// The nation picker, the store-failure row, and the detected-nation offer — extracted so
+/// The nation picker, the store-failure row, and the detected-nation offer, extracted so
 /// `RefugesScreen.body` reads as one screen, matching `HelpScreen`'s `HelpSections`.
 private struct RefugesNationSection: View {
 
@@ -143,7 +143,7 @@ private struct RefugesNationSection: View {
     }
 }
 
-/// The refuge list for the shown nation, or the prompt to choose one — extracted so
+/// The refuge list for the shown nation, or the prompt to choose one, extracted so
 /// `RefugesScreen.body` reads as one screen, matching `HelpScreen`'s `HelpSections`.
 private struct RefugeListSection: View {
 

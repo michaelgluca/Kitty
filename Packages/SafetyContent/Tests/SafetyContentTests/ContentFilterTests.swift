@@ -157,6 +157,43 @@ struct SearchFilterTests {
         #expect(!finds("rape zebra", item))
     }
 
+    @Test("A word typed must begin a word, so 'men' does not find every service for women")
+    func wordStarts() throws {
+        let women = try service("w", name: "Women's Aid", summary: "For women and children.")
+        let men = try service("m", name: "Men's Advice Line", summary: "For men experiencing domestic abuse.")
+        #expect(!finds("men", women))
+        #expect(finds("men", men))
+        #expect(finds("mens", men))
+        #expect(finds("women", women))
+    }
+
+    @Test("Part of a word still finds it, from its start")
+    func prefixes() throws {
+        let item = try service("s", name: "Stalking Helpline", summary: "Advice on self-harm and text-to-999.")
+        #expect(finds("stalk", item))
+        #expect(finds("help", item))
+        #expect(finds("harm", item), "A word after a hyphen is a word")
+        #expect(finds("self-harm", item))
+        #expect(finds("999", item))
+        #expect(!finds("alking", item))
+    }
+
+    @Test("A word written joined or apart is found either way")
+    func joinedAndApart() throws {
+        let joined = try service("j", summary: "Cyberflashing is a crime.")
+        let apart = try service("a", summary: "Cyber flashing is a crime.")
+        for query in ["cyberflashing", "cyber flashing", "cyber-flashing", "cyberflash"] {
+            #expect(finds(query, joined), "\(query) finds the joined spelling")
+            #expect(finds(query, apart), "\(query) finds the spelling written apart")
+        }
+        #expect(!finds("cyber stalking", joined))
+    }
+
+    @Test("Words joined across two fields are not a match")
+    func fieldsStayApart() throws {
+        #expect(!finds("cyberflashing", try service("s", name: "Cyber", summary: "Flashing")))
+    }
+
     @Test("Case and accents are ignored, both ways")
     func caseAndDiacritics() throws {
         #expect(finds("CAFE", try service("s", name: "Café Line")))

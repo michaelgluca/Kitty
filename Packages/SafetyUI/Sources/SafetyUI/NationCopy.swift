@@ -12,7 +12,7 @@ enum NationCopy {
         }
     }
 
-    /// Where a point applies. "Across the UK" only when it is true in all four —
+    /// Where a point applies. "Across the UK" only when it is true in all four,
     /// presenting an England-only rule as UK-wide is the error this exists to prevent.
     static func appliesIn(_ nations: [Nation]) -> String {
         let unique = Nation.allCases.filter(nations.contains)

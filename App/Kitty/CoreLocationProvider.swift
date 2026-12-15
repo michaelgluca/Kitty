@@ -58,7 +58,7 @@ final class CoreLocationProvider: NSObject, LocationProviding, CLLocationManager
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         // Called on the main thread, where the manager was created. The delegate
         // callback's own `manager` parameter is not Sendable and is deliberately
-        // never touched here — `self.manager` is the same instance, and reading it
+        // never touched here, `self.manager` is the same instance, and reading it
         // through `self` stays inside this type's isolation instead of sending a
         // non-Sendable value across the boundary.
         MainActor.assumeIsolated {
@@ -100,9 +100,9 @@ final class CoreLocationProvider: NSObject, LocationProviding, CLLocationManager
             } catch is CancellationError {
                 // `firstResult` cancels this task once the timeout elapses. That is
                 // the normal, expected way this loop ends when no fix arrives in
-                // time — not a failure worth logging.
+                // time, not a failure worth logging.
             } catch {
-                // The alert still goes, saying location is unavailable — the person
+                // The alert still goes, saying location is unavailable, the person
                 // sees that on screen. This line is for diagnosis only.
                 locationLog.error("Location updates ended with an error")
             }

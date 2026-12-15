@@ -62,7 +62,7 @@ struct FilterCopyTests {
 
     @Test("The detected-nation offer names the nation and where it came from")
     func offer() {
-        #expect(FilterCopy.offer(.scotland) == "Use Scotland — detected from your location")
+        #expect(FilterCopy.offer(.scotland) == "Use Scotland, detected from your location")
     }
 
     @Test("Store failures say what is shown instead")

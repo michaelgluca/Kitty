@@ -62,7 +62,7 @@ private final class ComposeDelegate: NSObject, MFMessageComposeViewControllerDel
         finish(.cancelled)
     }
 
-    /// Resumes the continuation exactly once, however the sheet ended — a normal
+    /// Resumes the continuation exactly once, however the sheet ended, a normal
     /// finish or a swipe-down dismissal.
     private func finish(_ outcome: MessageOutcome) {
         continuation?.resume(returning: outcome)

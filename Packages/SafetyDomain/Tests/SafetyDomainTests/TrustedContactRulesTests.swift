@@ -33,7 +33,7 @@ struct TrustedContactRulesTests {
     ])
     func refusesShortCodes(number: String) {
         // The alert texts every trusted contact. A short code here would send it to
-        // 999 or a service without the person realising — contacting emergency
+        // 999 or a service without the person realising, contacting emergency
         // services without an explicit action, which this app must never do.
         #expect(make(number) == .failure(.serviceNumber))
     }

@@ -4,7 +4,7 @@ import SwiftUI
 /// A call button. It only reports the tap; it presents nothing itself.
 ///
 /// It used to own its confirmation dialog, one per row. Found on device: with a
-/// dialog attached to every row of a List, SwiftUI presented stale state — tapping
+/// dialog attached to every row of a List, SwiftUI presented stale state, tapping
 /// The Rowan's button produced "Call Rape Crisis Scotland Helpline?", anchored to
 /// the wrong row, and each dialog belonged to the PREVIOUS tap. Confirming would
 /// have called the wrong service. Presentation now lives in one place, in the

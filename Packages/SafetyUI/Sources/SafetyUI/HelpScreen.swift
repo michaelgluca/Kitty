@@ -6,7 +6,7 @@ import SwiftUI
 /// Support services and the ways to reach 999.
 ///
 /// Entirely offline: the content pack is bundled, so this screen works with no
-/// signal, no permission and no network. That is the point — it is the part of the
+/// signal, no permission and no network. That is the point, it is the part of the
 /// app most likely to be needed when everything else has failed.
 ///
 /// Everything below the 999 routes can be narrowed by nation, topic and search
@@ -220,7 +220,7 @@ struct ServiceRow: View {
 
             if let audience = service.audience {
                 // Shown before the number so nobody calls a line that will turn them
-                // away — the National Domestic Abuse Helpline is for women, and the
+                // away, the National Domestic Abuse Helpline is for women, and the
                 // Northern Ireland helpline for over-18s.
                 Text(String(format: Strings.localized("help.audience"), audience))
                     .font(.subheadline.weight(.medium))

@@ -1,6 +1,6 @@
 import Foundation
 
-/// Runs `operation` and returns its result, or `nil` once `timeout` has passed —
+/// Runs `operation` and returns its result, or `nil` once `timeout` has passed,
 /// whichever comes first.
 ///
 /// It does not wait for `operation` to acknowledge cancellation. A task group would:

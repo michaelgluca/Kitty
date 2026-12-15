@@ -11,7 +11,7 @@ struct SystemContactPicker: ContactPicking {
     func pickContact() async -> ContactPickOutcome {
         // Checked before presenting, not after: `CNContactPickerViewController`
         // delays setting `presentingViewController` until its own presentation
-        // animation completes — sometimes by several seconds — so a check made
+        // animation completes, sometimes by several seconds, so a check made
         // right after `present` cannot tell a refused presentation from a normal,
         // still-animating one. See `Presenter.presentable()`.
         guard let presenter = await Presenter.presentable() else { return .unavailable }
@@ -50,7 +50,7 @@ private final class PickerDelegate: NSObject, CNContactPickerDelegate {
 
     func contactPicker(_ picker: CNContactPickerViewController, didSelect contactProperty: CNContactProperty) {
         // Anything other than a phone number becomes an empty number, which the
-        // domain rules refuse with a message — never a silent no-op.
+        // domain rules refuse with a message, never a silent no-op.
         let number = (contactProperty.value as? CNPhoneNumber)?.stringValue ?? ""
         finish(.picked(PickedContact(displayName: Self.name(of: contactProperty.contact), phoneNumber: number)))
     }
@@ -74,7 +74,7 @@ private final class PickerDelegate: NSObject, CNContactPickerDelegate {
     /// Resumes the continuation exactly once. `CNContactPickerViewController`
     /// itself reports a swipe-down dismissal through `contactPickerDidCancel`, the
     /// same as tapping Cancel, so no separate presentation-controller delegate is
-    /// needed here — adding one would only displace the picker's own.
+    /// needed here, adding one would only displace the picker's own.
     private func finish(_ outcome: ContactPickOutcome) {
         continuation?.resume(returning: outcome)
         continuation = nil

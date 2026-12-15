@@ -17,7 +17,7 @@ public extension Availability {
     ///
     /// Evaluated in the service's own time zone rather than the device's. A UK
     /// survivor abroad, checking at their local 3am, may well be inside UK opening
-    /// hours — and telling them a line is shut when it is open is the failure that
+    /// hours, and telling them a line is shut when it is open is the failure that
     /// matters here.
     static let ukTimeZone = TimeZone(identifier: "Europe/London") ?? .gmt
 

@@ -64,7 +64,7 @@ struct RightsTopicScreen: View {
             }
 
             Section {
-                // No cap on how many sources a topic lists — this must stay readable
+                // No cap on how many sources a topic lists, this must stay readable
                 // and scrollable even at the largest accessibility text size, which a
                 // List row already handles.
                 ForEach(topic.sources, id: \.url) { source in
@@ -78,7 +78,7 @@ struct RightsTopicScreen: View {
             } header: {
                 Text("rights.sources", bundle: .module)
             } footer: {
-                // General information, not legal advice — stated again here, at the
+                // General information, not legal advice, stated again here, at the
                 // end of the topic, not only in the list's footer above it.
                 Text("rights.disclaimer", bundle: .module)
             }

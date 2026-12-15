@@ -64,7 +64,7 @@ struct OpeningStatusTests {
             OpeningWindow(days: .weekends, openHour: 10, closeHour: 16),
         ])
         #expect(hours.status(at: at("2026-09-30T18:30:00Z")) == .openNow)   // Wed 19:30
-        #expect(hours.status(at: at("2026-10-03T18:30:00Z")) == .closedNow) // Sat 19:30 — weekend closes at 16
+        #expect(hours.status(at: at("2026-10-03T18:30:00Z")) == .closedNow) // Sat 19:30, weekend closes at 16
     }
 
     @Test("Weekend window does not open early")
@@ -121,7 +121,7 @@ struct AvailabilityDecodingTests {
     @Test("Implausible hours are rejected rather than silently accepted")
     func rejectsNonsense() {
         // A typo such as openHour 17, closeHour 7 would otherwise make a line read as
-        // permanently closed — a silent content error with real consequences.
+        // permanently closed, a silent content error with real consequences.
         #expect(throws: (any Error).self) { try decode(#"{"schedule":[{"days":"weekdays","openHour":17,"closeHour":7}]}"#) }
         #expect(throws: (any Error).self) { try decode(#"{"schedule":[{"days":"weekdays","openHour":9,"closeHour":25}]}"#) }
         #expect(throws: (any Error).self) { try decode(#"{"schedule":[]}"#) }

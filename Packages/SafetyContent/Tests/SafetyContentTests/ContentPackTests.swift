@@ -84,7 +84,7 @@ struct PhoneNumberContentTests {
     func noEmergencyShortCodes() throws {
         // A service's `phone` is rendered as a CALL button. If a "Text 999" entry ever
         // carried 999 here, tapping it would place a VOICE call for someone who
-        // cannot speak — the exact failure that route exists to prevent. Emergency
+        // cannot speak, the exact failure that route exists to prevent. Emergency
         // numbers belong in emergencyRoutes, which have no dialable field at all.
         let forbidden: Set = ["999", "112", "18000", "18001", "61016"]
         let p = try ContentLoader.loadUK()
@@ -134,7 +134,7 @@ struct ContentFactTests {
     @Test("Women's Aid has no phone line, and its closed live chat is not offered")
     func womensAid() throws {
         // Women's Aid runs no telephone helpline, and its live chat closed on
-        // 31 July 2025. chat.womensaid.org.uk now redirects elsewhere — which a link
+        // 31 July 2025. chat.womensaid.org.uk now redirects elsewhere, which a link
         // checker that follows redirects would happily report as healthy.
         let s = try service("womens-aid")
         #expect(s.phone == nil)
@@ -293,7 +293,7 @@ struct CrimeReportingTests {
         // App Store Review Guideline 1.7: apps for reporting alleged criminal activity
         // "can only be offered in countries or regions where such involvement is
         // present". These routes involve only UK police, so outside the UK they are
-        // not shown at all — a caveat is not enough.
+        // not shown at all, a caveat is not enough.
         #expect(try ContentLoader.loadUK().reporting(for: .elsewhere(countryCode: "US")).isEmpty)
         #expect(try ContentLoader.loadUK().reporting(for: .elsewhere(countryCode: nil)).isEmpty)
     }
@@ -367,7 +367,7 @@ struct CrimeReportingTests {
         #expect(c.summary.lowercased().contains("not the police"))
     }
 
-    @Test("Project Guardian is not offered — it is now a schools workshop")
+    @Test("Project Guardian is not offered, it is now a schools workshop")
     func noProjectGuardian() throws {
         // The 2023 dissertation cited the 2013 policing operation. The name now
         // belongs to a Year 9 workshop run by the London Transport Museum.

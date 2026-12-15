@@ -57,7 +57,7 @@ d = datetime.date.fromisoformat(sys.argv[1])
 print((datetime.date.today() - d).days)
 ' "$verified" 2>/dev/null || echo "bad")
       if [ "$age" = "bad" ]; then
-        printf '  FAIL  manual  %s\n        unreadable date "%s" — use manual YYYY-MM-DD\n' "$url" "$verified"; fail=1
+        printf '  FAIL  manual  %s\n        unreadable date "%s", use manual YYYY-MM-DD\n' "$url" "$verified"; fail=1
       elif [ "$age" -lt 0 ]; then
         # A date in the future has a negative age and would otherwise never go stale.
         printf '  FAIL  manual  %s\n        "%s" is in the future. Record the day it was actually checked.\n' "$url" "$verified"; fail=1
@@ -117,7 +117,7 @@ done < "$ALLOWLIST"
 
 if [ "$fail" -eq 0 ]; then
   auto=$((checked - manual))
-  echo "OK: $auto checked automatically — each resolves, without redirect, to the expected page."
+  echo "OK: $auto checked automatically, each resolves, without redirect, to the expected page."
   # Said separately rather than folded into the count: these were not checked on
   # this run, and the summary must not imply that they were.
   [ "$manual" -gt 0 ] && echo "    $manual more verified by hand in a browser within the last $MANUAL_MAX_AGE_DAYS days; not checkable from CI."

@@ -7,7 +7,7 @@ import Testing
 // The Keychain I/O itself is deliberately not tested here: it needs a real keychain,
 // which a headless CI runner does not reliably have, and a flaky test on a
 // safety-critical path is worse than none. What IS tested is the part that can lose
-// data — encoding, decoding and version migration.
+// data, encoding, decoding and version migration.
 
 @Suite("Contact envelope")
 struct ContactEnvelopeTests {

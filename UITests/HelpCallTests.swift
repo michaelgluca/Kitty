@@ -7,7 +7,7 @@ import XCTest
 /// button by its accessibility label and waiting until it is hittable, the original
 /// code confirmed the right service every time. The mismatch came from tapping a
 /// list that was still scrolling, not from the app. The test stays as a guard, and
-/// it also checks the confirmation shows the exact number that will be dialled —
+/// it also checks the confirmation shows the exact number that will be dialled,
 /// which the original dialog did not.
 ///
 /// Nothing here dials. The test dismisses every confirmation without confirming.
@@ -54,7 +54,7 @@ final class HelpCallTests: XCTestCase {
         // ...and the dialog's OWN message shows the number that will be dialled.
         //
         // Scoped to the message text deliberately. An earlier version matched the
-        // number anywhere on screen, which the list behind the dialog also shows — so
+        // number anywhere on screen, which the list behind the dialog also shows, so
         // it passed even against a dialog that never displayed the number at all.
         let message = app.staticTexts.matching(NSPredicate(
             format: "label BEGINSWITH %@ AND label CONTAINS %@",

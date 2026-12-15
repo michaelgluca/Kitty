@@ -87,7 +87,7 @@ final class AlertFlowTests: XCTestCase {
 
     /// Pins a real bug found on the simulator: tapping the alert button, going back
     /// from Trusted contacts, and tapping the alert button again must open Trusted
-    /// contacts again — not silently do nothing because the navigation state thinks
+    /// contacts again, not silently do nothing because the navigation state thinks
     /// it is already showing.
     @MainActor
     func testAlertTappedAgainWithNoContactsOpensSetupAgain() {
@@ -140,7 +140,7 @@ final class AlertFlowTests: XCTestCase {
     }
 
     /// The alert control is in thumb reach and one tap from launch at every
-    /// text size — never below the fold, and never pushed down by the Test Mode
+    /// text size, never below the fold, and never pushed down by the Test Mode
     /// banner.
     @MainActor
     func testAlertButtonIsInReachWithoutScrollingAtTheLargestTextSize() {
@@ -200,7 +200,7 @@ final class AlertFlowTests: XCTestCase {
         // the one path that reaches the button by scrolling up past a call result
         // with two contacts' Call buttons, rather than tapping it already on
         // screen, so it has more layout to settle after the tap under load. The
-        // condition asserted is unchanged — only how long a slow device gets to
+        // condition asserted is unchanged, only how long a slow device gets to
         // reach it.
         XCTAssertTrue(app.staticTexts["Test Mode is on"].waitForNonExistence(timeout: 5))
 
@@ -337,7 +337,7 @@ final class AlertFlowTests: XCTestCase {
     }
 
     /// The banner's own "Turn off Test Mode" button must be a real, readable,
-    /// hittable control — not just a tap target that happens to work — and using it
+    /// hittable control, not just a tap target that happens to work, and using it
     /// must actually turn Test Mode off everywhere it is shown.
     @MainActor
     func testTurnOffTestModeButtonIsReadableAndWorks() {

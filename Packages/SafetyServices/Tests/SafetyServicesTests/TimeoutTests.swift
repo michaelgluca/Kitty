@@ -3,7 +3,7 @@ import Testing
 
 @testable import SafetyServices
 
-/// An operation that ignores cancellation and does not finish until opened — the
+/// An operation that ignores cancellation and does not finish until opened, the
 /// worst-behaved location provider imaginable.
 private final class Gate: @unchecked Sendable {
     private let lock = NSLock()

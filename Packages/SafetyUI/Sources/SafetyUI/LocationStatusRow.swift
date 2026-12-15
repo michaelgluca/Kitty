@@ -1,7 +1,7 @@
 import SafetyServices
 import SwiftUI
 
-/// Whether the alert will say where the person is — shown before they need it, with
+/// Whether the alert will say where the person is, shown before they need it, with
 /// the one action that changes it.
 struct LocationStatusRow: View {
 

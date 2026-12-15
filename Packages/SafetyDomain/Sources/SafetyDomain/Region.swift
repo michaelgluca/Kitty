@@ -3,8 +3,8 @@ import Foundation
 /// Whether the app should present its UK services layer.
 ///
 /// The app is available worldwide but its safety content is written for the UK. The
-/// alert and trusted-contact features are country-neutral — they send the user's own
-/// data through the user's own Messages to the user's own contacts — so only the
+/// alert and trusted-contact features are country-neutral, they send the user's own
+/// data through the user's own Messages to the user's own contacts, so only the
 /// services layer needs fencing.
 public enum RegionStance: Sendable, Equatable {
     /// Show UK services.
@@ -24,7 +24,7 @@ public enum RegionStance: Sendable, Equatable {
 /// Deliberately no CoreLocation: knowing which helplines to show is not worth a
 /// location prompt, and a user who declines it must not lose the content.
 public struct RegionSignals: Sendable, Equatable {
-    /// `Locale.autoupdatingCurrent.region?.identifier` — the device region setting.
+    /// `Locale.autoupdatingCurrent.region?.identifier`, the device region setting.
     public var deviceRegion: String?
     /// The App Store storefront, which StoreKit reports as an alpha-3 code such as
     /// `GBR`. Optional because it is read asynchronously and may never arrive.
@@ -45,7 +45,7 @@ public enum RegionResolver {
     ///
     /// The rule is deliberately biased toward the UK: if *either* signal says Great
     /// Britain, UK content is shown. Wrongly showing Refuge to someone who is not in
-    /// the UK is harmless — they can ignore it. Wrongly hiding it from someone who
+    /// the UK is harmless, they can ignore it. Wrongly hiding it from someone who
     /// is, because their phone is set to `en_US`, is not.
     public static func resolve(_ signals: RegionSignals) -> RegionStance {
         if let override = signals.userOverride { return override }

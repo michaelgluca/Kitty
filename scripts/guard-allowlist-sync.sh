@@ -2,7 +2,7 @@
 # The URL allowlist must match the content pack exactly.
 #
 # check-urls.sh only verifies what is on the allowlist. If a URL is added to the
-# content but not the allowlist, it ships unchecked — and a hijacked or dead link in
+# content but not the allowlist, it ships unchecked, and a hijacked or dead link in
 # a safety app is a safety incident. This closes that gap in both directions.
 set -euo pipefail
 cd "$(dirname "$0")/.."

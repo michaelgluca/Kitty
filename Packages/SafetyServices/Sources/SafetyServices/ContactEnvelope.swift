@@ -41,7 +41,7 @@ enum ContactEnvelope {
         case currentSchemaVersion:
             return payload.contacts
         case let version where version > currentSchemaVersion:
-            // A newer build wrote this — the user downgraded, or restored a backup.
+            // A newer build wrote this, the user downgraded, or restored a backup.
             // Refusing is safer than guessing at a shape we do not know, and far
             // safer than returning an empty list, which reads as "no contacts set".
             throw Failure.futureSchema(version)

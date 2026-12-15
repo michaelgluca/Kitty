@@ -32,7 +32,7 @@ public enum ContentLoader {
     /// `SupportService.source` is deliberately excluded: it is the page an entry was
     /// verified against, recorded for reviewers, and never shown to a user. A rights
     /// topic's `sources` and the refuge note's `source`, though, are shown to the user
-    /// on screen as citations, so — unlike `SupportService.source` — they are
+    /// on screen as citations, so, unlike `SupportService.source`, they are
     /// user-facing links and belong here alongside the refuge routes themselves.
     public static func allURLs(in pack: ContentPack) -> [String] {
         Array(Set(

@@ -37,12 +37,12 @@ public struct PhoneNumber: Hashable, Sendable, Codable {
         let lead = trimmed.prefix { Self.asciiDigit($0) == nil }
         let hasPlus = lead.contains("+")
         let digits = Self.withoutUKTrunkZero(String(trimmed.compactMap(Self.asciiDigit)), hasPlus: hasPlus)
-        // Three digits is the shortest real service number in the UK — 101, the
+        // Three digits is the shortest real service number in the UK, 101, the
         // police non-emergency line. An earlier five-digit minimum silently made 101
         // impossible to call.
         //
         // Whether a number is acceptable as a *trusted contact* is a separate, stricter
-        // question — an emergency short code must never become one — and is decided
+        // question, an emergency short code must never become one, and is decided
         // where contacts are chosen, not here.
         guard digits.count >= 3 else { return nil }
 
@@ -118,7 +118,7 @@ public struct PhoneNumber: Hashable, Sendable, Codable {
 
 public extension PhoneNumber {
 
-    /// Opens the dialler. Always `tel:`, never `telprompt:` — `telprompt:` skips the
+    /// Opens the dialler. Always `tel:`, never `telprompt:`, `telprompt:` skips the
     /// system's own call confirmation, which is the second safeguard behind the app's.
     var callURL: URL? { URL(string: "tel:\(dialable)") }
 

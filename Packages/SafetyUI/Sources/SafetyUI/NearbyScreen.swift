@@ -92,8 +92,8 @@ struct NearbyScreen: View {
             }
         default:
             VStack(alignment: .leading, spacing: Design.Space.tight) {
-                // Every state reaching `default` has real copy — `.idle` and
-                // `.found` are handled above — but this renders nothing rather than
+                // Every state reaching `default` has real copy, `.idle` and
+                // `.found` are handled above, but this renders nothing rather than
                 // an empty label if that were ever not true, instead of forcing it.
                 if let message = NearbyCopy.message(for: model.state) {
                     Text(message).fixedSize(horizontal: false, vertical: true)
@@ -199,8 +199,8 @@ private struct StationMap: View {
 }
 
 /// Front counters keep limited hours, and 999 is the number in an emergency (UK).
-/// Kept as its own row — directly after the nearest station, or directly after the
-/// message when none is shown — rather than a section footer: see `stationContent`
+/// Kept as its own row, directly after the nearest station, or directly after the
+/// message when none is shown, rather than a section footer: see `stationContent`
 /// and `NearbyCopy.showsCounterNote(in:)`.
 private struct PoliceCounterNote: View {
     let isUnitedKingdom: Bool
@@ -228,7 +228,7 @@ private struct StationRow: View {
             // The row's own identifier lives here, on a plain label, rather than on
             // the enclosing VStack: a List row whose CONTAINER carries an
             // accessibilityIdentifier has that identifier bleed onto every
-            // descendant XCUITest reports — including the Directions button below,
+            // descendant XCUITest reports, including the Directions button below,
             // which then loses its own more specific identifier. Keeping it on a
             // single non-interactive leaf still lets a UI test find "this station's
             // row" without swallowing the button's identity.

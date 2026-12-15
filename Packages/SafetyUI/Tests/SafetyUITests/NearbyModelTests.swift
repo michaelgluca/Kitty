@@ -201,7 +201,7 @@ struct NearbyModelTests {
     )
     func routeTimesOut() async {
         let hanging = HangingRouteFinder()
-        // Two scripted finds: one for the timed-out first refresh, one for the retry —
+        // Two scripted finds: one for the timed-out first refresh, one for the retry,
         // `StubPlaceSearch` answers each `refresh()` in turn, not just the first.
         let places = StubPlaceSearch([.found([station("a", north: 400)]), .found([station("a", north: 400)])])
         let m = NearbyModel(services: services(places: places, routes: hanging), routeTimeout: .milliseconds(200))
@@ -251,7 +251,7 @@ struct NearbyModelTests {
     )
     func staleNationLookupNeverOverwritesANewerOne() async {
         // Wales is what the *second* refresh's own lookup answers, immediately.
-        // Scotland is what the *first* refresh's lookup eventually answers, late —
+        // Scotland is what the *first* refresh's lookup eventually answers, late,
         // after the second refresh has already finished. Without the refresh
         // generation check, Scotland would land last and stomp Wales.
         let namer = SequencedAreaNamer(subsequent: GeocodedArea(countryCode: "GB", names: ["Wales"]))
@@ -268,7 +268,7 @@ struct NearbyModelTests {
 
         // The first refresh's own nation lookup (Scotland, below) is still stuck:
         // this is a second, independent refresh, not the guard from the previous
-        // test — `state` already being terminal is exactly what makes it possible.
+        // test, `state` already being terminal is exactly what makes it possible.
         await m.refresh()
         #expect(m.detectedNation == .wales)
 
@@ -526,8 +526,8 @@ private final class AdvancingTime: TimeSource, @unchecked Sendable {
 
 /// A location provider whose authorization can change between calls, so a test can
 /// show a person losing location access between two refreshes. `StubLocationProvider`
-/// deliberately has no such setter — its authorization models what CoreLocation
-/// reports at the moment of the call, fixed for the life of the double — so this
+/// deliberately has no such setter, its authorization models what CoreLocation
+/// reports at the moment of the call, fixed for the life of the double, so this
 /// stays local to this test rather than widening that double for one scenario.
 ///
 /// Every access is through a `@MainActor`-isolated member, and every call site in
@@ -547,7 +547,7 @@ private final class MutableAuthorizationLocationProvider: LocationProviding, @un
     @MainActor func currentFix(timeout: Duration) async -> LocationFix? { fix }
 }
 
-/// Answers the first call with one area, then another for every call after —
+/// Answers the first call with one area, then another for every call after,
 /// so a test can show a nation detected on one refresh going stale on the next.
 /// No lock: see `MutableAuthorizationLocationProvider` above.
 private final class TogglingAreaNamer: AreaNaming, @unchecked Sendable {
@@ -616,7 +616,7 @@ private struct HangingAreaNamer: AreaNaming {
 
 /// Hangs on its first call until `firstReply` is opened; every call after that answers
 /// immediately with `subsequent`. Models a nation lookup from one refresh finishing
-/// only after a later refresh has already started and finished its own — the
+/// only after a later refresh has already started and finished its own, the
 /// scenario that a stale answer must never be allowed to overwrite.
 private final class SequencedAreaNamer: AreaNaming, @unchecked Sendable {
     let firstReply = Gate<GeocodedArea?>()

@@ -5,7 +5,7 @@ public enum TrustedContactRejection: Error, Equatable, Sendable {
     /// Nothing usable to text or call.
     case notAPhoneNumber
     /// 999, 112, 101, 18000, 61016 and every other short code, however it is
-    /// written — "+44 18000" included. The alert texts every trusted contact, so a
+    /// written, "+44 18000" included. The alert texts every trusted contact, so a
     /// short code here would send it to 999 or a service without the person
     /// realising.
     case serviceNumber
@@ -52,7 +52,7 @@ public enum TrustedContactRules {
     /// iOS stores a pause as `,`, a wait as `;`, and people save extensions as
     /// "ext 12", "x12", "p123" or with `#` and `*`. Everything from the first of
     /// those is cut, because `PhoneNumber` keeps every digit and would run the
-    /// extension into the number — which then texts and calls nobody. After a
+    /// extension into the number, which then texts and calls nobody. After a
     /// country code, a written "(0)" is the UK-style trunk prefix and is dropped:
     /// "+44 (0)7700 900001" is dialled as +44 7700 900001. In a national number the
     /// same "(0)" is the number's own first digit, so it is left alone.
@@ -98,8 +98,8 @@ public enum TrustedContactRules {
         return national.hasPrefix("0") ? national.dropFirst() : national
     }
 
-    /// UK numbers are saved several ways — 07700 900001, +44 7700 900001 and
-    /// +44 (0)7700 900001 — and are the same person. Other countries' numbers are
+    /// UK numbers are saved several ways, 07700 900001, +44 7700 900001 and
+    /// +44 (0)7700 900001, and are the same person. Other countries' numbers are
     /// compared exactly.
     static func comparisonKey(_ number: PhoneNumber) -> String {
         if let national = ukNationalSignificantNumber(of: number) { return "0" + national }

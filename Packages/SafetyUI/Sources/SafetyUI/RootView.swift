@@ -138,6 +138,6 @@ private struct PrivacyCover: View {
 }
 
 #Preview("Alert") { RootView(pack: nil) }
-#Preview("Alert — AX5") {
+#Preview("Alert, AX5") {
     RootView(pack: nil).environment(\.dynamicTypeSize, .accessibility5)
 }

@@ -36,7 +36,7 @@ public enum MessageOutcome: Sendable, Equatable {
     case sent
     case cancelled
     case failed
-    /// The device cannot send texts at all — no SIM, or a restriction. The caller
+    /// The device cannot send texts at all, no SIM, or a restriction. The caller
     /// must offer another route rather than leaving the user with a dead button.
     case unavailable
 }
@@ -45,7 +45,7 @@ public protocol MessageComposing: Sendable {
     @MainActor var canSendText: Bool { get }
 
     /// Presents the system composer, pre-filled. iOS never sends without the user
-    /// tapping Send, and never will — see ADR-0002. The returned outcome says what
+    /// tapping Send, and never will, see ADR-0002. The returned outcome says what
     /// the user actually did, which is what lets the UI avoid claiming success.
     ///
     /// Must always return. The alert stays busy for as long as this call is in
@@ -103,7 +103,7 @@ public protocol TrustedContactStoring: Sendable {
 /// What the system contact picker handed back: one person, and the one number they
 /// chose for them.
 public struct PickedContact: Sendable, Equatable {
-    /// May be empty — a contact saved as a number only. The domain rules then show
+    /// May be empty, a contact saved as a number only. The domain rules then show
     /// the number instead of a blank name.
     public let displayName: String
     public let phoneNumber: String
@@ -160,7 +160,7 @@ public enum PlaceSearchOutcome: Sendable, Equatable {
     case found([NearbyPlace])
     /// The search ran and there is nothing in range.
     case noneFound
-    /// The search could not run — usually no connection. Reported, never shown as
+    /// The search could not run, usually no connection. Reported, never shown as
     /// "nothing nearby", which would be a different and false statement.
     case failed
 }

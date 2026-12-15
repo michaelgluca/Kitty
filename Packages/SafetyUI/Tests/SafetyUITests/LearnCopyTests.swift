@@ -31,7 +31,7 @@ struct LearnCopyTests {
     }
 
     // The Help tab's guides footer used to say "Kitty G only links to Apple's own
-    // instructions" — true when the guides were a bare link list, false now that
+    // instructions", true when the guides were a bare link list, false now that
     // Learn shows the steps itself. Learn gets its own footer so that claim is never
     // reused somewhere it would be wrong.
     @Test("The iPhone features footer does not claim Kitty G only links out")

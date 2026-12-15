@@ -31,7 +31,7 @@ final class NationPreference {
     /// `nil` means all of the UK.
     private(set) var nation: Nation?
     private(set) var problem: Problem?
-    /// Get help and Learn never read this — they fall back to all of the UK, as `problem`
+    /// Get help and Learn never read this, they fall back to all of the UK, as `problem`
     /// alone says to. Refuges needs a nation to list, so it shows the one named here
     /// instead, with its own wording, for as long as the failure it belongs to is current.
     /// Never persisted, and never left over: cleared by any later choice, saved or not, so
@@ -65,7 +65,7 @@ final class NationPreference {
     /// and say so, rather than the old nation (which is no longer what they want, though
     /// the store still holds it, so it returns at the next launch) or the new one (which
     /// would silently be lost at the next launch). Every call, whether it succeeds or
-    /// fails, replaces whatever `unsavedChoice` held before — a failure never outlives
+    /// fails, replaces whatever `unsavedChoice` held before, a failure never outlives
     /// itself by attaching to a later, unrelated one.
     func choose(_ newNation: Nation?) {
         do {

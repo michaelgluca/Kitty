@@ -3,8 +3,8 @@ import Foundation
 /// The localised text used to build an alert.
 ///
 /// Supplied by the presentation layer from the String Catalog. The domain does not
-/// own strings — that would drag a bundle and a localisation mechanism into a layer
-/// that has to stay platform-neutral — but it does own the rules about which of them
+/// own strings, that would drag a bundle and a localisation mechanism into a layer
+/// that has to stay platform-neutral, but it does own the rules about which of them
 /// appear and in what order. See ADR-0003.
 public struct AlertStrings: Sendable {
     public var header: String
@@ -94,7 +94,7 @@ public enum AlertMessageRenderer {
 
     public static func mapsLink(for coordinate: Coordinate) -> String {
         let pair = "\(format(coordinate.latitude)),\(format(coordinate.longitude))"
-        // Only digits, '.', '-' and ',' — all legal unencoded in a query component,
+        // Only digits, '.', '-' and ',', all legal unencoded in a query component,
         // so this needs no escaping and cannot produce a malformed URL.
         return "https://maps.apple.com/?ll=\(pair)&q=\(pair)"
     }

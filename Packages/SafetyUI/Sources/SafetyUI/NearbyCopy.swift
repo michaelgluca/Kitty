@@ -35,7 +35,7 @@ enum NearbyCopy {
     }
 
     /// Whether the "front counters keep limited hours / 999 in an emergency" note is
-    /// shown. It belongs wherever a station was looked for — found or not — because
+    /// shown. It belongs wherever a station was looked for, found or not, because
     /// the person with no station, no signal or no fix is the one who most needs the
     /// 999 line. Permission and progress states carry their own message instead.
     static func showsCounterNote(in state: NearbyModel.State) -> Bool {
@@ -50,7 +50,7 @@ enum NearbyCopy {
         isUnitedKingdom ? Strings.localized("nearby.police.footer.uk") : Strings.localized("nearby.police.footer.elsewhere")
     }
 
-    /// A distance in the person's road units — miles in the UK. A station's
+    /// A distance in the person's road units, miles in the UK. A station's
     /// distance is measured in a straight line, and its copy says so
     /// ("nearby.station.distance"); only the walking route is along roads.
     static func distance(_ metres: Double, locale: Locale = .autoupdatingCurrent) -> String {
@@ -59,7 +59,7 @@ enum NearbyCopy {
     }
 
     /// Rounded up to at least a minute: a real walking route of, say, 20 seconds
-    /// read as "About 0 minutes on foot" — true to the number, but not to the walk.
+    /// read as "About 0 minutes on foot", true to the number, but not to the walk.
     static func walk(_ seconds: Double) -> String {
         Duration.seconds(max(seconds, 60)).formatted(.units(allowed: [.hours, .minutes], width: .wide))
     }

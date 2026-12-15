@@ -34,8 +34,8 @@ public extension Nation {
 
     /// The nation a geocoded area is in, or `nil` when it cannot be told for certain.
     ///
-    /// Reads each name in turn — the whole name, then only its last comma-separated
-    /// part — and stops at the first that is exactly a nation's name. Nothing is
+    /// Reads each name in turn, the whole name, then only its last comma-separated
+    /// part, and stops at the first that is exactly a nation's name. Nothing is
     /// matched inside a name: "Princess of Wales Road" is not Wales. Outside the UK,
     /// or with no country, the answer is `nil`, and the screen asks the person rather
     /// than guessing, because the helplines and the law differ by nation.

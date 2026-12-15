@@ -50,7 +50,7 @@ playground.xcworkspace
 .swiftpm/
 # Package.resolved is committed on purpose: this is an application, so pinned
 # dependency revisions are part of a reproducible build. (Currently empty by
-# design — see ADR-0007, no third-party dependencies.)
+# design, see ADR-0007, no third-party dependencies.)
 
 # ── Tooling ────────────────────────────────────────────────────────────────────
 fastlane/report.xml

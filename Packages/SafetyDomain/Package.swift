@@ -5,7 +5,7 @@ import PackageDescription
 // SafetyDomain is the platform-neutral core: entities and rules, no UI and no
 // Apple-only frameworks. See ADR-0003.
 //
-// It deliberately builds on Linux. That is not because the app runs there — it is
+// It deliberately builds on Linux. That is not because the app runs there, it is
 // how the "no UIKit, no SwiftUI, no MapKit, no CoreLocation" rule is enforced
 // mechanically rather than by review. If someone adds `import SwiftUI` here, the
 // Linux job in CI fails.

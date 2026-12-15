@@ -8,6 +8,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- App Store submission material in `docs/app-store`: listing text, privacy label and age rating
+  answers, notes for App Review, the three tips, a privacy policy and a support page. The order of
+  work before launch, and what needs the maintainer, is in `docs/launch-checklist.md`.
+- A house style guard that fails CI on any em-dash in the repository.
+- Tests that a second tap while a tip's purchase sheet is showing cannot start a second purchase,
+  and that reopening the support screen while tips load does not ask the store twice.
 - Settings > Support Kitty G: optional tips through in-app purchase towards the yearly Apple
   developer fee. Nothing is unlocked by a tip, and the screen says that Apple emails a receipt and
   lists the tip in purchase history. See ADR-0015.
@@ -90,6 +96,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - ADR-0014.
 
 ### Fixed
+- Em-dashes removed from the app's text, the content pack, the docs and the code.
 - Call buttons on the help screen did not place calls: the real dialler had not
   been wired in, so every tap reported that the call could not start.
 - 101 could not be called: phone numbers required at least five digits.

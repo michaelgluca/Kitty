@@ -25,7 +25,7 @@ public final class NearbyModel {
         public let route: WalkingRoute?
 
         /// Whether this result is too old to stand for where the person is at `now`:
-        /// at or past `resultMaximumAge`, or timed after `now` — the clock has moved
+        /// at or past `resultMaximumAge`, or timed after `now`, the clock has moved
         /// back, so its age cannot be told, and it is not trusted.
         public func isStale(at now: Date) -> Bool {
             let age = now.timeIntervalSince(fixedAt)
@@ -47,7 +47,7 @@ public final class NearbyModel {
         case searching
         case found(Found)
         case noneFound(searchedMetres: Double)
-        /// The search could not run, or timed out — usually no connection.
+        /// The search could not run, or timed out, usually no connection.
         case searchFailed
     }
 
@@ -75,7 +75,7 @@ public final class NearbyModel {
 
     public private(set) var state: State = .idle
     /// The UK nation the person is in, if it could be told for certain. `nil` means
-    /// the refuge list asks rather than guessing — including after a refresh whose
+    /// the refuge list asks rather than guessing, including after a refresh whose
     /// lookup failed, found no nation, timed out, or never ran because location was
     /// unavailable, so a nation from an earlier refresh is never shown as chosen from
     /// a location that no longer holds.
@@ -83,7 +83,7 @@ public final class NearbyModel {
     public var directionsFailed = false
 
     /// The result a running refresh is replacing, kept so the screen can go on
-    /// showing it — marked as updating — instead of blanking. Set only while
+    /// showing it, marked as updating, instead of blanking. Set only while
     /// `isBusy`; cleared the moment the refresh reaches any other state, so a failed
     /// refresh shows its failure and never leaves the old result looking current.
     public private(set) var previousResult: Found?
@@ -238,10 +238,10 @@ public final class NearbyModel {
     }
 
     /// Resolves an awaited area lookup to `detectedNation`, unless a newer `refresh()`
-    /// has already started — see `refreshGeneration`. `nil` when the lookup timed
+    /// has already started, see `refreshGeneration`. `nil` when the lookup timed
     /// out, found nothing, or the area is not a UK nation: `Nation(area:)` already
     /// returns `nil` for the last case, so a timed-out lookup is simply handled the
-    /// same way — the refuge list asks rather than guessing.
+    /// same way, the refuge list asks rather than guessing.
     private func applyNation(_ lookup: GeocodedArea?, generation: Int) {
         guard generation == refreshGeneration else { return }
         detectedNation = lookup.flatMap(Nation.init(area:))

@@ -52,6 +52,8 @@ technicality. There is no backend to collect anything into.
 - Trusted contacts are chosen through the system contact picker, which runs outside the app, so the
   app never gains access to your address book and never asks for Contacts permission.
 - Contacts are stored in the iOS Keychain, on this device only, never synced.
+  iOS can keep Keychain items after an app is deleted, so the app tells people to remove their
+  contacts first if they want to be sure they are gone.
 - There is no logging of any personal data.
 
 ## Free, with optional tips

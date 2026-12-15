@@ -37,6 +37,9 @@ call: cancel at the confirmation.
 - [ ] Cancel the picker. Nothing is added and the Add button works again.
 - [ ] Remove a contact, force quit, and reopen. The contact is still gone.
 - [ ] Restart the phone and open the app before and after the first unlock. The contact list loads.
+- [ ] Add a contact, delete the app, and install it again. Note whether the contact is back: iOS can
+      keep Keychain items after an app is deleted. Settings > About > Privacy says it may, and tells
+      people to remove contacts first. If it does not come back on current iOS, soften that wording.
 
 ## Nearby
 
@@ -78,7 +81,9 @@ below, then clear the list for the next release.
 - [ ] At the largest accessibility text size (AX5), nothing is clipped or overlaps.
 - [ ] Every screen reads correctly in light and dark, with Increase Contrast and Reduce
       Transparency on.
-- Screens changed since the last release that still need these checks: none yet.
+- Screens changed since the last release that still need these checks: Settings (new About
+  section), Settings > About > Privacy, and Settings > Support Kitty G (the result of a tip is now
+  read out by VoiceOver).
 
 ## Content
 

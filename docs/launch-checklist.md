@@ -36,8 +36,12 @@ privacy policy and support page) is drafted in [docs/app-store](app-store/README
 
 - [ ] **(maintainer) Publish the privacy policy and support page** from
       [privacy-policy.md](app-store/privacy-policy.md) and [support.md](app-store/support.md), with a
-      support email address you are willing to publish. Use a free static host so there is no running
-      cost, and an address that will not change when the code moves to a new repository.
+      support email address you are willing to publish, and fill in the two placeholders in square
+      brackets. The simplest route with no running cost: the repository is public, so the two files'
+      own pages on GitHub can be read by anyone without signing in, and their addresses can be used
+      as the Privacy Policy URL and Support URL as they are. If the code is moving to a new
+      repository, do that first, because the addresses change with it. The app also shows the
+      policy itself, under Settings > About > Privacy, as Guideline 5.1.1 requires.
 
 ## 4. Content and links
 

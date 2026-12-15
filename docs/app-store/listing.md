@@ -2,6 +2,9 @@
 
 ## App Information
 
+**Primary language:** English (U.K.). The app's text is written in British English and there are no
+other localisations yet.
+
 **Name** (30 characters max)
 
     Kitty G: UK Personal Safety

@@ -162,7 +162,24 @@ final class FilterTests: XCTestCase {
         XCTAssertLessThan(chip.frame.minY, summary.frame.minY, "The chips come before the summary", file: file, line: line)
         XCTAssertLessThanOrEqual(summary.frame.maxY, first.frame.minY, "The summary comes before the results", file: file, line: line)
         XCTAssertLessThan(clear.frame.minY, first.frame.minY, "Clear comes before the results", file: file, line: line)
+        // Revealing the first result can scroll Clear up under the navigation bar,
+        // where a tap lands on the bar instead, so it is brought back into reach
+        // before it is tapped.
+        app.reveal(clear, towardsTop: true, file: file, line: line)
         clear.tap()
+        // With only a topic chosen, clearing leaves nothing to summarise, so the
+        // summary row and Clear go. That is checked first because it does not depend
+        // on where the list is scrolled to.
+        XCTAssertTrue(clear.waitForNonExistence(timeout: 3), "Clear must clear the filter", file: file, line: line)
+        // The chip may have scrolled out of view, and a row that is off screen does
+        // not always report its new state until it is shown again. It is brought
+        // back and given a moment, as a person looking for it would.
+        app.reveal(chip, towardsTop: true, file: file, line: line)
+        var checks = 0
+        while chip.isSelected && checks < 15 {
+            Thread.sleep(forTimeInterval: 0.2)
+            checks += 1
+        }
         XCTAssertFalse(chip.isSelected, "Clear must deselect the topics", file: file, line: line)
     }
 
